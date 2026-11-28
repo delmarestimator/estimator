@@ -1,0 +1,1 @@
+window.FIREBASE_CONFIG = {"apiKey":"AIzaSyDlljNcfGAzZgXX6aFjbxO43aNTAaXS1FM","authDomain":"delmar-estimator.firebaseapp.com","projectId":"delmar-estimator","storageBucket":"delmar-estimator.firebasestorage.app","messagingSenderId":"262105791665","appId":"1:262105791665:web:bcba12eeff37b2f0197690"};
