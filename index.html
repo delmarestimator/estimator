@@ -35,7 +35,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 
 /* top bar */
 .top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
-.top-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.top-in{max-width:1560px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .brand{display:flex;flex-direction:column;min-width:0}
 .brand b{font-size:15px}
 .brand span{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
@@ -50,7 +50,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .total-chip b{font-size:18px}
 .save-state{font-size:12px;color:var(--muted)}
 
-main{max-width:1180px;margin:0 auto;padding:18px 16px 80px;display:grid;gap:16px}
+main{max-width:1560px;margin:0 auto;padding:18px 16px 80px;display:grid;gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
 .card h2{font-size:16px;margin-bottom:12px}
 .card h3{font-size:14px}
@@ -88,13 +88,13 @@ textarea{min-height:64px;resize:vertical}
 .group{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 .group > h3{display:flex;justify-content:space-between;color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
 .items{width:100%;border-collapse:collapse}
-.items td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.items td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
 .items tr.on td{background:var(--accent-soft)}
 .items .cb{width:30px}
 .items .cb input{width:18px;height:18px}
-.items .q{width:132px}
+.items .q{width:124px}
 .items .q .qwrap{display:flex;gap:4px;align-items:center}
-.items .q input{width:96px;font-size:13px;text-align:right;font-family:var(--font-num)}
+.items .q input{width:90px;font-size:12.5px;text-align:right;font-family:var(--font-num)}
 .items .u{width:40px;color:var(--muted)}
 .items .p,.items .t{width:84px;text-align:right}
 .items .t{font-weight:600}
@@ -107,7 +107,12 @@ textarea{min-height:64px;resize:vertical}
 .pb{width:100%;border-collapse:collapse;font-size:13px}
 .pb th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line);padding:6px}
 .pb td{border-bottom:1px solid var(--line);padding:4px 6px}
-.pb input{padding:4px 6px;text-align:right;font-family:var(--font-num);width:96px}
+.pb input{padding:4px 6px;text-align:right;font-family:var(--font-num);width:74px}
+.pb.matcat input,.pb.ins input{width:96px}
+.pb:not(.matcat):not(.ins) input{width:56px;padding:4px 3px}
+.pb:not(.matcat):not(.ins) td:first-child{min-width:150px}
+.pb:not(.matcat):not(.ins) thead th{white-space:normal}
+.pb:not(.matcat):not(.ins) td{padding:4px 4px}
 .pb td.r{text-align:right}
 
 /* report sheet */
@@ -139,8 +144,9 @@ details.matgrp:not([open]) .matban::before{content:"▸ "}
 .pb.matcat input.chg{background:#fff4e0}
 .pb.matcat{table-layout:fixed;width:100%}.pb.matcat th:nth-child(1){width:58%}.pb.matcat th:nth-child(2){width:20%}.pb.matcat th:nth-child(3){width:13%}
 @media print{body.printing header.top,body.printing #app>section.card,body.printing .toast{display:none!important} body.printing .sheetwrap{padding:0;background:#fff;overflow:visible} body.printing .sheet{box-shadow:none;margin:0;max-width:none} body.printing{background:#fff}}
+@media (max-width:900px){ .items td.hr,.items th.hr,.items td.p,.items th.p{display:none} .items .d{min-width:150px} .items .df select{width:80px} .items .q{width:104px} .items .q input{width:74px} .items .m{width:72px} .items .m input{width:66px} .items .d{min-width:130px} .items .u small{display:none} }
 .pb td.sub{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:8px}
-.pb input.wide{width:96px}
+.pb input.wide{width:80px}
 .pb select{width:auto;min-width:120px;padding:4px 6px;font-size:13px}
 .pb td:first-child{min-width:220px}
 .card,#app>*{min-width:0;max-width:100%}
@@ -193,7 +199,7 @@ details.picks{border:1px dashed var(--line);border-radius:6px;padding:6px 10px}
 .cat.prot > header{background:rgba(196,120,30,.10);color:#8a4b0f}
 .vz{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:12px;color:var(--muted)}
 .vz select{width:auto;max-width:230px;font-size:12px;padding:2px 6px}
-.vz input{width:200px;font-size:12px;padding:2px 6px}
+.vz input{width:160px;font-size:12px;padding:2px 6px}
 .vz .accs{flex-basis:100%;display:flex;flex-direction:column;gap:4px;padding-left:8px;border-left:2px solid var(--accent)}
 .vz .accrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .vz .accs .btn{align-self:flex-start}
@@ -204,7 +210,7 @@ details.picks{border:1px dashed var(--line);border-radius:6px;padding:6px 10px}
 .fsched td{vertical-align:top}
 .fsp{display:flex;gap:4px;align-items:center;justify-content:flex-end}
 a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
-@media (max-width:1100px){ .rooms-layout{grid-template-columns:1fr} .roomnav{position:static;display:flex;overflow-x:auto;gap:6px} .roomnav button{flex:0 0 auto} }
+@media (max-width:1300px){ .rooms-layout{grid-template-columns:1fr} .roomnav{position:static;display:flex;overflow-x:auto;gap:6px} .roomnav button{flex:0 0 auto} }
 @media (pointer:coarse){ input,select,.btn,button{min-height:40px} input,select,textarea{font-size:16px} .items .cb input,.chip input{width:24px;height:24px} .fill{min-height:32px;padding:4px 8px} .step{padding:10px 14px} }
 .subcard.unconfirmed{border-color:#e0b072}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
@@ -304,7 +310,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261127-161411";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261128-213421";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -479,9 +485,14 @@ const DEFAULT_ITEMS = [
   {id:"dem_trans",g:"FLR",s:"Demo",o:["flr_rmcarpet","flr_rmhard"],d:"Transitions / thresholds - remove",u:"EA",h:0.15,m:0,fill:null},
   {id:"und_prep",g:"FLR",s:"Prep",o:["flr_prep"],d:"Subfloor prep - pull staples, scrape adhesive, screw down squeaks",u:"SF",h:0.008,m:0.03,fill:"floor"},
   {id:"und_sub",g:"FLR",s:"Prep",o:["flr_prep"],d:"Subfloor - 3/4\" T&G plywood, replace damaged section",u:"SF",h:0.045,m:1.76,fill:null,n:"3/4\" T&G fir ~$51/sheet + glue & screws - Home Depot"},
-  {id:"und_pb12",g:"FLR",s:"Prep",o:["flr_prep"],d:"Underlayment - 1/2\" particleboard",u:"SF",h:0.020,m:0.83,fill:"floor",n:"~$25/sheet + staples - Home Depot"},
-  {id:"und_pb34",g:"FLR",s:"Prep",o:["flr_prep"],d:"Underlayment - 3/4\" particleboard",u:"SF",h:0.024,m:1.00,fill:"floor",n:"~$30/sheet + staples - Home Depot"},
-  {id:"und_ply12",g:"FLR",s:"Prep",o:["flr_prep"],d:"Underlayment - 1/2\" plywood (where flooring maker requires)",u:"SF",h:0.022,m:1.61,fill:"floor",n:"~$50/sheet + staples - Home Depot"},
+  {id:"und_ply14",g:"FLR",s:"Prep",o:["flr_prep","flr_sheet","flr_lvp","flr_lvt","flr_hw","flr_shw","flr_lam","flr_tile","flr_carpet"],d:"Underlayment - 1/4\" underlayment plywood (sanded, fill-free face)",u:"SF",h:0.018,m:1.05,fill:"floor",n:"Standard under sheet vinyl & glue-down LVT"},
+  {id:"und_ply12",g:"FLR",s:"Prep",o:["flr_prep","flr_sheet","flr_lvp","flr_lvt","flr_hw","flr_shw","flr_lam","flr_tile","flr_carpet"],d:"Underlayment - 1/2\" BCX plywood",u:"SF",h:0.022,m:1.61,fill:"floor",n:"General underlayment & build-up"},
+  {id:"und_bcx58",g:"FLR",s:"Prep",o:["flr_prep","flr_sheet","flr_lvp","flr_lvt","flr_hw","flr_shw","flr_lam","flr_tile","flr_carpet"],d:"Underlayment - 5/8\" BCX plywood",u:"SF",h:0.024,m:1.70,fill:"floor",n:"Stiffening & build-up"},
+  {id:"und_bcx34",g:"FLR",s:"Prep",o:["flr_prep","flr_sheet","flr_lvp","flr_lvt","flr_hw","flr_shw","flr_lam","flr_tile","flr_carpet"],d:"Underlayment - 3/4\" BCX plywood",u:"SF",h:0.026,m:2.00,fill:"floor",n:"Heavy build-up; under tile on wide joist spacing"},
+  {id:"und_acx12",g:"FLR",s:"Prep",o:["flr_prep","flr_sheet","flr_lvp","flr_lvt","flr_hw","flr_shw","flr_lam","flr_tile","flr_carpet"],d:"Underlayment - 1/2\" ACX plywood (sanded A face)",u:"SF",h:0.022,m:1.90,fill:"floor",n:"Where a smooth face matters"},
+  {id:"und_acx34",g:"FLR",s:"Prep",o:["flr_prep","flr_sheet","flr_lvp","flr_lvt","flr_hw","flr_shw","flr_lam","flr_tile","flr_carpet"],d:"Underlayment - 3/4\" ACX plywood (sanded A face)",u:"SF",h:0.026,m:2.35,fill:"floor"},
+  {id:"und_pb12",g:"FLR",s:"Prep",o:["flr_prep","flr_sheet","flr_lvp","flr_lvt","flr_hw","flr_shw","flr_lam","flr_carpet"],d:"Underlayment - 1/2\" particleboard (dry areas only - not under tile or in baths)",u:"SF",h:0.020,m:0.83,fill:"floor"},
+  {id:"und_pb34",g:"FLR",s:"Prep",o:["flr_prep","flr_sheet","flr_lvp","flr_lvt","flr_hw","flr_shw","flr_lam","flr_carpet"],d:"Underlayment - 3/4\" particleboard (dry areas only - not under tile or in baths)",u:"SF",h:0.024,m:1.00,fill:"floor"},
   {id:"und_fill",g:"FLR",s:"Prep",o:["flr_prep","flr_sheet","flr_lvt"],d:"Fill & sand underlayment seams and fastener heads",u:"SF",h:0.006,m:0.09,fill:"floor"},
   {id:"und_prime",g:"FLR",s:"Prep",o:["flr_sheet","flr_lvt"],d:"Floor primer - seal underlayment before adhesive",u:"SF",h:0.005,m:0.16,fill:"floor",n:"Henry 336 ~$26/gal, ~150 SF per gal"},
   {id:"und_level",g:"FLR",s:"Prep",o:["flr_prep","flr_tile","flr_lvp"],d:"Floor patch / self-leveling compound",u:"SF",h:0.030,m:0.90,fill:null,n:"Henry 555 ~$35 per 40 lb bag, ~40 SF at 1/8\""},
@@ -928,7 +939,8 @@ function finSource(r,g){
 function finAutoQty(step,src,r){
   if(step.fq==="src") return src;
   const d=roomDims(r);
-  if(step.fq==="cut")  return r2(d.perim>0 ? Math.min(2*d.perim, src/2)    : src/4);
+  if(step.fq==="cut")  return r2(d.perim>0 ? (d.wall>0 ? 2*d.perim*Math.min(1,src/d.wall) : Math.min(2*d.perim, src/2)) : src/4);   // share of the room's wall lines
+  if(step.fq==="perim") return r2(d.perim>0 ? Math.min(d.perim, src/2) : Math.sqrt(src)*4);
   if(step.fq==="mask") return r2(d.perim>0 ? Math.min(1.25*d.perim, src/3) : src/6);
   return src;
 }
@@ -939,20 +951,27 @@ function finItem(it,cfg,G,s){
   const pf = G.prod ? finProdPrice(s,G,cfg.product)/FIN_REF[G.prod] : 1;
   const os = FIN_OVERSPRAY[cfg.method]||1;
   if(it.fk==="coat"){ h*=cfg.coats; m=m*cfg.coats*pf*os; d=`${it.d} - ${cfg.coats} coat${cfg.coats>1?"s":""} ${prod?prod[1]:""}${cfg.sheen?`, ${cfg.sheen.toLowerCase()}`:""} (${finMethodLabel(G,cfg.method).toLowerCase()})`; }
-  else if(it.fk==="cut"){ h*=cfg.coats+1; d=`${it.d} - ${cfg.coats+1} coats incl. primer`; }
+  else if(it.fk==="cut"){ const n=cfg.coats+(cfg._primeOn===false?0:1); h*=n; d=`${it.d} - ${n} coat${n>1?"s":""}${cfg._primeOn===false?"":" incl. primer"}`; }
   else if(it.fk==="prime"||it.fk==="stain"){ m*=os; d=`${it.d} (${finMethodLabel(G,cfg.method).toLowerCase()})`; }
   else if(it.fk==="mask"){ d=`${it.d} (for ${finMethodLabel(G,cfg.method).toLowerCase()})`; }
   return {...it, h:+h.toFixed(5), m:r2(m), d, _pr:cfg.primer||undefined, _mul:(it.fk==="prime"||it.fk==="stain")?os:1};
+}
+function stepOn(cfg,it,src){   // a step can start off (e.g. full priming on a repaint); stain steps are off when only clear-coat surfaces are checked
+  const st=cfg.st[it.id]||{}; if(st.off!==undefined) return !st.off;
+  if(it.def==="off") return false;
+  if((it.fk==="stain"||/_cond$/.test(it.id)) && src && src.parts.length && src.parts.every(p=>/^rc_/.test(p.id))) return false;
+  return true;
 }
 function finLines(r,job){
   const s=job.settings, out=[];
   for(const g in FIN_GROUPS){
     const cfg=finCfg(r,g); if(cfg.off) continue;
     const src=finSource(r,g); if(!(src.q>0)) continue;
-    const G=FIN_GROUPS[g];
-    for(const it of job.items.filter(i=>i.fin===g)){
+    const G=FIN_GROUPS[g], steps=job.items.filter(i=>i.fin===g);
+    cfg._primeOn = steps.some(i=>i.fk==="prime"&&stepOn(cfg,i,src));
+    for(const it of steps){
       if(it.fk==="mask") continue;          // masking now lives in Prep & protection
-      const st=cfg.st[it.id]||{}; if(st.off) continue;
+      const st=cfg.st[it.id]||{}; if(!stepOn(cfg,it,src)) continue;
       const q = st.q!==undefined && st.q!=="" ? +st.q : finAutoQty(it,src.q,r);
       if(!(q>0)) continue;
       const fi=finItem(it,cfg,G,s);
@@ -985,10 +1004,10 @@ const CAB_IDS = ["cab_base_s","cab_up_s","cab_base_m","cab_up_m","cab_base_c","c
 const sumIds = (L,ids) => L.filter(l=>l.item&&ids.includes(l.item.id)).reduce((a,l)=>a+l.qty,0);
 const PROT = {
   pwall:{label:"Wall & ceiling painting", g:"PNT", methods:["brush","sprayroll","spray"],
-    trig:L=>sumIds(L,["pnt_1coat","pnt_touch","pnt_wall","pnt_ceil","pnt_wallpaper","pnt_stain_sf","pnt_clear_sf"])+L.filter(l=>l.fin==="dry").reduce((a,l)=>a+(l.item.fk==="coat"?l.qty:0),0)},
+    trig:L=>sumIds(L,["pnt_1coat","pnt_touch","pnt_wall","pnt_ceil","pnt_wallpaper","pnt_stain_sf","pnt_clear_sf"])+L.filter(l=>["dry","dryc","rwall","rceil"].includes(l.fin)).reduce((a,l)=>a+(l.item.fk==="coat"?l.qty:0),0)},
   ptrim:{label:"Trim, door & wood finishing", g:"PNT", methods:["brush","spray"],
-    trig:L=>sumIds(L,["pnt_base","pnt_case","pnt_door","pnt_crown","pnt_wintrim","pnt_stain_trim","pnt_stain_door","pnt_clear_trim","pnt_clear_door","pnt_strip_trim","pnt_strip_door","pnt_strip_win","pnt_scuff"])+L.filter(l=>["trimP","trimS","doors"].includes(l.fin)&&(l.item.fk==="coat")).reduce((a,l)=>a+l.qty,0)},
-  pcab:{label:"Cabinet painting & refinishing", g:"PNT", methods:["brush","spray"], trig:L=>sumIds(L,["pnt_cab","pnt_stain_cab","pnt_strip_cab"])},
+    trig:L=>sumIds(L,["pnt_base","pnt_case","pnt_door","pnt_crown","pnt_wintrim","pnt_stain_trim","pnt_stain_door","pnt_clear_trim","pnt_clear_door","pnt_strip_trim","pnt_strip_door","pnt_strip_win","pnt_scuff"])+L.filter(l=>["trimP","trimS","doors","rtrim","rdoor","wdoor"].includes(l.fin)&&(l.item.fk==="coat")).reduce((a,l)=>a+l.qty,0)},
+  pcab:{label:"Cabinet painting & refinishing", g:"PNT", methods:["brush","spray"], trig:L=>sumIds(L,["pnt_cab","pnt_stain_cab","pnt_strip_cab"])+L.filter(l=>l.fin==="rcab"&&l.item.fk==="coat").reduce((a,l)=>a+l.qty,0)},
   pdry:{label:"Drywall", g:"DRY", trig:L=>sumIds(L,["dry_new","dry_hang","dry_dem","dry_skim","dry_popcorn"])+sumIds(L,["dry_patch"])*4},
   pdemo:{label:"Demolition", g:"GEN", trig:L=>L.filter(l=>l.item&&["Demo","Remove"].includes(l.item.s)&&!l.item.r).reduce((a,l)=>a+l.qty,0)},
   pflr:{label:"Flooring", g:"FLR", trig:L=>L.filter(l=>l.item&&l.item.g==="FLR"&&l.item.s==="Install").reduce((a,l)=>a+l.qty,0)},
@@ -1202,11 +1221,11 @@ const MAT_GROUPS = [
     ["Strippers, deglosser & wallpaper",["stripper","degloss","wpremove","wpsize","wpadh"]],["Exterior paint & stain",["extpaint","extstain"]]]},
   {t:"Paint sundries", c:"#5b6b2e", subs:[["",["caulk","filler","sandp","tack","sund","pyramids","rrp","clean"]]]},
   {t:"Protection & dust control", c:"#b35c1e", subs:[["",["tape","paper","maskfilm","plastic","plastic6","ramboard","zipdoor","runner"]]]},
-  {t:"Framing & structural", c:"#7a4b2a", subs:[["Lumber",["stud","stud10","s26","s28","s210","post","lvl","hanger"]],["Sheet goods",["ply34","ply12","pb12","pb34","bply"]],["Fasteners & adhesives",["nails","screws","adh","shims"]]]},
+  {t:"Framing & structural", c:"#7a4b2a", subs:[["Lumber",["stud","stud10","s26","s28","s210","post","lvl","hanger"]],["Sheet goods",["ply34","ply12","bply"]],["Fasteners & adhesives",["nails","screws","adh","shims"]]]},
   {t:"Drywall & plaster", c:"#56606b", subs:[["Board",["dw12","dw58","blue"]],["Compound & tape",["mudap","mudhot","tapep","tapem","bead","dwscr"]],["Plaster",["bond","washers","vplaster"]],["Drop ceiling",["grid"]]]},
   {t:"Tile setting", c:"#237a77", subs:[["Backer & waterproofing",["cbu","cbu14","cbuscr","alktape","redgard","ditra"]],["Thinset, grout & sealer",["thinset","grout","gseal"]],
     ["Shower parts",["pankit","niche","bench","linear"]],["Edge trim & sealants",["schluter","silicone"]],["Stone veneer & mortar",["lath","types","stonemortar"]]]},
-  {t:"Flooring install", c:"#8a6d1f", subs:[["Prep & leveling",["leveler","patch","flprimer","ustaple"]],["Pads & adhesives",["lvpad","lampad","vadh","hwadh","felt","cleats"]],
+  {t:"Flooring install", c:"#8a6d1f", subs:[["Underlayment panels",["uply14","bcx12","bcx58","bcx34","acx12","acx34","pb12","pb34"]],["Prep & leveling",["leveler","patch","flprimer","ustaple"]],["Pads & adhesives",["lvpad","lampad","vadh","hwadh","felt","cleats"]],
     ["Carpet & transitions",["tackstrip","zbar","trans"]],["Hardwood refinishing",["hwfin","sandflr"]]]},
   {t:"Trim & finish carpentry", c:"#6b3f7a", subs:[["Baseboard & shoe",["x_fnc_p314","x_fnc_fj4","x_fnc_p514","x_fnc_shoe","x_fnc_cove2","x_fnc_s314","x_fnc_s514"]],
     ["Casing & window trim",["pcase7","scase7","stool","sstool","extjamb"]],["Crown & chair rail",["x_fnc_crownp","x_fnc_crowns","x_fnc_chair","x_fnc_crownpf"]],
@@ -1256,7 +1275,7 @@ function insPricesTable(){
           <td class="r">${isA?`<input class="wide" type="number" step="any" min="0" data-insp="${esc(k)}" data-ipk="hi" value="${o.hi??b.allow[1]}" aria-label="Installed allowance high">`:"-"}</td>
           <td class="r num">${isA?"allowance":money(unitParts(insItem({...DEFAULT_ITEMS.find(i=>i.id===id)},{it:t,iR:R},S),S,"std").full)}</td></tr>`; })).join("");
   }).join("");
-  return `<div class="tablewrap"><table class="pb"><thead><tr><th class="l">Product</th><th>Standard:<br>hours per unit</th><th>Your material cost<br>per unit (before waste)</th><th>Sub installed<br>low $ per unit</th><th>Sub installed<br>high $ per unit</th><th>Price per unit<br>(standard)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="tablewrap"><table class="pb ins"><thead><tr><th class="l">Product</th><th>Standard:<br>hours per unit</th><th>Your material cost<br>per unit (before waste)</th><th>Sub installed<br>low $ per unit</th><th>Sub installed<br>high $ per unit</th><th>Price per unit<br>(standard)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 
@@ -1314,7 +1333,11 @@ function famOf(l,job){
   const S=job.settings, room=null;
   const FP=(k,d)=>MATS[k]?matP(S,k):d;
   if(P.k==="wallpaint") return g("wallpaint","Wall paint",FP("wallpaint",P.price));
-  if(it.fin==="dry"&&it.fk==="coat") return g("wallpaint","Wall paint",null);
+  if((it.fin==="dry"||it.fin==="rwall")&&it.fk==="coat") return g("wallpaint","Wall paint",null);
+  if((it.fin==="rceil"||it.fin==="dryc")&&it.fk==="coat") return g("ceilpaint","Ceiling paint",null);
+  if(["rtrim","rdoor","rcab"].includes(it.fin)&&it.fk==="coat") return g("trimpaint","Trim & door paint",null);
+  if(["wdoor","wsurf"].includes(it.fin)&&it.fk==="stain") return g("stain","Wood stain",null);
+  if(["wdoor","wsurf"].includes(it.fin)&&it.fk==="coat") return g("clear","Clear coat",null);
   if(P.k==="ceilpaint") return g("ceilpaint","Ceiling paint",FP("ceilpaint",P.price));
   if(P.k==="trimpaint") return g("trimpaint","Trim & door paint",FP("trimpaint",P.price));
   if((it.fin==="trimP"||it.fin==="doors")&&it.fk==="coat") return g("trimpaint","Trim & door paint",null);
@@ -1618,7 +1641,7 @@ DEFAULT_ITEMS.push(
   HM("Water mitigation",{id:"hmr_wtr_dry",o:["hmr_water"],d:"Drying equipment - dehumidifier & air movers (per day)",u:"EA",m:250}),
   HM("Water mitigation",{id:"hmr_wtr_am",o:["hmr_water"],d:"Antimicrobial treatment of wet framing",u:"SF",m:0.75}),
   /* ---- wall & ceiling finishes ---- */
-  H({id:"pnt_wphang",g:"PNT",s:"Walls",o:["pnt_wp"],d:"Wallpaper - prep, size wall & hang",u:"SF",h:0.03,m:0.15,allow:[1.5,7],an:"Wallpaper",fill:"wall"}),
+  H({id:"pnt_wphang",g:"PNT",s:"Wallpaper",o:["pnt_wp"],d:"Wallpaper - prep, size wall & hang",u:"SF",h:0.03,m:0.15,allow:[1.5,7],an:"Wallpaper",fill:"wall"}),
   H({id:"wfn_ship",g:"FNC",s:"Wall & ceiling paneling",o:["trm_plank"],d:"Shiplap / tongue & groove wall boards - install",u:"SF",h:0.06,m:0.25,allow:[1.5,5],an:"Plank boards",fill:"wall"}),
   H({id:"wfn_shipc",g:"FNC",s:"Wall & ceiling paneling",o:["trm_plank"],d:"Shiplap / tongue & groove ceiling - install",u:"SF",h:0.09,m:0.30,allow:[1.5,6],an:"Plank boards",fill:"floor"}),
   H({id:"fnc_beam",g:"FNC",s:"Wall & ceiling paneling",o:["trm_ceil"],d:"Faux box beam - build & install",u:"LF",h:0.60,m:9}),
@@ -1816,7 +1839,7 @@ function materialOrders(job,roomLineSets,apply){
     if(g.allow){ if(apply) for(const l of g.lines){ l.allow.lo=r2(l.allow.lo*f); l.allow.hi=r2(l.allow.hi*f); } g.cost=0; }
     else { g.cost=r2(g.order*g.price); if(apply) for(const p of g.parts) p.l._tgt+=p.need*f*g.price; }
   }
-  if(apply) roomLineSets.forEach(({lines})=>lines.forEach(l=>{ if(l._tgt>0) setLineMat(l,r2(l._tgt),s); }));
+  if(apply) roomLineSets.forEach(({lines})=>lines.forEach(l=>{ if(l._tgt>0 && !(l.item&&l.item.r)) setLineMat(l,r2(l._tgt),s); }));   // subs keep their own price / bid
   const order=CATS.map(c=>c.c).concat(["SUN","PRO","EXT","SVC"]);
   rows.sort((a,b)=>order.indexOf(a.cat)-order.indexOf(b.cat) || a.name.localeCompare(b.name) || a.sel.localeCompare(b.sel));
   return {rows};
@@ -1837,8 +1860,10 @@ const MATS = {
   hanger:["Joist / beam hanger (Simpson)","each",6.5,1,"FRM"], post:["4x4 x 8' post, pressure-treated","piece",16,1,"FRM"],
   nails:["Framing nails 3-1/4\" (5 lb box)","box (~400)",28,400,"FRM"], screws:["Construction / structural screws (5 lb box)","box (~300)",42,300,"FRM"],
   adh:["Construction adhesive (PL 400)","tube",6.5,1,"FRM"], shims:["Wood shims","bundle of 42",5.5,42,"FRM"],
-  ply34:["3/4\" T&G plywood subfloor 4x8","sheet",58,32,"FRM"], ply12:["1/2\" plywood 4x8","sheet",42,32,"FRM"], pb12:["1/2\" particleboard underlayment 4x8","sheet",26,32,"FRM"],
-  pb34:["3/4\" particleboard 4x8","sheet",32,32,"FRM"], bply:["3/4\" birch plywood 4x8 (built-ins)","sheet",78,1,"FRM"],
+  ply34:["3/4\" T&G plywood subfloor 4x8","sheet",58,32,"FRM"], ply12:["1/2\" plywood 4x8","sheet",42,32,"FRM"], pb12:["1/2\" particleboard underlayment 4x8","sheet",26,32,"FLR"],
+  pb34:["3/4\" particleboard 4x8","sheet",32,32,"FLR"],
+  uply14:["1/4\" underlayment plywood 4x8 (sanded, fill-free face)","sheet",32,32,"FLR"], bcx12:["1/2\" BCX plywood 4x8","sheet",40,32,"FLR"], bcx58:["5/8\" BCX plywood 4x8","sheet",48,32,"FLR"],
+  bcx34:["3/4\" BCX plywood 4x8","sheet",58,32,"FLR"], acx12:["1/2\" ACX plywood 4x8 (sanded A face)","sheet",55,32,"FLR"], acx34:["3/4\" ACX plywood 4x8 (sanded A face)","sheet",70,32,"FLR"], bply:["3/4\" birch plywood 4x8 (built-ins)","sheet",78,1,"FRM"],
   dw12:["1/2\" drywall 4x8","sheet",16,32,"DRY"], dw58:["5/8\" Type X drywall 4x8","sheet",20,32,"DRY"], blue:["1/2\" blueboard 4x8 (veneer plaster)","sheet",22,32,"DRY"],
   mudap:["All-purpose joint compound","4.5 gal bucket",22,1,"DRY"], mudhot:["Setting compound / hot mud","18 lb bag",18,1,"DRY"],
   tapep:["Paper joint tape","500 ft roll",6,500,"DRY"], tapem:["Fiberglass mesh tape","300 ft roll",9,300,"DRY"], bead:["Corner bead","8 ft piece",4.5,8,"DRY"],
@@ -1916,7 +1941,8 @@ const RECIPES = {
   til_seal:R_("gseal:1,silicone:0.05"), til_bench:R_("bench:1,thinset:10,redgard:6"), flr_cbu:R_("cbu14:1,thinset:1,cbuscr:2.7,alktape:0.4"), flr_ditra:R_("ditra:1,thinset:1"),
   til_stone:R_("lath:1,types:1,stonemortar:1"), fpl_stone:R_("lath:1,types:1,stonemortar:1"), acc_curbless:R_("linear:1,redgard:20,thinset:40"),
   fpl_hearth:R_("cbu:15,thinset:10,stud:4,screws:20"), fpl_surr:R_("stud:4,cbu:30,cbuscr:80,thinset:5"), fpl_repoint:R_("types:1.5"),
-  und_sub:R_("ply34:1,adh:0.025,screws:3"), und_pb12:R_("pb12:1,ustaple:1"), und_pb34:R_("pb34:1,ustaple:1"), und_ply12:R_("ply12:1,ustaple:1"),
+  und_sub:R_("ply34:1,adh:0.025,screws:3"), und_pb12:R_("pb12:1,ustaple:1"), und_pb34:R_("pb34:1,ustaple:1"), und_ply12:R_("bcx12:1,ustaple:1,adh:0.025"),
+  und_ply14:R_("uply14:1,ustaple:1.5"), und_bcx58:R_("bcx58:1,ustaple:1,adh:0.025"), und_bcx34:R_("bcx34:1,screws:3,adh:0.025"), und_acx12:R_("acx12:1,ustaple:1,adh:0.025"), und_acx34:R_("acx34:1,screws:3,adh:0.025"),
   und_fill:R_("patch:1"), und_prime:R_("flprimer:1"), und_level:R_("leveler:1,flprimer:1"), und_prep:R_("dwscr:0.5,sandp:0.001"),
   fcv_sheet:R_("vadh:0.5"), flr_lvpad:R_("lvpad:1"), fcv_lvt:R_("vadh:1"), flr_hw:R_("hwadh:1"), flr_shw:R_("felt:1,cleats:1"), flr_lam:R_("lampad:1"),
   flr_refin:R_("sandflr:1,hwfin:3"), flr_tack:R_("tackstrip:1"), fcc_tuck:R_("zbar:1"), fcv_trans:R_("trans:1"), fcv_toe:R_("shims:2,adh:0.05"),
@@ -1980,11 +2006,163 @@ function syncRecipePrices(job){ const s=job.settings;
 // default item prices come from the recipes (old built-in prices kept to spot prices you typed yourself)
 const OLD_M = {}; for(const it of DEFAULT_ITEMS){ OLD_M[it.id]=it.m; if(RECIPES[it.id]){ const m=recipeM(it,DEFAULT_SETTINGS); if(m!=null) it.m=m; } }
 
+/* ---------------- one skill per line: repainting, wood finishing, drywall textures, overlap checks ----------------
+   Every painting line is a single skill (cut-in, prime, each finish coat...). Existing surfaces use the same
+   step-by-step setup as new work, and their quantities leave out anything new that is already being finished. */
+Object.assign(FIN_GROUPS,{
+  rwall:{label:"Repaint existing walls", u:"SF", prod:"wall", methods:["brush","sprayroll","spray"], sheens:["Flat","Matte","Eggshell","Satin","Semi-gloss"], sheenDef:2, src:{rp_wall:1}, legacy:[]},
+  rceil:{label:"Repaint existing ceilings", u:"SF", prod:"wall", methods:["brush","sprayroll","spray"], sheens:["Flat","Matte","Eggshell"], sheenDef:0, src:{rp_ceil:1}, legacy:[]},
+  rtrim:{label:"Repaint existing trim", u:"LF", prod:"enamel", methods:["brush","spray"], sheens:["Satin","Semi-gloss","Gloss"], sheenDef:1, src:{rp_base:1, rp_case:17, rp_win:18, rp_crown:1.3}, legacy:[]},
+  rdoor:{label:"Repaint existing doors (both sides)", u:"EA", prod:"enamel", methods:["brush","spray"], sheens:["Satin","Semi-gloss","Gloss"], sheenDef:1, src:{rp_door:1}, legacy:[]},
+  rcab:{label:"Paint existing cabinets", u:"LF", prod:"enamel", methods:["brush","spray"], sheens:["Satin","Semi-gloss","Gloss"], sheenDef:1, src:{rp_cab:1}, legacy:[]},
+  wdoor:{label:"Stain & clear coat - doors", u:"EA", prod:"clear", methods:["brush","spray"], sheens:["Matte","Satin","Semi-gloss","Gloss"], sheenDef:1, src:{rf_door:1, rc_door:1}, legacy:[]},
+  wsurf:{label:"Stain & clear coat - paneling, ceilings, built-ins & cabinets", u:"SF", prod:"clear", methods:["brush","spray"], sheens:["Matte","Satin","Semi-gloss","Gloss"], sheenDef:1, src:{rf_sf:1, rc_sf:1, rf_cab:12, rc_cab:12}, legacy:[]}
+});
+Object.assign(FIN_GROUPS.trimS.src,{rf_trim:1, rc_trim:1});
+FIN_GROUPS.dryc={label:"Finish - new ceiling drywall", u:"SF", prod:"wall", methods:["brush","sprayroll","spray"], sheens:["Flat","Matte","Eggshell"], sheenDef:0, src:{dry_ceil:1}, legacy:[]};
+Object.assign(FIN_VARIETY,{dryc:"Ceiling color", rwall:"Wall color", rceil:"Ceiling color", rtrim:"Trim color", rdoor:"Door color", rcab:"Cabinet color", wdoor:"Stain color", wsurf:"Stain color"});
+// pure-skill production rates (Standard difficulty, brush & roll; spraying and difficulty multiply these)
+const PAINT_RATES = {fin_tp_prep:0.008, fin_tp_caulk:0.006, fin_tp_prime:0.004, fin_tp_coat:0.009, fin_ts_prep:0.008, fin_ts_cond:0.003, fin_ts_stain:0.008, fin_ts_seal:0.006, fin_ts_coat:0.007,
+  fin_dr_prep:0.25, fin_dr_prime:0.30, fin_dr_coat:0.35, fin_dw_prep:0.0012, fin_dw_cut:0.007, fin_dw_prime:0.0028, fin_dw_coat:0.0030, fin_pt_prime:0.15};
+for(const [id,h] of Object.entries(PAINT_RATES)){ const it=DEFAULT_ITEMS.find(i=>i.id===id); if(it) it.h=h; }
+const FS=(fin,s,fk,fq,id,d,u,h,m,x)=>Object.assign({id,fin,g:"PNT",s,fk,fq,d,u,h,m,o:[],fill:null},x||{});
+DEFAULT_ITEMS.push(
+  FS("dryc","Finish - new ceiling drywall","prep","src","fin_dc_prep","Sand touch-up, vacuum & wipe dust","SF",0.0012,0.01),
+  FS("dryc","Finish - new ceiling drywall","cut","perim","fin_dc_cut","Cut-in - ceiling edge","LF",0.007,0),
+  FS("dryc","Finish - new ceiling drywall","prime","src","fin_dc_prime","Prime - PVA drywall primer","SF",0.0032,0.1),
+  FS("dryc","Finish - new ceiling drywall","coat","src","fin_dc_coat","Finish coats","SF",0.0040,0.19,{n:"Hours & material are per coat"}),
+  FS("rwall","Repaint existing walls","cut","cut","fin_rw_cut","Cut-in - ceiling line, corners & trim","LF",0.007,0),
+  FS("rwall","Repaint existing walls","prime","src","fin_rw_prime","Prime - full coat (color change, stains, many patches)","SF",0.0028,0.1,{def:"off"}),
+  FS("rwall","Repaint existing walls","coat","src","fin_rw_coat","Finish coats","SF",0.0030,0.194,{n:"Hours & material are per coat"}),
+  FS("rceil","Repaint existing ceilings","cut","perim","fin_rc_cut","Cut-in - ceiling edge","LF",0.007,0),
+  FS("rceil","Repaint existing ceilings","prime","src","fin_rc_prime","Prime - full coat (stains or color change)","SF",0.0032,0.1,{def:"off"}),
+  FS("rceil","Repaint existing ceilings","coat","src","fin_rc_coat","Finish coats","SF",0.0040,0.19,{n:"Hours & material are per coat"}),
+  FS("rtrim","Repaint existing trim","prep","src","fin_rt_prep","Scuff-sand, fill & wipe","LF",0.006,0.03),
+  FS("rtrim","Repaint existing trim","prep","src","fin_rt_caulk","Re-caulk open joints & top edges","LF",0.004,0.03),
+  FS("rtrim","Repaint existing trim","prime","src","fin_rt_prime","Spot prime bare wood & fills","LF",0.003,0.02),
+  FS("rtrim","Repaint existing trim","coat","src","fin_rt_coat","Finish coats","LF",0.009,0.12,{n:"Hours & material are per coat"}),
+  FS("rdoor","Repaint existing doors (both sides)","prep","src","fin_rd_prep","Remove hardware, scuff-sand & fill","EA",0.25,2),
+  FS("rdoor","Repaint existing doors (both sides)","prime","src","fin_rd_prime","Prime - full (bare wood or color change)","EA",0.30,4,{def:"off"}),
+  FS("rdoor","Repaint existing doors (both sides)","coat","src","fin_rd_coat","Finish coats, slab & jamb","EA",0.35,11,{n:"Hours & material are per coat"}),
+  FS("rcab","Paint existing cabinets","prep","src","fin_rk_prep","Remove doors & hardware, label, degloss & scuff-sand","LF",0.35,1),
+  FS("rcab","Paint existing cabinets","prime","src","fin_rk_prime","Bonding primer","LF",0.20,2),
+  FS("rcab","Paint existing cabinets","coat","src","fin_rk_coat","Finish coats","LF",0.20,3,{n:"Hours & material are per coat"}),
+  FS("rcab","Paint existing cabinets","prep","src","fin_rk_reset","Reinstall doors & hardware, adjust","LF",0.15,0),
+  FS("wdoor","Stain & clear coat - doors","prep","src","fin_wd_prep","Sand, vacuum & tack","EA",0.30,1.5),
+  FS("wdoor","Stain & clear coat - doors","prep","src","fin_wd_cond","Pre-stain wood conditioner (softwoods)","EA",0.10,1),
+  FS("wdoor","Stain & clear coat - doors","stain","src","fin_wd_stain","Stain - apply & wipe","EA",0.30,1.5),
+  FS("wdoor","Stain & clear coat - doors","prime","src","fin_wd_seal","Sanding sealer & scuff-sand","EA",0.25,1.5),
+  FS("wdoor","Stain & clear coat - doors","coat","src","fin_wd_coat","Clear coats","EA",0.30,3,{n:"Hours & material are per coat"}),
+  FS("wsurf","Stain & clear coat - surfaces","prep","src","fin_ws_prep","Sand, vacuum & tack","SF",0.006,0.02),
+  FS("wsurf","Stain & clear coat - surfaces","prep","src","fin_ws_cond","Pre-stain wood conditioner (softwoods)","SF",0.002,0.02),
+  FS("wsurf","Stain & clear coat - surfaces","stain","src","fin_ws_stain","Stain - apply & wipe","SF",0.006,0.03),
+  FS("wsurf","Stain & clear coat - surfaces","prime","src","fin_ws_seal","Sanding sealer & scuff-sand","SF",0.005,0.03),
+  FS("wsurf","Stain & clear coat - surfaces","coat","src","fin_ws_coat","Clear coats","SF",0.005,0.05,{n:"Hours & material are per coat"})
+);
+Object.assign(PACK,{fin_dc_coat:{n:"gallon",prod:true,sk:"wall"}, fin_rw_coat:{n:"gallon",prod:true,sk:"wall"}, fin_rc_coat:{n:"gallon",prod:true,sk:"wall"}, fin_rt_coat:{n:"gallon",prod:true,sk:"trim"}, fin_rd_coat:{n:"gallon",prod:true,sk:"trim"},
+  fin_rk_coat:{n:"gallon",prod:true,sk:"trim"}, fin_wd_coat:{n:"gallon",prod:true}, fin_ws_coat:{n:"gallon",prod:true}, fin_wd_stain:{n:"gallon",price:60,k:"stain",sk:"stain"}, fin_ws_stain:{n:"gallon",price:60,k:"stain",sk:"stain"}});
+Object.assign(RECIPES,{fin_dc_prep:R_("sandp:0.0007"), fin_dc_prime:R_("#pva:1"), fin_rw_prime:R_("#latexpr:1"), fin_rc_prime:R_("#latexpr:1"), fin_rt_prep:R_("sandp:0.0015,filler:0.0017"), fin_rt_caulk:R_("caulk:0.5"), fin_rt_prime:R_("#enund:0.2"),
+  fin_rd_prep:R_("sandp:0.1,filler:0.02"), fin_rd_prime:R_("#enund:30"), fin_rk_prep:R_("degloss:12,sandp:0.1,tack:0.05"), fin_rk_prime:R_("#bondpr:12"),
+  fin_wd_prep:R_("sandp:0.1,tack:0.05"), fin_wd_cond:R_("cond:48"), fin_wd_seal:R_("sealer:48"), fin_ws_prep:R_("sandp:0.001,tack:0.0005"), fin_ws_cond:R_("cond:1"), fin_ws_seal:R_("sealer:1")});
+// what you check in the room: the surface and how much of it - the steps and price are in Finishes below
+const TRIG_GROUP = {rp_wall:"rwall", rp_ceil:"rceil", rp_base:"rtrim", rp_case:"rtrim", rp_win:"rtrim", rp_crown:"rtrim", rp_door:"rdoor", rp_cab:"rcab",
+  rf_trim:"trimS", rc_trim:"trimS", rf_door:"wdoor", rc_door:"wdoor", rf_sf:"wsurf", rc_sf:"wsurf", rf_cab:"wsurf", rc_cab:"wsurf"};
+const TG=(id,s,o,d,u,fill)=>({id,g:"PNT",s,o:[o],d,u,h:0,m:0,fill:fill||null,trig:true});
+DEFAULT_ITEMS.push(
+  TG("rp_wall","Repaint existing","pnt_walls","Repaint existing walls","SF","wallnet"), TG("rp_ceil","Repaint existing","pnt_ceil","Repaint existing ceilings","SF","ceilnet"),
+  TG("rp_base","Repaint existing","pnt_trim","Repaint existing baseboard","LF","basenet"), TG("rp_case","Repaint existing","pnt_trim","Repaint existing door casing - per side","EA"),
+  TG("rp_win","Repaint existing","pnt_trim","Repaint existing window trim - per window","EA"), TG("rp_crown","Repaint existing","pnt_trim","Repaint existing crown molding","LF"),
+  TG("rp_door","Repaint existing","pnt_trim","Repaint existing doors - slab & jamb, both sides","EA"), TG("rp_cab","Repaint existing","pnt_cab","Paint existing cabinets - LF of cabinet","LF"),
+  TG("rf_trim","Stain & clear coat","pnt_stain","Stain & clear coat - trim (bare or new wood)","LF"), TG("rc_trim","Stain & clear coat","pnt_clear","Clear coat only - trim","LF"),
+  TG("rf_door","Stain & clear coat","pnt_stain","Stain & clear coat - doors","EA"), TG("rc_door","Stain & clear coat","pnt_clear","Clear coat only - doors","EA"),
+  TG("rf_sf","Stain & clear coat","pnt_stain","Stain & clear coat - paneling, wood ceilings, built-ins","SF"), TG("rc_sf","Stain & clear coat","pnt_clear","Clear coat only - wood surfaces","SF"),
+  TG("rf_cab","Stain & clear coat","pnt_stain","Stain & clear coat - cabinets (LF of cabinet)","LF"), TG("rc_cab","Stain & clear coat","pnt_clear","Clear coat only - cabinets (LF of cabinet)","LF")
+);
+(function(){ const C=CATS.find(c=>c.c==="PNT"); C.subs=["Prep","Repaint existing","Stain & clear coat","Wallpaper"].concat(C.subs.filter(s=>!["Prep","Walls","Ceilings","Doors & trim","Stain & clear finish"].includes(s)));
+  const D=CATS.find(c=>c.c==="DRY"); if(!D.subs.includes("Texture")) D.subs.splice(D.subs.indexOf("Drywall")+1,0,"Texture"); })();
+// old bundled paint lines are replaced (saved estimates keep any that are in use)
+const OLD_PAINT = ["pnt_wall","pnt_1coat","pnt_touch","pnt_ceil","pnt_door","pnt_case","pnt_base","pnt_wintrim","pnt_crown","pnt_cab","pnt_stain_trim","pnt_stain_door","pnt_stain_cab","pnt_stain_sf","pnt_clear_trim","pnt_clear_door","pnt_clear_sf","pnt_degloss","pnt_sandcoat"];
+LEGACY_IDS.push(...OLD_PAINT);
+for(let i=DEFAULT_ITEMS.length-1;i>=0;i--) if(OLD_PAINT.includes(DEFAULT_ITEMS[i].id)) DEFAULT_ITEMS.splice(i,1);
+// quantities that leave out new work finished elsewhere
+const NET_FILL = {
+  wallnet:{base:"wall", minus:["dry_new","dry_hang","til_wall","til_bs","fnc_wains","fnc_panels","wfn_ship","pla_veneer"], lab:"walls"},
+  ceilnet:{base:"floor", minus:["dry_ceil","wfn_shipc","fnc_coffer","dry_drop"], lab:"ceiling"},
+  basenet:{base:"perim", minus:["fnc_p314","fnc_fj4","fnc_p514","fnc_cove2","fnc_s314","fnc_s514"], lab:"perim."}};
+function netFill(r,key){ const N=NET_FILL[key], d=roomDims(r); let less=0; const parts=[];
+  for(const id of N.minus){ const sl=r.sel[id]; if(sl&&sl.on){ const q=selQty(r,id,sl); if(q>0){ less+=q; parts.push({id,q}); } } }
+  return {total:d[N.base], less:r2(less), net:r2(Math.max(0,d[N.base]-less)), parts}; }
+// drywall: walls and ceilings are separate lines, each with a texture choice
+(function(){ const dn=DEFAULT_ITEMS.find(i=>i.id==="dry_new"); dn.d="Drywall - walls: hang, tape & finish"; dn.fill="wall";
+  DEFAULT_ITEMS.splice(DEFAULT_ITEMS.indexOf(dn)+1,0,{id:"dry_ceil",g:"DRY",s:"Drywall",o:["dry_new"],d:"Drywall - ceiling: hang, tape & finish",u:"SF",h:+(dn.h*1.3).toFixed(4),m:dn.m,fill:"floor"});
+  RECIPES.dry_ceil=RECIPES.dry_new; const c=DEFAULT_ITEMS.find(i=>i.id==="dry_ceil"); OLD_M.dry_ceil=c.m; c.m=recipeM(c,DEFAULT_SETTINGS);
+  const hg=DEFAULT_ITEMS.find(i=>i.id==="dry_hang"); if(hg) hg.d="Drywall repair - cut-out areas, hang, tape & 3 coats"; const pt=DEFAULT_ITEMS.find(i=>i.id==="dry_patch"); if(pt) pt.d="Drywall patch - small (up to 1 SF)";
+  for(const id of ["rp_wall","rp_ceil","rp_base","rp_case","rp_win","rp_crown","rp_door","rp_cab","rf_trim","rc_trim","rf_door","rc_door","rf_sf","rc_sf","rf_cab","rc_cab"]) OLD_M[id]=0;
+  for(const it of DEFAULT_ITEMS) if(/^fin_r|^fin_w/.test(it.id)&&RECIPES[it.id]){ OLD_M[it.id]=it.m; const m=recipeM(it,DEFAULT_SETTINGS); if(m!=null) it.m=m; }
+  for(const k of Object.keys(PAINT_RATES)) if(RECIPES[k]){ const it=DEFAULT_ITEMS.find(i=>i.id===k); if(it){ const m=recipeM(it,DEFAULT_SETTINGS); if(m!=null) it.m=m; } }
+})();
+MATS.popmix=["Acoustic / popcorn ceiling texture","bag",25,120,"DRY"];
+const TEXTURES = {l4:["Smooth - Level 4 (standard)",0,null], l5:["Smooth - Level 5 (skim coat)",0.012,"mudap:0.0083,sandp:0.0025"], op:["Orange peel (spray)",0.004,"mudap:0.004"],
+  kd:["Knockdown",0.006,"mudap:0.005"], sf:["Hand-applied / Santa Fe (hawk & trowel)",0.012,"mudap:0.007"], skip:["Skip trowel",0.009,"mudap:0.006"],
+  pop:["Popcorn / acoustic (ceilings)",0.006,"popmix:1"], match:["Match existing texture",0,null]};
+for(const [k,T] of Object.entries(TEXTURES)) if(T[2]) RECIPES["tx_"+k]=R_(T[2]);
+const TEX_ITEMS = {dry_new:"l4", dry_ceil:"l4", dry_hang:"match", dry_patch:"match"};
+function texSelect(id,cur){ const def=TEX_ITEMS[id], v=cur||def;
+  return `<div class="vz"><label>Texture</label><select data-txsel="${id}" aria-label="Texture">${Object.entries(TEXTURES).filter(([k])=>(k!=="pop"||id==="dry_ceil")&&(k!=="match"||def==="match"||v==="match")).map(([k,T])=>`<option value="${k}" ${v===k?"selected":""}>${esc(T[0])}${k===def?" (default)":""}</option>`).join("")}</select>${TEXTURES[v]&&TEXTURES[v][1]>0&&(id==="dry_new"||id==="dry_ceil")?`<span style="font-size:11px">adds its own line</span>`:""}</div>`; }
+function textureLine(r,it,sel,q,s,d){ const k=sel.tx; if(!(it.id==="dry_new"||it.id==="dry_ceil")||!k||!TEXTURES[k]||!(TEXTURES[k][1]>0)) return null;
+  const tx={id:"tx_"+k, g:"DRY", s:"Texture", d:`Texture - ${TEXTURES[k][0]} (${it.id==="dry_ceil"?"ceiling":"walls"})`, u:"SF", h:TEXTURES[k][1], m:0};
+  return {item:tx, g:"DRY", s:"Texture", desc:tx.d, u:"SF", parent:it.id, ...lineCalc(q,tx,s,d)}; }
+// fixes for overlaps found in the audit
+(function(){ const h=DEFAULT_ITEMS.find(i=>i.id==="app_hood"); if(h){ h.d="Range hood - install & connect to existing duct (new duct run: HVAC line)"; h.h=Math.min(h.h,2); }
+  for(const id of ["til_bs","til_wall","til_fire","til_shfl","flr_tile"]) if(RECIPES[id]) RECIPES[id]=RECIPES[id].filter(([k])=>k!=="gseal");
+  for(const id of ["til_bs","til_wall","til_fire","til_shfl","flr_tile"]){ const it=DEFAULT_ITEMS.find(i=>i.id===id); if(it){ OLD_M[id]=OLD_M[id]??it.m; const m=recipeM(it,DEFAULT_SETTINGS); if(m!=null) it.m=m; } }
+})();
+// lines that would charge for the same work twice
+const FIN_SRC_IDS = new Set(Object.values(FIN_GROUPS).flatMap(G=>Object.keys(G.src)).concat(...Object.values(NET_FILL).map(N=>N.minus)));
+const OVERLAPS = [
+  [["dor_rm"],["dem_case"],"Remove door, jamb & casing already includes the casing on that door."],
+  [["frm_dem"],["dry_dem"],"Remove wall already includes the drywall on both sides of that wall."],
+  [["til_dem"],["dry_dem"],"Remove wall tile already includes the backer - don't also remove drywall in the same area."],
+  [["app_hood"],["hvc_hood"],"The hood install connects to the existing duct - use the HVAC duct line only for a new duct run."],
+  [["app_dryere"],["hvc_dryer"],"The dryer install includes a vent connector - the HVAC line is for a new rigid run to outside."],
+  [["dry_skim"],["tex:l5"],"A Level 5 texture already includes a skim coat."],
+  [["cab_trim"],["fcv_toe"],"Cabinet fillers, scribe & toe-kick may already cover the toe-kick work."],
+  [OLD_PAINT,Object.keys(TRIG_GROUP),"An old-style paint line is still checked - painting is now priced step by step under Finishes. Uncheck the old line."]
+];
+function selOn(r,id){ if(id.startsWith("tex:")){ const k=id.slice(4); return ["dry_new","dry_ceil"].some(x=>r.sel[x]&&r.sel[x].on&&r.sel[x].tx===k); }
+  const s=r.sel[id]; return !!(s&&s.on&&(+s.q>0||selQty(r,id,s)>0||AUTO[id])); }
+function overlapsFor(r){ const out=[];
+  for(const [A,B,msg] of OVERLAPS){ const a=A.filter(id=>selOn(r,id)), b=B.filter(id=>selOn(r,id)); if(a.length&&b.length) out.push({ids:[...a,...b],msg}); }
+  { const pb=["und_pb12","und_pb34"].filter(id=>selOn(r,id)), wet=Object.keys(r.sel).filter(id=>/^(til_|flr_tile|flr_cbu|flr_ditra|til_pan)/.test(id)&&selOn(r,id));
+    if(pb.length&&(wet.length||/bath|powder|laundry|mud|kitchen/i.test(r.name||""))) out.push({ids:[...pb,...wet],msg:"Particleboard swells when it gets wet - use plywood (BCX / underlayment ply) or cement board under tile and in baths, kitchens & laundry."}); }
+  for(const [k,N] of Object.entries(NET_FILL)){ const tid=Object.keys(TRIG_GROUP).find(id=>(DEFAULT_ITEMS.find(i=>i.id===id)||{}).fill===k), s=tid&&r.sel[tid];
+    if(s&&s.on&&+s.q>0){ const nf=netFill(r,k); if(nf.less>0&&+s.q>nf.net+0.5) out.push({ids:[tid,...nf.parts.map(p=>p.id)],msg:`You typed ${qfmt(+s.q)} - but ${qfmt(nf.less)} of this room's ${N.lab} is new work already finished under Finishes (${qfmt(nf.net)} left to repaint).`}); } }
+  return out; }
+function overlapNote(r,id){ const o=overlapsFor(r).filter(x=>x.ids.includes(id)); return o.length?`<div class="unconf" style="margin-top:4px">⚠ Possible double charge: ${o.map(x=>esc(x.msg)).join(" ")}</div>`:""; }
+function checksCard(){ const rows=JOB.rooms.flatMap(r=>overlapsFor(r).map(o=>`<li><b>${esc(r.name||"Room")}:</b> ${esc(o.msg)} <span class="hint">(${o.ids.map(id=>esc(shortName(JOB.items.find(i=>i.id===id)||{d:id}))).join(", ")})</span></li>`));
+  return `<section class="card checks"><h2 style="margin:0 0 6px">Checks <small class="hint">· not printed</small></h2>${rows.length?`<p class="hint">Lines that may be charging for the same work twice:</p><ul style="margin:6px 0 0 18px">${rows.join("")}</ul>`:`<p class="hint">✓ No double charges found.</p>`}</section>`; }
+// general scope: fewer, clearer choices
+const SCOPE_REMAP = {trm_p314:"trm_bp", trm_p4:"trm_bp", trm_p514:"trm_bp", trm_s2:"trm_bs", trm_s314:"trm_bs", trm_s514:"trm_bs", flr_rmcarpet:"flr_demo", flr_rmhard:"flr_demo"};
+(function(){
+  for(const it of DEFAULT_ITEMS) if(it.o) it.o=[...new Set(it.o.map(k=>SCOPE_REMAP[k]||k))];
+  const relabel={trm_remove:"Demo / removal only", trm_reset:"Reset existing trim", trm_pcase:"Door casing - paint grade", trm_scase:"Door casing - stain grade", trm_pwin:"Window trim - paint grade",
+    trm_swin:"Window trim - stain grade", trm_crownp:"Crown - paint grade", trm_crowns:"Crown - stain grade", trm_chair:"Chair rail",
+    plm_demo:"Demo / removal only", ele_demo:"Demo / removal only", win_demo:"Demo / removal only", cab_demo:"Demo / removal only", ctp_demo:"Demo / removal only", til_demo:"Demo / removal only",
+    pnt_walls:"Repaint existing walls", pnt_ceil:"Repaint existing ceilings", pnt_trim:"Repaint existing doors & trim", pnt_cab:"Paint existing cabinets", pnt_stain:"Stain & clear coat", pnt_clear:"Clear coat only", pnt_strip:"Strip & refinish",
+    dry_new:"New / replace drywall (walls & ceilings)"};
+  for(const G of SCOPE){ const seen=new Set(); const opts=[];
+    for(const [k,l] of G.opts){ const nk=SCOPE_REMAP[k]||k; if(seen.has(nk)) continue; seen.add(nk);
+      opts.push([nk, nk==="trm_bp"?"Baseboard - paint grade (pick the profile in the room)":nk==="trm_bs"?"Baseboard - stain grade (pick the profile in the room)":nk==="flr_demo"?"Demo / removal only":relabel[nk]||l]); }
+    G.opts.splice(0,G.opts.length,...opts); }
+  const F=SCOPE.find(g=>g.g==="FNC"); if(F){ const ord=["trm_remove","trm_reset","trm_bp","trm_bs","trm_pcase","trm_scase","trm_pwin","trm_swin","trm_crownp","trm_crowns","trm_chair"]; F.opts.sort((a,b)=>{ const ia=ord.indexOf(a[0]), ib=ord.indexOf(b[0]); return (ia<0?99:ia)-(ib<0?99:ib); }); }
+})();
+
+for(const k in PRESETS) PRESETS[k]=[...new Set(PRESETS[k].map(x=>SCOPE_REMAP[x]||x))];
 const ROUND_NOTE = "Every line is built from real store products; this list adds them up across the job and orders whole packages - and that rounding is already in the line prices, so this list matches the estimate. Material quantities are priced in whole purchasable units (full gallons, sheets, boxes). Finishes marked as a separate selection are ordered and rounded on their own.";
 function materialsHTML(job){
   const t=totals(job), mo=t.mo, s=job.settings;
   const allMat=r2(t.rooms.reduce((a,x)=>a+x.mat,0));
-  const packaged=r2(mo.rows.filter(g=>!g.allow).reduce((a,g)=>a+g.cost,0));
+  const packaged=r2(mo.rows.filter(g=>!g.allow&&g.lines.some(l=>!(l.item&&l.item.r))).reduce((a,g)=>a+g.cost,0));
   const subMat=r2(t.rooms.reduce((a,x)=>a+x.lines.filter(l=>l.item&&l.item.r).reduce((b,l)=>b+l.matT,0),0));
   const body=CATS.map(c=>c.c).concat(["SUN","PRO","EXT","SVC"]).filter((c,i,a)=>a.indexOf(c)===i).map(gc=>{ const rs=mo.rows.filter(r=>r.cat===gc); if(!rs.length) return "";
     return `<tr class="catrow"><td class="desc" colspan="6">${esc(MAT_CATS[gc]&&!CATS.find(c=>c.c===gc)?MAT_CATS[gc]:catLabel(gc))}</td></tr>`+rs.map(g=>`<tr class="line">
@@ -2051,7 +2229,7 @@ function autoExplain(id,a){
 }
 const lineDiff = (r,sel) => sel.d || r.diff || "std";
 /* ---- room measurements fill quantities; accents split a line into extra finishes ---- */
-function fillQty(r,fill){ const d=roomDims(r); return fill==="floor"?d.floor:fill==="perim"?d.perim:fill==="wall"?d.wall:0; }
+function fillQty(r,fill){ if(typeof NET_FILL!=="undefined"&&NET_FILL[fill]) return netFill(r,fill).net; const d=roomDims(r); return fill==="floor"?d.floor:fill==="perim"?d.perim:fill==="wall"?d.wall:0; }
 let FILL_MAP=null;
 function itemFill(id){ if(!FILL_MAP){ FILL_MAP={}; for(const it of DEFAULT_ITEMS) FILL_MAP[it.id]=it.fill||null; } return FILL_MAP[id]||null; }
 function selQty(r,id,sl){ if(+sl.q>0) return +sl.q; const f=itemFill(id); return f?fillQty(r,f):0; }
@@ -2086,20 +2264,23 @@ function roomLines(r,job,ctx){
     }
     const q0 = +sel.q>0 ? +sel.q : (it.fill ? fillQty(r,it.fill) : 0);
     if(!(q0>0)) continue;
+    if(it.trig) continue;   // priced step by step under Finishes
     if(sel.pr) it={...it,_pr:sel.pr};
     const sp=splitAccents(sel,q0), af=!(+sel.q>0);
     if(sp.main>0) out.push({item:it, g:it.g, s:it.s, desc:it.d, u:it.u, v:selName(r,sel), autoFill:af, ...lineCalc(sp.main,it,s,d)});
     for(const x of sp.acc){ const nm=accName(r,x.a,x.i);
       out.push({item:it, g:it.g, s:it.s, desc:`${it.d} - accent: ${nm}`, u:it.u, v:nm, accent:true, ...lineCalc(x.q,it,s,d)});
       if(it.g==="PNT") out.push(accLabor(r,it.g,it.s,nm,s)); }
+    { const tl=textureLine(r,it,sel,q0,s,d); if(tl) out.push(tl); }
   }
   const touch=out.some(l=>l.item.id==="pnt_touch");
-  out.push(...finLines(r,job).filter(l=>!(touch&&l.item.id==="fin_pt_prime")));   // spot prime already in the touch-up line
+  const FL=finLines(r,job), rwp=FL.some(l=>l.item.id==="fin_rw_prime");
+  out.push(...FL.filter(l=>!((touch||rwp)&&l.item.id==="fin_pt_prime")));   // spot prime already in the wall priming
   out.push(...protDedupe(protLines(r,job,out.slice()),out));
   for(const c of (r.custom||[])){
     if(c.on && +c.q>0 && c.d){
       const base=r2(+c.q * (+c.p||0)), op=r2(base*((s.op||0)/100));
-      out.push({item:{h:0,m:0},g:"CUS",s:"",desc:c.d,u:c.u||"EA",qty:+c.q,d:"std",hrs:0,unit:+c.p||0,lab:0,mat:0,labT:0,matT:0,subT:0,base,tax:0,opMat:0,opSub:0,opGen:op,op,rcv:r2(base+op),custom:true});
+      out.push({item:{h:0,m:0},g:c.g||"CUS",s:c.g?"Custom":"",desc:c.d,u:c.u||"EA",qty:+c.q,d:"std",hrs:0,unit:+c.p||0,lab:0,mat:0,labT:0,matT:0,subT:0,base,tax:0,opMat:0,opSub:0,opGen:op,op,rcv:r2(base+op),custom:true});
     }
   }
   for(const c of (r.subs||[])){
@@ -2341,22 +2522,31 @@ function itemRow(r,it,dims,t,ix){
   const d=lineDiff(r,s);
   const pit = it.ia ? insItem(it,s,JOB.settings) : it;
   const p=unitParts(pit,JOB.settings,d);
-  const lines=t.rooms[ix].lines.filter(l=>l.item.id===it.id), line=lines[0];
+  const lines=t.rooms[ix].lines.filter(l=>l.item.id===it.id||l.parent===it.id), line=lines.find(l=>l.item.id===it.id);
   const sumH=r2(lines.reduce((a,l)=>a+(l.hrs||0),0)), sumT=r2(lines.reduce((a,l)=>a+l.rcv,0));
   const isAuto = !!AUTO[it.id];
   const autoNote = isAuto ? autoNoteHTML(it.id,s,t,ix) : "";
   let fillBtn="";
-  const fv = !it.fill ? 0 : it.fill==="floor"?dims.floor : it.fill==="perim"?dims.perim : dims.wall;
+  const fv = !it.fill ? 0 : fillQty(r,it.fill);
   if(it.fill && fv>0){
-    const lab = it.fill==="floor"?"floor":it.fill==="perim"?"perim.":"walls";
+    const lab = NET_FILL[it.fill]?NET_FILL[it.fill].lab : it.fill==="floor"?"floor":it.fill==="perim"?"perim.":"walls";
     fillBtn=`<button class="fill" type="button" data-act="fill" data-item="${it.id}" data-v="${fv}" title="Use room ${lab}: ${fv}">${lab}</button>`;
   }
   const allowTxt = line && line.fsPrice ? `<span class="allow" style="color:var(--accent)">Finish schedule price: ${money(line.fsPrice)}/${line.fsGal?"gal":esc(it.u)}${line.fsFirm?" - firm price, replaces the allowance":""}</span>`
     : pit.allow ? `<span class="allow" data-allow="${it.id}">${allowHTML(line,pit)}</span>` : "";
   const insTxt = it.ia ? `${INS_AREAS[it.id]?insRowControls(r,it,s):""}${INS_AREAS[it.id]&&INS_AREAS[it.id].note?`<small>${esc(INS_AREAS[it.id].note)}</small>`:""}${line&&line.unconf?`<div class="unconf" id="uc_${it.id}">⚠ Unconfirmed - auto-filled with the full room ${it.ia==="wall"?"wall area":it.ia==="floor"?"floor area":"perimeter"} (${qfmt(line.qty)} ${it.u}). Type the real amount or <button class="btn small" type="button" data-act="inscf" data-item="${it.id}">Confirm ${qfmt(line.qty)} ${it.u}</button></div>`:""}${s.on&&!(+s.q>0)&&!(insAuto(it,r)>0)?`<div class="unconf">Enter the room size or type the ${it.u} to price this line.</div>`:""}` : "";
+  const ov = s.on ? overlapNote(r,it.id) : "";
+  const netTxt = NET_FILL[it.fill] ? (()=>{ const nf=netFill(r,it.fill); return nf.less>0?`<small>Auto: ${qfmt(nf.total)} ${NET_FILL[it.fill].lab} − ${qfmt(nf.less)} new work finished under Finishes = ${qfmt(nf.net)}</small>`:""; })() : "";
+  if(it.trig){ const g=TRIG_GROUP[it.id], gt=t.rooms[ix].lines.filter(l=>l.fin===g).reduce((a,l)=>a+l.rcv,0);
+    return `<tr class="${s.on?"on":""}">
+    <td class="cb"><input type="checkbox" id="cb_${r.id}_${it.id}" data-item="${it.id}" ${s.on?"checked":""} aria-label="${esc(it.d)}"></td>
+    <td class="d"><label for="cb_${r.id}_${it.id}">${esc(it.d)}</label><small>Priced step by step under <b>Finishes - ${esc(FIN_GROUPS[g].label)}</b> below (prep, primer, coats, product &amp; method)</small>${netTxt}${ov}</td>
+    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}" value="${esc(s.q)}" placeholder="${it.fill&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
+    <td class="u">${unitCell(it.u)}</td><td colspan="4" class="hint" style="font-size:12px;text-align:right">${s.on&&gt?"all steps for this surface type →":""}</td>
+    <td class="t num" data-tot="${it.id}">${s.on&&gt?money(gt):""}</td></tr>`; }
   return `<tr class="${s.on?"on":""}">
     <td class="cb"><input type="checkbox" id="cb_${r.id}_${it.id}" data-item="${it.id}" ${s.on?"checked":""} aria-label="${esc(it.d)}"></td>
-    <td class="d"><label for="cb_${r.id}_${it.id}">${esc(it.d)}</label>${it.n?`<small>${esc(it.n)}</small>`:""}${insTxt}${allowTxt}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products (hover to see)</small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
+    <td class="d"><label for="cb_${r.id}_${it.id}">${esc(it.d)}</label>${it.n?`<small>${esc(it.n)}</small>`:""}${insTxt}${allowTxt}${netTxt}${ov}${s.on&&TEX_ITEMS[it.id]?texSelect(it.id,s.tx):""}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products (hover to see)</small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
     <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}" value="${esc(isAuto&&s.auto?"":s.q)}" placeholder="${isAuto?"auto":it.ia&&insAuto(it,r)>0?Math.round(insAuto(it,r))+" auto":it.fill&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
     <td class="u">${unitCell(it.u)}</td>
     <td class="df">${diffSelect(`df_${r.id}_${it.id}`, d, `data-diff="${it.id}" aria-label="Difficulty"`)}</td>
@@ -2431,19 +2621,24 @@ function protBlock(r,t,ix){
     const rows=its.map(it=>{
       const st=cfg.st[it.id]||{}, on=!cfg.off&&!st.off, auto=m[it.pq]||0;
       const line=tr.lines.find(l=>l.prot===p&&l.item.id===it.id);
+      let why="";
+      if(on&&!line){ const k=PROT_SHARE[it.id];
+        if(k==="furn"&&L.some(l=>l.item&&l.item.id==="gen_furn")) why=`Covered by "Contents - move out and reset furniture"`;
+        else if(k){ const kept=tr.lines.find(l=>l.prot&&PROT_SHARE[l.item.id]===k); if(kept) why=`Counted once - already in ${esc(PROT[kept.prot].label)} protection (${money(kept.rcv)})`; }
+        if(!why && !(+(st.q!==undefined&&st.q!==""?st.q:auto)>0)) why="No quantity - type one to include it"; }
       return `<tr class="${on&&line?"on":""}"><td class="cb"><input type="checkbox" id="ps_${r.id}_${it.id}" data-pstep="${it.id}" data-g="${p}" ${on?"checked":""} ${cfg.off?"disabled":""} aria-label="${esc(it.d)}"></td>
         <td class="d"><label for="ps_${r.id}_${it.id}">${esc(it.d)}</label><small>${it.s} · quantity from ${PQ_TEXT[it.pq]||it.pq}</small></td>
         <td class="q"><input type="number" step="any" min="0" id="pq_${r.id}_${it.id}" data-pq="${it.id}" data-g="${p}" value="${st.q!==undefined?esc(st.q):""}" placeholder="${+(+auto).toFixed(1)}" aria-label="Quantity (blank = automatic)"></td>
         <td class="u">${unitCell(it.u)}</td>
         <td class="hr num" data-phrs="${it.id}">${line&&line.hrs?hfmt(line.hrs)+" h":""}</td>
         <td class="p num">${money(unitParts(it,S,lineDiff(r,{})).full)}</td>
-        <td class="t num" data-ptot="${it.id}">${line?money(line.rcv):""}</td></tr>`;}).join("");
+        <td class="t num" data-ptot="${it.id}">${line?money(line.rcv):why?`<span class="hint" style="font-size:11px;font-weight:400;white-space:normal">${why}</span>`:""}</td></tr>`;}).join("");
     if(!rows) return "";
     const gt=tr.lines.filter(l=>l.prot===p).reduce((a,l)=>a+l.rcv,0);
     const msel=P.methods?`<label class="row" style="gap:4px;font-size:12.5px">Application<select data-png="${p}" data-pk="method" style="width:auto;font-size:12.5px;padding:3px 6px">${P.methods.map(x=>`<option value="${x}" ${x===cfg.method?"selected":""}>${FIN_METHODS[x]}</option>`).join("")}</select></label>`:"";
     return `<div class="fing"><div class="finh"><div><b>${esc(P.label)}</b> <label class="row" style="display:inline-flex;gap:4px;font-size:12.5px;margin-left:8px"><input type="checkbox" data-png="${p}" data-pk="on" ${cfg.off?"":"checked"}> include</label></div><b class="num" data-pgt="${p}">${gt?money(gt):""}</b></div>
       ${msel?`<div class="row finctl">${msel}<span class="hint" style="font-size:12px">Spraying needs much more masking than brush &amp; roll.</span></div>`:""}
-      <div class="tablewrap"><table class="items"><thead><tr><th></th><th class="l">Step</th><th>Qty<br><span>blank = auto</span></th><th>Unit</th><th>Hours</th><th>Price/unit<br><span>incl. O&amp;P</span></th><th>Total</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      <div class="tablewrap"><table class="items"><thead><tr><th></th><th class="l">Step</th><th>Qty<br><span>blank = auto</span></th><th>Unit</th><th class="hr">Hours</th><th class="p">Price/unit<br><span>incl. O&amp;P</span></th><th>Total</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   }).join("");
   if(!groups) return "";
   return `<section class="cat prot"><header><span>Prep &amp; protection - filled in automatically <small>· by trade and method. Home condition: <b>${HOME_COND[cond]}</b> (change on the cover page). Room: ${qfmt(M.floor)} SF floor, ${qfmt(M.perim)} LF perimeter, ${M.open} door &amp; window openings${M.cab?`, ${qfmt(M.cab)} LF cabinets`:""}.</small></span></header>${groups}</section>`;
@@ -2464,7 +2659,7 @@ function finBlock(r,t,ix){
       FIN_VARIETY[g]?varietyHTML(`fv_${r.id}_${g}`,`data-fing="${g}" data-fk="vsep"`,`data-fing="${g}" data-fk="v"`,cfg,FIN_VARIETY[g],{kind:"f",key:g,paint:true,u:G.u}):""
     ].join("");
     const rows=JOB.items.filter(i=>i.fin===g && i.fk!=="mask").map(it=>{
-      const st=cfg.st[it.id]||{}, on=!cfg.off&&!st.off;
+      const st=cfg.st[it.id]||{}, on=!cfg.off&&stepOn(cfg,it,src);
       const auto=finAutoQty(it,src.q,r);
       const line=tr.lines.find(l=>l.fin===g&&l.item.id===it.id);
       const fi=finItem(it,cfg,G,S);
@@ -2479,7 +2674,7 @@ function finBlock(r,t,ix){
     return `<div class="fing"><div class="finh"><div><b>${esc(G.label.replace("Finish - ",""))}</b> <label class="row" style="display:inline-flex;gap:4px;font-size:12.5px;margin-left:8px"><input type="checkbox" data-fing="${g}" data-fk="on" ${cfg.off?"":"checked"}> include</label>
         <div class="hint" style="font-size:12px">Auto-filled from: ${from} = <b>${qfmt(src.q)} ${G.u}</b></div></div><b class="num" data-fgt="${g}">${gt?money(gt):""}</b></div>
       ${G.prod||G.methods.length>1?`<div class="row finctl">${ctr}</div>`:""}
-      <div class="tablewrap"><table class="items"><thead><tr><th></th><th class="l">Step</th><th>Qty<br><span>blank = auto</span></th><th>Unit</th><th>Hours</th><th>Price/unit<br><span>incl. O&amp;P</span></th><th>Total</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      <div class="tablewrap"><table class="items"><thead><tr><th></th><th class="l">Step</th><th>Qty<br><span>blank = auto</span></th><th>Unit</th><th class="hr">Hours</th><th class="p">Price/unit<br><span>incl. O&amp;P</span></th><th>Total</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   }).join("");
   if(!groups) return "";
   return `<section class="cat fin"><header><span>Finishes - filled in automatically <small>· from this room's trim, doors &amp; drywall. Uncheck a step, type your own quantity, or change the method and product.</small></span></header>${groups}</section>`;
@@ -2491,17 +2686,26 @@ function viewRooms(){
   const r=JOB.rooms[ROOM_IX], d=roomDims(r), tr=t.rooms[ROOM_IX];
   const sc=roomScope(r);
   const hidden=JOB.items.filter(i=>!i.fin && !i.prot && !i.tk && !itemVisible(i,r,sc)).length;
-  const thead=`<thead><tr><th></th><th class="l">Item</th><th>Qty</th><th>Unit</th><th>Difficulty</th><th>Hours</th><th title="Your cost per unit before waste. Edit to change it for every room in this estimate.">Material $/unit<br><span>cost, before waste</span></th><th>Price/unit<br><span>incl. O&amp;P</span></th><th>Total</th></tr></thead>`;
+  const thead=`<thead><tr><th></th><th class="l">Item</th><th>Qty</th><th>Unit</th><th>Difficulty</th><th class="hr">Hours</th><th title="Your cost per unit before waste. Edit to change it for every room in this estimate.">Material $/unit<br><span>cost, before waste</span></th><th class="p">Price/unit<br><span>incl. O&amp;P</span></th><th>Total</th></tr></thead>`;
+  const cusRow=(c,i)=>`<tr class="${c.on?"on":""}">
+    <td class="cb"><input type="checkbox" id="cu_${i}_on" data-cus="${i}" data-k="on" ${c.on?"checked":""} aria-label="Include custom line"></td>
+    <td class="d"><input type="text" id="cu_${i}_d" data-cus="${i}" data-k="d" value="${esc(c.d)}" placeholder="Your own line - description" aria-label="Custom description"></td>
+    <td class="q"><input type="number" step="any" min="0" id="cu_${i}_q" data-cus="${i}" data-k="q" value="${esc(c.q)}" aria-label="Custom quantity"></td>
+    <td class="u"><input type="text" id="cu_${i}_u" data-cus="${i}" data-k="u" value="${esc(c.u)}" style="width:40px" aria-label="Unit"></td>
+    <td colspan="3" class="r hint" style="font-size:12px">your price per unit <input type="number" step="any" min="0" id="cu_${i}_p" data-cus="${i}" data-k="p" value="${esc(c.p)}" style="width:80px;text-align:right" aria-label="Unit price"></td>
+    <td></td><td class="t num"><span data-custot="${i}">${c.on&&+c.q>0?money(r2(+c.q*(+c.p||0))):""}</span> <button class="btn small danger" type="button" data-act="delcus" data-i="${i}" aria-label="Remove line">×</button></td></tr>`;
   const cats=CATS.map(cat=>{
     const its=JOB.items.filter(i=>i.g===cat.c && itemVisible(i,r,sc)); if(!its.length) return "";
+    const cus=(r.custom||[]).map((c,i)=>c.g===cat.c?cusRow(c,i):"").join("");
     const sub=tr.lines.filter(l=>l.g===cat.c).reduce((a,l)=>a+l.rcv,0);
     const subs=cat.subs.concat([...new Set(its.map(i=>i.s).filter(s=>!cat.subs.includes(s)))]);
     const body=`<div class="tablewrap"><table class="items">${thead}<tbody>`+subs.map(sname=>{ const si=its.filter(i=>(i.s||"")===sname); if(!si.length) return "";
-      return `<tr class="subhr"><td colspan="9">${esc(sname)}</td></tr>${si.map(it=>itemRow(r,it,d,t,ROOM_IX)).join("")}`; }).join("")+`</tbody></table></div>`;
+      return `<tr class="subhr"><td colspan="9">${esc(sname)}</td></tr>${si.map(it=>itemRow(r,it,d,t,ROOM_IX)).join("")}`; }).join("")+(cus?`<tr class="subhr"><td colspan="9">Custom</td></tr>${cus}`:"")+`</tbody></table></div>
+      <div style="padding:6px 12px"><button class="btn small" type="button" data-act="addcus" data-g="${cat.c}">+ Custom line in ${esc(cat.label)}</button></div>`;
     const note=catHeaderNote(cat.c);
     return `<section class="cat"><header><span>${esc(cat.label)}${note?` <small>· ${esc(note)}</small>`:""}</span><span class="num" data-gsub="${cat.c}">${sub?money(sub):""}</span></header>${body}</section>`;
   }).join("");
-  const custom=(r.custom||[]).map((c,i)=>`<tr class="${c.on?"on":""}">
+  const custom=(r.custom||[]).map((c,i)=>c.g&&CATS.find(x=>x.c===c.g)?"":`<tr class="${c.on?"on":""}">
     <td class="cb"><input type="checkbox" id="cu_${i}_on" data-cus="${i}" data-k="on" ${c.on?"checked":""} aria-label="Include custom line"></td>
     <td class="d"><input type="text" id="cu_${i}_d" data-cus="${i}" data-k="d" value="${esc(c.d)}" placeholder="Description" aria-label="Custom description"></td>
     <td class="q"><input type="number" step="any" min="0" id="cu_${i}_q" data-cus="${i}" data-k="q" value="${esc(c.q)}" aria-label="Custom quantity"></td>
@@ -2570,7 +2774,7 @@ function reportHTML(job, opts={}){
   const est = esc(j.estName || (j.client||"ESTIMATE").toUpperCase().replace(/\s+/g,"_"));
   const hasTax = s.tax>0;
   const cols = hasTax ? 10 : 9;
-  const head = `<thead><tr><th class="l">Description</th><th>Qty</th><th>Hours</th><th>Unit price</th><th>Labor</th><th>Material</th><th>Subs /<br>other</th>${hasTax?"<th>Tax</th>":""}<th>O&amp;P<br><span style="font-weight:normal;text-transform:none">(excl. our labor)</span></th><th>Total</th></tr></thead>`;
+  const head = `<thead><tr><th class="l">Description</th><th>Qty</th><th class="hr">Hours</th><th>Unit price</th><th>Labor</th><th>Material</th><th>Subs /<br>other</th>${hasTax?"<th>Tax</th>":""}<th>O&amp;P<br><span style="font-weight:normal;text-transform:none">(excl. our labor)</span></th><th>Total</th></tr></thead>`;
   const colg = `<colgroup><col><col style="width:10%"><col style="width:6%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8%">${hasTax?'<col style="width:6%">':""}<col style="width:8%"><col style="width:10%"></colgroup>`;
   const lineRow = l => {
     const tag = l.d && l.d!=="std" ? `<span class="tag">${diffLabel(l.d)} ×${dfac(s,l.d)}</span>` : "";
@@ -2637,8 +2841,8 @@ function reportHTML(job, opts={}){
         <div><span>Estimated crew labor</span><b>${hfmt(t.hrs)} hrs</b>${t.days?`<span style="text-transform:none;letter-spacing:0">≈ ${t.days} working day(s) at ${+s.hrsPerDay||8} hrs/day${t.gl?` (incl. ${hfmt(t.gl.hrs)} hrs setup &amp; cleanup)`:""}${t.plmHrs?` · plus ${hfmt(t.plmHrs)} plumber/electrician hrs`:""}</span>`:""}</div>
         <div><span>Budget with finish allowances</span><b>${t.allowHi?`${money0(t.rcv+t.allowLo)} - ${money0(t.rcv+t.allowHi)}`:money0(t.rcv)}</b></div>
       </div>
-      <div class="recap"><h2>Recap by category</h2><table><tbody><tr><th class="l">Category</th><th>Hours</th><th>Total</th><th>%</th></tr>${recapCats}<tr class="rtot"><td class="desc">Total of line items</td><td>${hfmt(t.hrs+t.plmHrs)} h</td><td>${qfmt(t.rcvPre)}</td><td>100%</td></tr></tbody></table></div>
-      <div class="recap"><h2>Recap by room</h2><table><tbody><tr><th class="l">Room</th><th>Hours</th><th>Total</th><th>%</th></tr>${recapRooms}<tr class="rtot"><td class="desc">Total of line items</td><td>${hfmt(t.hrs+t.plmHrs)} h</td><td>${qfmt(t.rcvPre)}</td><td>100%</td></tr></tbody></table></div>
+      <div class="recap"><h2>Recap by category</h2><table><tbody><tr><th class="l">Category</th><th class="hr">Hours</th><th>Total</th><th>%</th></tr>${recapCats}<tr class="rtot"><td class="desc">Total of line items</td><td>${hfmt(t.hrs+t.plmHrs)} h</td><td>${qfmt(t.rcvPre)}</td><td>100%</td></tr></tbody></table></div>
+      <div class="recap"><h2>Recap by room</h2><table><tbody><tr><th class="l">Room</th><th class="hr">Hours</th><th>Total</th><th>%</th></tr>${recapRooms}<tr class="rtot"><td class="desc">Total of line items</td><td>${hfmt(t.hrs+t.plmHrs)} h</td><td>${qfmt(t.rcvPre)}</td><td>100%</td></tr></tbody></table></div>
       ${allowLines.length?`<div class="recap"><h2>Finish material allowances (not included in the total)</h2><table><tbody><tr><th class="l">Item</th><th>Qty</th><th>Per unit</th><th>Low</th><th>High</th></tr>
         ${allowLines.map(({room,l})=>`<tr><td class="desc">${esc(room||"Room")} - ${esc(l.desc)}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${money(l.allow.plo)} - ${money(l.allow.phi)}</td><td>${money0(l.allow.lo)}</td><td>${money0(l.allow.hi)}</td></tr>`).join("")}
         <tr class="rtot"><td class="desc">Total allowances (incl. ${s.waste}% waste + ${s.markup}% O&amp;P)</td><td></td><td></td><td>${money0(t.allowLo)}</td><td>${money0(t.allowHi)}</td></tr></tbody></table></div>`:""}
@@ -2680,6 +2884,7 @@ function viewReport(){
     </div>
     <p class="hint" style="margin-top:6px">The download is a web page file. Open it, press Ctrl+P, and print it or choose "Save as PDF". Turn on "Background graphics" in the print settings if the colored bands don't show.</p>
   </section>
+  ${checksCard()}
   <div class="sheetwrap"><div class="sheet">${reportHTML(JOB,{detail:SHOW.detail})}</div></div>`;
 }
 function pbRow(it,s){
@@ -2739,7 +2944,7 @@ function customBuilder(){
 function viewPrices(){
   const s=JOB.settings;
   const cards=CATS.map(cat=>{
-    const its=JOB.items.filter(i=>i.g===cat.c && !INS_AREAS[i.id]); if(!its.length) return "";
+    const its=JOB.items.filter(i=>i.g===cat.c && !INS_AREAS[i.id] && !i.trig); if(!its.length) return "";
     const subs=cat.subs.concat([...new Set(its.map(i=>i.s).filter(x=>!cat.subs.includes(x)))]);
     const rows=subs.map(sn=>{const si=its.filter(i=>i.s===sn); return si.length?`<tr><td colspan="12" class="sub">${esc(sn)}</td></tr>`+si.map(it=>pbRow(it,s)).join(""):"";}).join("");
     const note=catHeaderNote(cat.c);
@@ -2819,7 +3024,7 @@ document.addEventListener("click", async e=>{
     if(used && b.dataset.sure!=="1"){b.dataset.sure="1"; b.textContent="Click again to remove"; return;}
     JOB.rooms=JOB.rooms.filter(x=>x.id!==b.dataset.id); touch(); render();}
   else if(a==="fill"){const r=JOB.rooms[ROOM_IX]; const cur=r.sel[b.dataset.item]||{}; r.sel[b.dataset.item]={...cur,on:true,q:+b.dataset.v,auto:false}; touch(); render();}
-  else if(a==="addcus"){const r=JOB.rooms[ROOM_IX]; (r.custom=r.custom||[]).push({on:true,d:"",q:"",u:"EA",p:""}); touch(); render();}
+  else if(a==="addcus"){const r=JOB.rooms[ROOM_IX]; (r.custom=r.custom||[]).push(Object.assign({on:true,d:"",q:"",u:"EA",p:""},b.dataset.g?{g:b.dataset.g}:{})); touch(); render(); setTimeout(()=>{ const ins=document.querySelectorAll('[data-cus][data-k="d"]'); const last=[...ins].find(i=>+i.dataset.cus===r.custom.length-1); if(last) last.focus(); },30);}
   else if(a==="delcus"){JOB.rooms[ROOM_IX].custom.splice(+b.dataset.i,1); touch(); render();}
   else if(a==="matjump"){ const d=document.getElementById("mg_"+b.dataset.i); if(d){ d.open=true; d.scrollIntoView({behavior:"smooth",block:"start"}); } }
   else if(a==="printest"){ document.body.classList.add("printing"); setTimeout(()=>{ try{ window.print(); }catch(e){ toast("Printing isn't allowed here - use Download for printing"); } setTimeout(()=>document.body.classList.remove("printing"),500); },50); }
@@ -2905,6 +3110,7 @@ document.addEventListener("change", e=>{
   if(el.id==="glDollar"){ const rt=+JOB.settings.rate||0, v=+el.value; if(rt>0&&v>=0){ JOB.settings.glPct=r2(v/rt*100*10000)/10000; touch(); } render(); return; }
   if(el.dataset.path==="settings.glPct"||el.dataset.path==="settings.rate"){ render(); return; }
   if(el.dataset.fprod){ render(); return; }
+  if(el.dataset.qty){ const it=JOB.items.find(i=>i.id===el.dataset.qty); if(it&&(it.trig||FIN_SRC_IDS.has(it.id)||NET_FILL[it.fill])){ render(); return; } }
   if((el.dataset.mat&&RECIPES[el.dataset.mat])||(el.dataset.pb&&el.dataset.k==="m"&&RECIPES[el.dataset.pb])){ render(); return; }
   if(el.id==="roomCount" || el.dataset.dim){ render(); return; }
   if(el.dataset.roomname){ const r=JOB.rooms.find(x=>x.id===el.dataset.roomname); if(r){ const before=JOB.rooms.map(x=>x.name).join("|"); numberRoomName(JOB,r); if(JOB.rooms.map(x=>x.name).join("|")!==before){ touch(); render(); } } return; }
@@ -2919,6 +3125,7 @@ document.addEventListener("change", e=>{
     touch(); render(); if(el.checked && !(+cur.q>0)) document.getElementById(`q_${r.id}_${id}`)?.focus(); return;}
   if(el.dataset.ins){ const r=JOB.rooms[ROOM_IX]; const cur=r.sel[el.dataset.ins]||{on:false,q:""}; r.sel[el.dataset.ins]={...cur, [el.dataset.ik]:el.value}; touch(); render(); return; }
   if(el.dataset.acc && el.dataset.k) return;
+  if(el.dataset.txsel){ const r=JOB.rooms[ROOM_IX], id=el.dataset.txsel, cur=r.sel[id]||{on:false,q:""}; r.sel[id]={...cur, tx: el.value===TEX_ITEMS[id]?"":el.value}; touch(); render(); return; }
   if(el.dataset.prsel){ const r=JOB.rooms[ROOM_IX], id=el.dataset.prsel, cur=r.sel[id]||{on:false,q:""}; r.sel[id]={...cur, pr: el.value===primerSlot(id)?"":el.value}; touch(); render(); return; }
   if(el.dataset.matp){ JOB.settings.matP=JOB.settings.matP||{}; const k=el.dataset.matp; if(el.value===""||+el.value===MATS[k][2]) delete JOB.settings.matP[k]; else JOB.settings.matP[k]=+el.value; syncRecipePrices(JOB); touch(); render(); return; }
   if(el.dataset.vsel){ const r=JOB.rooms[ROOM_IX]; const cur=r.sel[el.dataset.vsel]||{on:false,q:""}; r.sel[el.dataset.vsel]={...cur, vsep:el.value==="sep", acc: el.value==="acc" ? (cur.acc&&cur.acc.length?cur.acc:[{n:"",q:""}]) : []}; touch(); render(); return; }
@@ -2964,7 +3171,7 @@ function softRefresh(){
     const t=totals(JOB), r=JOB.rooms[ROOM_IX], tr=t.rooms[ROOM_IX];
     document.querySelectorAll("[data-tot]").forEach(td=>{
       const id=td.dataset.tot, sl=r.sel[id];
-      const ls=tr.lines.filter(l=>l.item.id===id), line=ls[0], sh=r2(ls.reduce((a,l)=>a+(l.hrs||0),0));
+      const itx=JOB.items.find(i=>i.id===id), ls=itx&&itx.trig ? tr.lines.filter(l=>l.fin===TRIG_GROUP[id]) : tr.lines.filter(l=>l.item.id===id||l.parent===id), line=ls[0], sh=r2(ls.reduce((a,l)=>a+(l.hrs||0),0));
       td.textContent = ls.length ? money(r2(ls.reduce((a,l)=>a+l.rcv,0))) : "";
       const h=document.querySelector(`[data-hrs="${id}"]`); if(h) h.textContent = sh ? hfmt(sh)+" h" : "";
       const it=JOB.items.find(i=>i.id===id);
@@ -3047,6 +3254,8 @@ function migrate(j){
   { const used=id=>(j.rooms||[]).some(r=>r.sel&&r.sel[id]&&r.sel[id].on);
     j.items=j.items.filter(i=>!LEGACY_IDS.includes(i.id)||used(i.id)); }
   j.settings.matP=j.settings.matP||{};
+  const remapScope=o=>{ if(!o) return; for(const k of Object.keys(o)) if(SCOPE_REMAP[k]){ if(o[k]) o[SCOPE_REMAP[k]]=true; delete o[k]; } };
+  remapScope(j.scopeAll); (j.rooms||[]).forEach(r=>remapScope(r.scope));
   if(!j.rec1){ j.rec1=true; for(const it of j.items){ if(RECIPES[it.id] && OLD_M[it.id]!=null && Math.abs((+it.m||0)-OLD_M[it.id])>0.005){ const d=DEFAULT_ITEMS.find(x=>x.id===it.id); if(!d||Math.abs((+it.m||0)-d.m)>0.005) it.rx=false; } } }
   if(!j.audit1){ j.audit1=true; for(const id in APP_PLM){ const it=j.items.find(i=>i.id===id), d=DEFAULT_ITEMS.find(i=>i.id===id); if(it&&d){ it.m=0; it.h=Math.min(+it.h||0,d.h); } } }
   j.scopeAll=j.scopeAll||{}; if(!j.job.cond) j.job.cond="occ"; if(!j.job.site) j.job.site="std"; if(!j.gl1){ j.gl1=true; if(+j.settings.hrsPerDay===6) j.settings.hrsPerDay=8; } j.fs=j.fs||{}; j.job.tests=j.job.tests||{};
