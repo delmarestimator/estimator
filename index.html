@@ -386,7 +386,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261129-171549";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261129-172807";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -2493,17 +2493,23 @@ function downloadDoc(kind){
 // prints from a separate hidden page, so the program itself is never touched by the print window
 function printEstimate(kind){
   flushSave();
+  let html; try{ html=reportDocHTML(kind); }catch(e){ toast("Couldn't build the page to print"); return; }
+  // 1) open it in its own window and print from there - the most reliable way in the installed app and the browser
+  let pw=null; try{ pw=window.open("","_blank"); }catch(e){ pw=null; }
+  if(pw){ try{ const d=pw.document; d.open();
+      d.write(html.replace(/<\/body>\s*<\/html>\s*$/,`<script>window.addEventListener("load",function(){setTimeout(function(){window.focus();window.print();},350);});<\/script></body></html>`));
+      d.close(); toast("Opened in a new window - print or save as PDF from there"); return;
+    }catch(e){ try{ pw.close(); }catch(_){} } }
+  // 2) otherwise a hidden frame sized like a letter page (a zero-size frame prints blank pages)
   const old=document.getElementById("printFrame"); if(old) old.remove();
-  const f=document.createElement("iframe"); f.id="printFrame"; f.setAttribute("aria-hidden","true");
-  f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
+  const f=document.createElement("iframe"); f.id="printFrame"; f.setAttribute("aria-hidden","true"); f.tabIndex=-1;
+  f.style.cssText="position:fixed;left:-10000px;top:0;width:816px;height:1056px;border:0;opacity:0;pointer-events:none";
   let done=false;
-  const fallback=()=>{ if(done) return; done=true; f.remove(); document.body.classList.add("printing");
-    const back=()=>{ document.body.classList.remove("printing"); window.removeEventListener("afterprint",back); };
-    window.addEventListener("afterprint",back); setTimeout(()=>{ try{ window.print(); }catch(e){ toast("Printing isn't allowed here - use Download for printing"); } setTimeout(back,1500); },50); };
-  f.onload=()=>{ if(done) return; try{ const w=f.contentWindow; if(!w) throw 0; done=true; w.focus(); w.print(); setTimeout(()=>f.remove(),60000); }catch(e){ done=false; fallback(); } };
+  const fallback=()=>{ if(done) return; done=true; f.remove(); toast("Printing isn't available here - use Download, then open the file and print it"); };
+  f.onload=()=>{ if(done) return; setTimeout(()=>{ try{ const w=f.contentWindow; if(!w) throw 0; done=true; w.focus(); w.print(); setTimeout(()=>f.remove(),60000); }catch(e){ fallback(); } },350); };
   document.body.appendChild(f);
-  try{ f.srcdoc=reportDocHTML(kind); }catch(e){ fallback(); }
-  setTimeout(()=>{ if(!done) fallback(); },4000);
+  try{ f.srcdoc=html; }catch(e){ fallback(); }
+  setTimeout(()=>{ if(!done) fallback(); },5000);
 }
 // save the instant the program is closed, hidden, reloaded or printed
 if(typeof window.addEventListener==="function"){
@@ -4160,10 +4166,10 @@ function softRefresh(){
 async function saveFile(filename, data){
   if(!DL){ // outside Claude: normal browser download
     try{
-      const blob=new Blob([data],{type: filename.endsWith(".json")?"application/json":"text/html"});
+      const blob=new Blob([data],{type: filename.endsWith(".json")?"application/json;charset=utf-8":"text/html;charset=utf-8"});
       const url=URL.createObjectURL(blob); const link=document.createElement("a");
       link.href=url; link.download=filename; document.body.appendChild(link); link.click(); link.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),5000); toast("Saved "+filename+" to your Downloads folder");
+      setTimeout(()=>URL.revokeObjectURL(url),120000); toast("Saved "+filename+" to your Downloads folder");   // keep the file alive long enough for the installed app to finish saving it
     }catch(e){ toast("Couldn't save the file here."); }
     return;
   }
