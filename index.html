@@ -394,7 +394,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261129-173520";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261129-182151";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -763,13 +763,14 @@ function roomDims(r){
   const L=+r.l||0, W=+r.w||0, H=+r.h||0;
   const rect = L>0 && W>0;
   const floor = +r.fo>0 ? r2(+r.fo) : (rect ? r2(L*W) : 0);
-  const perim = +r.po>0 ? r2(+r.po) : (rect ? r2(2*(L+W)) : 0);
+  const ow = Math.max(0,+r.ow||0);   // open / missing wall in an open plan: no wall, no base - the floor is still there
+  const perim = +r.po>0 ? r2(+r.po) : (rect ? r2(Math.max(0,2*(L+W)-ow)) : 0);
   const wall  = +r.wo>0 ? r2(+r.wo) : r2(perim*H);
   const over = +r.fo>0 || +r.po>0 || +r.wo>0;
-  return {floor, perim, wall, sy:r2(floor/9), rect, over, has: floor>0 || perim>0 || wall>0};
+  return {floor, perim, wall, sy:r2(floor/9), rect, over, ow: !(+r.po>0)&&rect?ow:0, has: floor>0 || perim>0 || wall>0};
 }
 function dimText(d){
-  return d.has?`<span><b>${qfmt(d.floor)}</b> SF floor</span><span><b>${qfmt(d.perim)}</b> LF perimeter</span><span><b>${qfmt(d.wall)}</b> SF walls</span>${d.over?`<span>(using your entered measurements)</span>`:""}`:`<span>Optional: enter length and width to use the quick-fill buttons.</span>`;
+  return d.has?`<span><b>${qfmt(d.floor)}</b> SF floor</span><span><b>${qfmt(d.perim)}</b> LF perimeter${d.ow?` (${qfmt(d.ow)} LF open)`:""}</span><span><b>${qfmt(d.wall)}</b> SF walls</span>${d.over?`<span>(using your entered measurements)</span>`:""}`:`<span>Optional: enter length and width to use the quick-fill buttons.</span>`;
 }
 /* ---- automatic quantities for job-wide items ----
    Haul-off loads = debris volume (cubic feet per unit of work below, + 2 CF per room) / pickup load size, rounded up
@@ -3613,13 +3614,14 @@ function viewRooms(){
           <label class="f" for="dl">Length (ft)<input id="dl" type="number" step="any" min="0" data-dim="l" value="${esc(r.l)}"></label>
           <label class="f" for="dw">Width (ft)<input id="dw" type="number" step="any" min="0" data-dim="w" value="${esc(r.w)}"></label>
           <label class="f" for="dh">Ceiling (ft)<input id="dh" type="number" step="any" min="0" data-dim="h" value="${esc(r.h)}"></label>
+          <label class="f" for="dow" title="Open plan: length of wall that isn't there (add sides together). Taken off the perimeter and wall area - floor and ceiling stay the same.">Open / missing wall (LF)<input id="dow" type="number" step="any" min="0" data-dim="ow" value="${esc(r.ow)}" placeholder="0"></label>
           <label class="f" for="dop">Door &amp; window openings<input id="dop" type="number" step="1" min="0" data-dim="open" value="${esc(r.open)}" placeholder="${protMeasures(r,JOB,tr.lines.filter(l=>!l.prot)).open} (auto)"></label>
           <div class="dimout num" id="dimout">${dimText(d)}</div>
         </div>
         <details ${d.over?"open":""}><summary class="hint" style="cursor:pointer">Room not a rectangle? Enter the actual measurements here (these replace length × width)</summary>
           <div class="dims" style="margin-top:8px">
             <label class="f" for="dfo">Floor (SF)<input id="dfo" type="number" step="any" min="0" data-dim="fo" value="${esc(r.fo)}" placeholder="${d.rect?qfmt(+r.l*+r.w):""}"></label>
-            <label class="f" for="dpo">Perimeter (LF)<input id="dpo" type="number" step="any" min="0" data-dim="po" value="${esc(r.po)}" placeholder="${d.rect?qfmt(2*(+r.l + +r.w)):""}"></label>
+            <label class="f" for="dpo">Perimeter (LF)<input id="dpo" type="number" step="any" min="0" data-dim="po" value="${esc(r.po)}" placeholder="${d.rect?qfmt(Math.max(0,2*(+r.l + +r.w)-(+r.ow||0))):""}"></label>
             <label class="f" for="dwo">Walls (SF)<input id="dwo" type="number" step="any" min="0" data-dim="wo" value="${esc(r.wo)}"></label>
             <p class="hint" style="align-self:end">Leave any box blank to keep the calculated number. Walls default to perimeter × ceiling height.</p>
           </div></details>
