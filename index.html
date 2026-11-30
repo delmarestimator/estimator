@@ -158,6 +158,14 @@ tr.cgh{cursor:pointer}
 .mbg{position:fixed;inset:0;background:rgba(10,25,40,.45);display:flex;align-items:center;justify-content:center;z-index:999;padding:16px}
 .mbox{background:#fff;border-radius:12px;max-width:520px;width:100%;padding:20px 22px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
 .btn.danger{background:#b3261e;border-color:#b3261e;color:#fff}
+#printArea{display:none}
+@page{size:letter;margin:0.5in}
+@media print{
+  body.printdoc>*:not(#printArea){display:none!important}
+  body.printdoc #printArea{display:block!important}
+  body.printdoc{background:#fff!important;margin:0}
+  body.printdoc #printArea .page{max-width:7.5in;margin:0 auto}
+}
 .viewbar{background:#eaf3fb;border:1px solid #bcd6ec;border-radius:8px;padding:8px 12px;margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
 .alwh{font-size:9.5px;color:#7a8794;margin-top:1px;white-space:nowrap}
 .lnedit{border:1px solid #c9d4de;background:#fff;border-radius:4px;font-size:11px;padding:0 5px;cursor:pointer;color:#2a6fb0;margin-left:4px}
@@ -386,7 +394,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261129-172807";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261129-173520";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -2491,25 +2499,17 @@ function downloadDoc(kind){
   saveFile(`${name} - ${kind==="contract"?"Proposed contract":kind==="detail"?"Estimate (detailed)":"Estimate"} ${JOB.job.dateEst||today()}.html`, html);
 }
 // prints from a separate hidden page, so the program itself is never touched by the print window
+// prints the document straight from this window: while printing, only the document is shown (the screen is never changed)
 function printEstimate(kind){
   flushSave();
-  let html; try{ html=reportDocHTML(kind); }catch(e){ toast("Couldn't build the page to print"); return; }
-  // 1) open it in its own window and print from there - the most reliable way in the installed app and the browser
-  let pw=null; try{ pw=window.open("","_blank"); }catch(e){ pw=null; }
-  if(pw){ try{ const d=pw.document; d.open();
-      d.write(html.replace(/<\/body>\s*<\/html>\s*$/,`<script>window.addEventListener("load",function(){setTimeout(function(){window.focus();window.print();},350);});<\/script></body></html>`));
-      d.close(); toast("Opened in a new window - print or save as PDF from there"); return;
-    }catch(e){ try{ pw.close(); }catch(_){} } }
-  // 2) otherwise a hidden frame sized like a letter page (a zero-size frame prints blank pages)
-  const old=document.getElementById("printFrame"); if(old) old.remove();
-  const f=document.createElement("iframe"); f.id="printFrame"; f.setAttribute("aria-hidden","true"); f.tabIndex=-1;
-  f.style.cssText="position:fixed;left:-10000px;top:0;width:816px;height:1056px;border:0;opacity:0;pointer-events:none";
-  let done=false;
-  const fallback=()=>{ if(done) return; done=true; f.remove(); toast("Printing isn't available here - use Download, then open the file and print it"); };
-  f.onload=()=>{ if(done) return; setTimeout(()=>{ try{ const w=f.contentWindow; if(!w) throw 0; done=true; w.focus(); w.print(); setTimeout(()=>f.remove(),60000); }catch(e){ fallback(); } },350); };
-  document.body.appendChild(f);
-  try{ f.srcdoc=html; }catch(e){ fallback(); }
-  setTimeout(()=>{ if(!done) fallback(); },5000);
+  let body; try{ body = kind==="contract" ? contractHTML(JOB) : kind==="detail" ? reportHTML(JOB,{detail:SHOW.detail}) : clientReportHTML(JOB); }
+  catch(e){ toast("Couldn't build the page to print"); return; }
+  let pa=document.getElementById("printArea"); if(!pa){ pa=document.createElement("div"); pa.id="printArea"; document.body.appendChild(pa); }
+  pa.innerHTML=`<div class="page">${body}</div>${kind!=="detail"?initialsFooter():""}`;
+  document.body.classList.add("printdoc");
+  const done=()=>{ document.body.classList.remove("printdoc"); window.removeEventListener("afterprint",done); };
+  window.addEventListener("afterprint",done);
+  try{ window.print(); }catch(e){ done(); toast("Printing isn't allowed here - use Download, then open the file and press Ctrl+P"); }
 }
 // save the instant the program is closed, hidden, reloaded or printed
 if(typeof window.addEventListener==="function"){
