@@ -40,7 +40,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .brand b{font-size:15px}
 .brand span{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
 .steps{display:flex;gap:4px;flex-wrap:wrap}
-.step{border:1px solid var(--line);background:transparent;padding:7px 12px;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.step{border:1px solid var(--line);background:transparent;padding:6px 7px;border-radius:6px;cursor:pointer;display:flex;gap:4px;align-items:center;font-size:13px;white-space:nowrap}
 .step .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600}
 .step[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .step[aria-current="true"] .n{background:var(--accent-ink);color:var(--accent)}
@@ -142,6 +142,57 @@ details.matgrp:not([open]) .matban::before{content:"▸ "}
 .matjump{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .pb td.msub{font-size:15px;font-weight:700;color:var(--ink,#1b2733);padding:12px 4px 4px;border-bottom:2px solid var(--line,#d9dee5)}
 .pb.matcat input.chg{background:#fff4e0}
+.pb input.chg{background:#fff4e0;border-color:#d99a3d}
+.chead{cursor:pointer;user-select:none}
+.chead:focus-visible,tr.cgh:focus-visible{outline:2px solid #2a6fb0;outline-offset:2px}
+.caret{display:inline-block;width:1.1em;color:#5a6b7b;transition:transform .15s;font-style:normal}
+.cbox:not(.ccl)>.chead .caret,tr.cgh.cop .caret{transform:rotate(90deg)}
+.cbox.ccl>:not(.chead){display:none!important}
+fieldset.cbox.ccl{padding-bottom:4px}
+.csum{font-weight:400;color:#5a6b7b;font-size:.82em;margin:0 6px;white-space:nowrap}
+.matban .csum{color:#fff;opacity:.85;font-size:.6em}
+tr.ccx{display:none}
+tr.cgh{cursor:pointer}
+.collbar{display:flex;gap:6px;justify-content:flex-end;margin:0 0 8px}
+.pbst{color:#2f7a3b;margin-left:6px}
+.mbg{position:fixed;inset:0;background:rgba(10,25,40,.45);display:flex;align-items:center;justify-content:center;z-index:999;padding:16px}
+.mbox{background:#fff;border-radius:12px;max-width:520px;width:100%;padding:20px 22px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.btn.danger{background:#b3261e;border-color:#b3261e;color:#fff}
+.viewbar{background:#eaf3fb;border:1px solid #bcd6ec;border-radius:8px;padding:8px 12px;margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.alwh{font-size:9.5px;color:#7a8794;margin-top:1px;white-space:nowrap}
+.lnedit{border:1px solid #c9d4de;background:#fff;border-radius:4px;font-size:11px;padding:0 5px;cursor:pointer;color:#2a6fb0;margin-left:4px}
+.rp .edited{font-size:9.5px;color:#2a6fb0;margin-top:2px}.rp .edited span{color:#888}
+.rp tr.ced td{background:#f2f8ff}
+.warncard{border-left:4px solid #c4781e}
+@media print{.lnedit{display:none}}
+.fixp{display:block;font-size:12.5px;margin-top:3px;color:#33475b}.fixp input{width:90px;padding:2px 6px;font-size:12.5px}.fixp small{display:inline;color:#5a6b7b}
+.mbox.wide{max-width:760px;max-height:90vh;overflow:auto}
+.wzsteps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.wzsteps span{font-size:12px;padding:3px 9px;border-radius:12px;background:#eef2f6;color:#5a6b7b}
+.wzsteps span.on{background:var(--accent);color:#fff}.wzsteps span.done{background:#dde9f3;color:var(--accent)}
+.wzr{gap:8px;padding:4px 0;font-size:14px}
+.wznew{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fafcfe}
+.wzrev{border-collapse:collapse;width:100%;font-size:14px}.wzrev td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}.wzrev td:first-child{color:#5a6b7b;width:140px}
+.err{color:#b3261e;font-size:13px;margin:8px 0 0;min-height:1em}
+.tag.ctag{background:#efe6fb;color:#5b2c8f;border-color:#d8c4f0}.tag.ctag.old{background:#fff0d6;color:#8a4b0f;border-color:#e8c48a}
+tr.oldrow td{background:#fff8ea}.oldtxt{color:#a3560c}
+.tgrp{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:6px 10px}
+.tgh{margin:4px 0;font-size:16px}.tsh{margin:4px 0 4px 10px;font-size:14px;color:#33475b}
+.tsub{margin:4px 0}
+.custtbl input[type=number]{width:72px}
+.custtbl td.cdet{min-width:330px}
+.custtbl td.cdet input,.custtbl td.cdet select{text-align:left;font-family:inherit;width:auto}
+.custtbl td.cdet .cdesc{width:300px!important;max-width:100%}
+.custtbl td.cdet .cmeta{display:flex;align-items:center}
+.custtbl td.cdet .cmeta input[type=text]{width:140px!important}.custtbl .cdesc{min-width:230px!important;width:100%;max-width:340px;text-align:left}
+.cmeta{gap:4px;margin-top:4px;flex-wrap:wrap;font-size:12px}.cmeta select,.cmeta input{font-size:12px;padding:2px 4px}.cmeta input[type=text]{min-width:110px!important;width:130px}
+.cmlink{margin-top:4px;font-size:12px}.cmlink select{max-width:180px;font-size:12px}.cmlink input{width:56px!important}
+.cmgrp{margin:10px 0}.cmgrp>h3.cban{font-size:18px;font-weight:700;color:#fff;padding:8px 12px;border-radius:8px;margin:0 0 6px;cursor:pointer}
+.cmtbl{width:100%}.cmtbl td{vertical-align:top}.cmtbl td:first-child input,.cmtbl td:first-child select,.cmtbl td:nth-child(2) input{text-align:left;font-family:inherit}
+.cmtbl td:first-child .cdesc{width:280px!important}.cmtbl input[type=number]{width:80px!important}.cmtbl td:nth-child(5){min-width:160px}.cmtbl td:nth-child(6){min-width:110px}
+.cmgrp.ccl>h3.cban{margin-bottom:0}.cban .caret{color:#fff}.cban .csum{color:#fff;opacity:.85}
+.custtbl select{max-width:170px}.custtbl input[type=text]{min-width:150px!important}
+@media print{tr.ccx{display:table-row!important}.cbox.ccl>:not(.chead){display:revert!important}.collbar,.mbg{display:none!important}}
 .pb.matcat{table-layout:fixed;width:100%}.pb.matcat th:nth-child(1){width:58%}.pb.matcat th:nth-child(2){width:20%}.pb.matcat th:nth-child(3){width:13%}
 @media print{body.printing header.top,body.printing #app>section.card,body.printing .toast{display:none!important} body.printing .sheetwrap{padding:0;background:#fff;overflow:visible} body.printing .sheet{box-shadow:none;margin:0;max-width:none} body.printing{background:#fff}}
 @media (max-width:900px){ .items td.hr,.items th.hr,.items td.p,.items th.p{display:none} .items .d{min-width:150px} .items .df select{width:80px} .items .q{width:104px} .items .q input{width:74px} .items .m{width:72px} .items .m input{width:66px} .items .d{min-width:130px} .items .u small{display:none} }
@@ -174,7 +225,8 @@ fieldset.scg legend{font-weight:600;color:var(--accent);padding:0 4px;font-size:
 .scmat td{padding:3px 6px;border-bottom:1px solid var(--line)}
 .scmat .rc{text-align:center;min-width:120px}
 .scmat .rc input{width:16px;height:16px}
-.scmat tr.scg td{background:var(--accent-soft);color:var(--accent);font-weight:600;padding-top:6px}
+.scmat tr.scg td{font-weight:600;padding-top:6px}
+.scmat tr.scg.has td{background:var(--accent-soft);color:var(--accent)}
 details.key{margin:0 0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 12px}
 details.key summary{cursor:pointer;font-weight:600;color:var(--accent)}
 .keygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px;font-size:13px}
@@ -216,6 +268,27 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 </style>
 <style id="reportcss">
+.rp.client .ctab,.rp .ktab{width:100%;border-collapse:collapse;margin-top:4px}
+.rp.client .ctab th,.rp .ktab th{background:#173a57;color:#fff;font-size:9px;text-transform:uppercase;letter-spacing:.04em;padding:4px 6px;text-align:right}
+.rp.client .ctab th.l,.rp .ktab th.l{text-align:left}
+.rp.client .ctab td,.rp .ktab td{padding:3px 6px;border-bottom:1px solid #e3e8ee;text-align:right;vertical-align:top}
+.rp.client .ctab td.desc,.rp .ktab td.desc{text-align:left}
+.rp.client .ctab tr.catrow td{background:#eef3f8;font-weight:bold;color:#173a57}
+.rp.client .ctab tr.subrow td{font-style:italic;color:#5a6470;padding-left:10px}
+.rp.client .ctab tr.rtot td{font-weight:bold;border-top:2px solid #173a57}
+.rp .csel{font-size:9px;color:#5a6470;background:#f1f4f7;border-radius:3px;padding:0 4px}
+.rp .callow{font-size:9px;color:#8a4b0f}
+.rp .ctot{margin:12px 0 0 auto;width:55%}.rp .ctot table{width:100%;border-collapse:collapse}.rp .ctot td{padding:3px 6px;text-align:right}.rp .ctot td.desc{text-align:left}
+.rp .ctot tr.tot td{font-size:14px;font-weight:bold;border-top:2px solid #173a57;color:#173a57}
+.rp .cnote{font-size:9px;color:#5a6470;margin:4px 0}
+.rp .kh{font-size:13px;color:#173a57;border-bottom:2px solid #173a57;padding-bottom:3px;margin:14px 0 6px}
+.rp .kroom{margin:6px 0 8px;break-inside:avoid-page}.rp .kroom h3{font-size:12px;margin:8px 0 2px;color:#173a57}
+.rp .kcat{margin:2px 0 2px 8px}.rp .kcat b{font-size:10.5px}.rp .kcat ul,.rp .kexcl{margin:2px 0 4px 18px;padding:0}.rp .kcat li,.rp .kexcl li{margin:1px 0}
+.rp .cq{color:#5a6470;font-size:9px}
+.rp .kprice{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;border:2px solid #173a57;border-radius:6px;padding:10px 14px;margin:14px 0;background:#f3f6f9}
+.rp .kprice span{font-size:14px;font-weight:bold;color:#173a57}.rp .kprice b{font-size:20px;color:#173a57}.rp .kprice small{flex-basis:100%;color:#444;margin-top:4px}
+.initials{display:none}
+@media print{.initials{display:block;position:fixed;bottom:0;right:0;font-family:Arial,Helvetica,sans-serif;font-size:9px;color:#444}}
 .rp{font-family:Arial,Helvetica,sans-serif;color:#1a1f26;font-size:10px;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rp h1{font-size:18px;margin:0;color:#173a57;letter-spacing:.01em}
 .rp .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #173a57;padding-bottom:8px}
@@ -298,10 +371,13 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
       <button class="step" data-view="scope" type="button"><span class="n">2</span>General scope</button>
       <button class="step" data-view="rooms" type="button"><span class="n">3</span>Rooms</button>
       <button class="step" data-view="subs" type="button"><span class="n">4</span>Subcontractors</button>
-      <button class="step" data-view="materials" type="button"><span class="n">5</span>Materials</button>
+      <button class="step" data-view="materials" type="button"><span class="n">5</span>Material Order</button>
       <button class="step" data-view="finishes" type="button"><span class="n">6</span>Finish schedule</button>
+      <button class="step" data-view="prices" type="button"><span class="n">⏱</span>Production rates</button>
+      <button class="step" data-view="matprice" type="button"><span class="n">$</span>Material pricing</button>
+<button class="step" data-view="custom" type="button"><span class="n">★</span>Custom Items</button>
       <button class="step" data-view="report" type="button"><span class="n">7</span>Estimate</button>
-      <button class="step" data-view="prices" type="button"><span class="n">$</span>Production &amp; material pricing</button>
+<button class="step" data-view="contract" type="button"><span class="n">8</span>Proposed Contract</button>
       <button class="step" data-view="jobs" type="button"><span class="n">≡</span>Jobs</button>
     </nav>
     <div class="spacer"></div>
@@ -310,7 +386,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261128-213421";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261129-171549";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -587,7 +663,7 @@ const hfmt = x => (Number(x)||0).toLocaleString("en-US",{minimumFractionDigits:1
 const pfmt = x => !(x>0) ? "-" : x>=10 ? Math.round(x).toLocaleString("en-US") : (Math.round(x*10)/10).toString();
 const clone = o => JSON.parse(JSON.stringify(o));
 const newId = p => p + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const today = () => new Date().toISOString().slice(0,10);
+const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };   // local date (not UTC - evenings were showing tomorrow)
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,3200);}
 
 const ROOM_NAMES = {
@@ -618,8 +694,10 @@ function numberRoomName(job,r){
 function newRoom(name){return {id:newId("rm"),name:name||"",l:"",w:"",h:8,diff:"std",notes:"",sel:{},scope:{},custom:[],subs:[]};}
 function newJob(defs){
   const d = defs && (defs.priceVer||0)>=PRICE_VER ? defs : null;
+  if(d && typeof bookUpgrade==="function" && bookUpgrade(d.items) && d===DEFS && typeof pbQueue==="function") pbQueue();
+  if(d && d.settings && typeof fixExcl==="function" && d.settings.excl && fixExcl(d.settings.excl)!==d.settings.excl){ d.settings.excl=fixExcl(d.settings.excl); if(d===DEFS&&typeof pbQueue==="function") pbQueue(); }
   return {
-    id:newId("job"), updated:Date.now(), priceVer:PRICE_VER,
+    id:newId("job"), created:Date.now(), updated:Date.now(), priceVer:PRICE_VER,
     job:{type:"remodel",cond:"occ",client:"",address:"",city:"Beaverton, OR",claim:"",carrier:"",adjuster:"",loss:"",dateLoss:"",dateEst:today(),estName:""},
     company:clone(defs?.company||DEFAULT_COMPANY),
     settings:clone(d?.settings||DEFAULT_SETTINGS),
@@ -1228,7 +1306,7 @@ const MAT_GROUPS = [
   {t:"Flooring install", c:"#8a6d1f", subs:[["Underlayment panels",["uply14","bcx12","bcx58","bcx34","acx12","acx34","pb12","pb34"]],["Prep & leveling",["leveler","patch","flprimer","ustaple"]],["Pads & adhesives",["lvpad","lampad","vadh","hwadh","felt","cleats"]],
     ["Carpet & transitions",["tackstrip","zbar","trans"]],["Hardwood refinishing",["hwfin","sandflr"]]]},
   {t:"Trim & finish carpentry", c:"#6b3f7a", subs:[["Baseboard & shoe",["x_fnc_p314","x_fnc_fj4","x_fnc_p514","x_fnc_shoe","x_fnc_cove2","x_fnc_s314","x_fnc_s514"]],
-    ["Casing & window trim",["pcase7","scase7","stool","sstool","extjamb"]],["Crown & chair rail",["x_fnc_crownp","x_fnc_crowns","x_fnc_chair","x_fnc_crownpf"]],
+    ["Casing & window trim",["pcase7","scase7","stool","sstool","extjamb"]],["Crown & chair rail",["x_fnc_crownp","x_fnc_crowns","x_fnc_chair"]],
     ["Paneling, closets & built-ins",["bead4x8","wcap","mdfstrip","beamstock","closetkit"]],["Nails & glue",["brad","glue"]]]},
   {t:"Doors, windows, cabinets & stairs", c:"#2f6b3b", subs:[["Door & window install",["hinges","sillpan","flashtape","foam","extcaulk","pocketkit"]],["Cabinets",["cabfill"]],["Stairs & rails",["x_str_handrail","railbr"]]]},
   {t:"Exterior", c:"#3d5a80", subs:[["",["housewrap","sidnail","x_ext_siding","x_ext_trim","deckfast","dryvent"]]]},
@@ -1255,7 +1333,8 @@ function matCatalogCard(){
     const inner = g.ins ? insPricesTable() : `<div class="tablewrap"><table class="pb matcat">${head}<tbody>${g.subs.map(([sn,l])=>{ const rows=matRowsHTML(l); return rows?(sn?`<tr><td colspan="4" class="msub">${esc(sn)}</td></tr>`:"")+rows:""; }).join("")}</tbody></table></div>`;
     const note = i===0 ? `<p class="hint" style="margin:8px 0">Paint lines in the rooms use the product marked "used by the paint lines"; the automatic finish steps use whichever product you pick in the room. Spraying uses ${Math.round((FIN_OVERSPRAY.spray-1)*100)}% more material (overspray). <b>Application method - labor time compared with brush &amp; roll:</b> Spray &amp; back-roll: coats ×0.75, cut-in ×0.5, masking ×2.5 · Spray: coats ×0.5, cut-in ×0.3, masking ×3.75.</p>`
       : g.ins ? `<p class="hint" style="margin:8px 0">Batts and board are your crew's labor plus Home Depot material. Spray foam, blown-in, dense-pack and attic vacuuming are installed by an insulation sub - an installed allowance range per unit until you have their quote.</p>` : "";
-    return `<details class="matgrp" id="mg_${i}" open><summary class="matban" style="background:${g.c}">${esc(g.t)}</summary>${note}${inner}</details>`;
+    const cm=cmatRowsHTML(g.t);
+    return `<details class="matgrp" id="mg_${i}"><summary class="matban" style="background:${g.c}">${esc(g.t)}</summary>${note}${inner}${cm}<div style="padding:8px 0"><button class="btn small" type="button" data-act="newcmat" data-ban="${esc(g.t)}">+ Add a custom material to ${esc(g.t)}</button></div></details>`;
   }).join("");
   return `<section class="card pbcard" id="matcard"><h2>Materials &amp; products <small class="hint">· every product the lines are built from - change a price and every line that uses it updates</small></h2>
     <p class="hint" style="margin-bottom:8px">Home Depot (Beaverton) for general materials, Miller Paint / Sherwin-Williams for paint. Typing your own material price on a single item (below) overrides these for that item; switch it back with "use store-product price". Changed prices are highlighted.</p>
@@ -1353,15 +1432,27 @@ function famRef(l,f,job){   // the default $/gallon behind a paint / stain line
   const it=l.item, G=FIN_GROUPS[it.fin]; if(!G||!G.prod) return 0;
   return finProdPrice(job.settings,G,finCfg(l.room,it.fin).product);
 }
+// an allowance with one number (low = high, or only one box filled) is a fixed price, not a range
+function allowFixed(a){ if(!a) return 0; const lo=+a[0]||0, hi=+a[1]||0; if(lo>0&&hi>0) return Math.abs(lo-hi)<0.005?lo:0; return lo>0?lo:hi>0?hi:0; }
 function fsApplyLine(l,job){
   const f=famOf(l,job); if(!f) return l; l.fam=f;
-  const e=(job.fs||{})[f.key]; if(!e||!(+e.price>0)) return l;
-  const s=job.settings, P=+e.price, it=l.item; let ni;
+  const e=(job.fs||{})[f.key]||{}; let P=+e.price>0?+e.price:0;
+  if(!P && !f.gal && l.item.allow){ const fp=allowFixed(l.item.allow); if(fp>0){ P=fp; l.allowFix=true; } }   // one number in the allowance = a fixed price
+  if(!(P>0)) return l;
+  const s=job.settings, it=l.item; let ni;
   if(f.gal && usesRecipe(it)){ ni={...it, _fs:{fam:f.key.split("|")[0], price:P}}; l.fsGal=P; }
   else if(f.gal){ const ref=famRef(l,f,job); if(!(ref>0)||!(+it.m>0)) return l; ni={...it, m:+(it.m*P/ref).toFixed(4)}; l.fsGal=P; }
+  else if(it.allow && e.nomk){   // firm price passed through at cost: no markup (still waste & tax where they apply)
+    ni={...it, m:r2((+it.m||0)+P), _add:P, allow:null, nw:noAllowWaste(it)?true:it.nw}; l.fsFirm=true;
+    const c=lineCalc(l.qty,ni,s,l.d), pass=r2(l.qty*P*(ni.nw?1:1+(+s.waste||0)/100));
+    if(ni.r) c.opSub=r2(c.opSub-r2(pass*(subPct(ni,s)/100))); else c.opMat=r2(c.opMat-r2(pass*((+s.markup||0)/100)));
+    c.op=r2(c.opMat+c.opSub+c.opGen); c.rcv=r2(c.base+c.tax+c.op); c.pass=pass;
+    l.fix=pass;
+    const keep={item:ni, g:l.g, s:l.s, desc:l.desc, u:l.u, v:l.v, fin:l.fin, prot:l.prot, autoQ:l.autoQ, unconf:l.unconf, fam:f, fsGal:l.fsGal, fsFirm:true, nomk:true, fix:l.fix, fsPrice:P, allowFix:l.allowFix, room:l.room};
+    return Object.assign(keep, c); }
   else if(it.allow){ ni={...it, m:r2((+it.m||0)+P), _add:P, allow:null, nw:noAllowWaste(it)?true:it.nw}; l.fsFirm=true; l.fix=r2(l.qty*P*(ni.nw?1:1+(+s.waste||0)/100)); }
   else ni={...it, m:P, rx:false};
-  const keep={item:ni, g:l.g, s:l.s, desc:l.desc, u:l.u, v:l.v, fin:l.fin, prot:l.prot, autoQ:l.autoQ, unconf:l.unconf, fam:f, fsGal:l.fsGal, fsFirm:l.fsFirm, fix:l.fix, fsPrice:P, room:l.room};
+  const keep={item:ni, g:l.g, s:l.s, desc:l.desc, u:l.u, v:l.v, fin:l.fin, prot:l.prot, autoQ:l.autoQ, unconf:l.unconf, fam:f, fsGal:l.fsGal, fsFirm:l.fsFirm, fix:l.fix, fsPrice:P, allowFix:l.allowFix, room:l.room};
   return Object.assign(keep, lineCalc(l.qty,ni,s,l.d));
 }
 function finishRows(job,t){
@@ -1387,7 +1478,7 @@ function finishRows(job,t){
 function viewFinishes(){
   const t=totals(JOB), rows=finishRows(JOB,t), fs=JOB.fs||{};
   const body=rows.map(r=>{ const e=fs[r.key]||{};
-    const def = r.gal ? `${money(r.defPrice)}/gal` : r.defAllow ? `allowance ${money(r.defAllow[0])}-${money(r.defAllow[1])}/${r.unit}` : `${money(r.defPrice)}/${r.unit}`;
+    const def = r.gal ? `${money(r.defPrice)}/gal` : r.defAllow ? (allowFixed(r.defAllow)?`fixed ${money(allowFixed(r.defAllow))}/${r.unit}`:`allowance ${money(r.defAllow[0])}-${money(r.defAllow[1])}/${r.unit}`) : `${money(r.defPrice)}/${r.unit}`;
     return `<tr>
       <td><b>${esc(r.label)}</b><div class="hint" style="font-size:12px">${r.sel?`Separate selection: <b>${esc(r.sel)}</b> - `:"Whole house - "}${esc([...r.rooms].join(", "))}</div></td>
       <td><input type="text" data-fs="${esc(r.key)}" data-fk="color" value="${esc(e.color||"")}" placeholder="Color / pattern" aria-label="Color"></td>
@@ -1461,8 +1552,8 @@ function catalogCard(){
     <h2>Update catalogs (price list)</h2>
     <p class="hint">Prices were last updated: <b>${d?fmtDate(d):"never - using the built-in prices"}</b>. Download the price list, update it in Excel or Numbers (or from your Home Depot Pro purchase history), then upload it back - every changed price updates this estimate. Each item on the Production &amp; material pricing tab also has a "check price" link that opens a Home Depot search for it.</p>
     <div class="row" style="margin-top:10px"><button class="btn" type="button" data-act="csvout">Download price list (spreadsheet)</button>
-      <label class="btn" for="csvIn">Upload updated price list</label><input id="csvIn" type="file" accept=".csv,text/csv" hidden>
-      <button class="btn" type="button" data-act="savedefaults">Use these prices for new estimates</button></div>
+      <label class="btn" for="csvIn">Upload updated price list</label><input id="csvIn" type="file" accept=".csv,text/csv" hidden></div>
+    <p class="hint" style="margin-top:6px">An uploaded price list goes into your price book automatically - used for this estimate and every new one.</p>
   </section>`;
 }
 function hdLink(it){ const q=it.d.split(" - ").slice(0,2).join(" ").replace(/\(.*?\)/g,"").replace(/[^\w\s"'/.-]/g," ").trim(); return `https://www.homedepot.com/s/${encodeURIComponent(q)}`; }
@@ -1475,6 +1566,25 @@ function hdLink(it){ const q=it.d.split(" - ").slice(0,2).join(" ").replace(/\(.
    Overhead & profit per trade: 0-200%, default 30%. Until you choose, the trade is flagged "not confirmed". */
 const TRADES = [["plm","Plumbing","PLM"],["ele","Electrical","ELE"],["hvc","HVAC","HVC"]];
 const tradeLabel = tr => (TRADES.find(t=>t[0]===tr)||[])[1] || tr;
+// skilled-sub lines grouped inside each trade (Production rates tab + Rooms tab sub-headings)
+const SUB_GROUP_DEF = {
+  "Plumbing – Removal & repairs":"plm_rmfix plm_valve plm_repair plm_hosebib plm_hr",
+  "Plumbing – Rough-in & drains":"plm_rough plm_linear plm_slab",
+  "Plumbing – Bath fixtures":"plm_shvalve plm_toilet plm_lav plm_tub plm_freetub plm_ftub plm_tubfill plm_rain plm_steam",
+  "Plumbing – Kitchen & laundry fixtures":"plm_ksink plm_ksink2 plm_kfaucet plm_disposal plm_utility plm_pot",
+  "Plumbing – Appliance hookups":"plm_fridge plm_washer plm_dw plm_gas",
+  "Plumbing – Gas lines":"plm_gasline plm_fpgas plm_fpcap",
+  "Plumbing – Water heaters & treatment":"plm_wh plm_tankless plm_soft",
+  "Electrical – Circuits, panel & EV":"ele_rm ele_circuit ele_panel ele_surge ele_ev ele_evcirc ele_evchg",
+  "Electrical – Outlets & switches":"ele_newbox ele_dev ele_dimmer ele_smartsw ele_fpout ele_fpsw",
+  "Electrical – Lighting & fans":"ele_can ele_fix ele_ucl ele_fan",
+  "Electrical – Detectors, heated floors & low-voltage":"ele_smoke ele_heatmat ele_heatmat2 ele_heatstat ele_lowv ele_spk ele_tvbox ele_cam",
+  "HVAC – Registers & ducts":"hvc_rm hvc_reg hvc_cover",
+  "HVAC – Venting":"hvc_dryer hvc_hood hvc_erv hvc_whfan",
+  "HVAC – Mini-split (ductless)":"hvc_mini hvc_ms_out hvc_ms_wall hvc_ms_cass hvc_ms_duct hvc_ms_line hvc_ms_pump",
+  "HVAC – Furnace, heat pump & AC":"hvc_furnace hvc_furn hvc_hp_out hvc_coil hvc_tstat"};
+const SUB_GROUP={}, SUB_GROUP_ORDER=Object.keys(SUB_GROUP_DEF).concat(["Plumbing","Electrical","HVAC"]);
+for(const [g,ids] of Object.entries(SUB_GROUP_DEF)) for(const id of ids.split(" ")) SUB_GROUP[id]=g;
 const SUB_METHODS = {est:"Our market estimate", bid:"Sub's bid (lump sum)", hourly:"Sub's hourly rate + minimum"};
 (function(){
   const at=CATS.findIndex(c=>c.c==="TST")+1;
@@ -1487,6 +1597,8 @@ const SUB_METHODS = {est:"Our market estimate", bid:"Sub's bid (lump sum)", hour
     it.tr=T[0]; it.r=T[0]; it.ph=it.s; it.g="SKL"; it.s=T[1];
   }
   const skl=CATS.findIndex(c=>c.c==="SKL");
+  for(const it of DEFAULT_ITEMS) if(SUB_GROUP[it.id]) it.s=SUB_GROUP[it.id];
+  CATS.find(c=>c.c==="SKL").subs=SUB_GROUP_ORDER.slice();
   SCOPE.sort((a,b)=>{ const ia=CATS.findIndex(c=>c.c===a.g), ib=CATS.findIndex(c=>c.c===b.g); return (ia<0?skl:ia)-(ib<0?skl:ib); });
 })();
 function subCfg(s,tr){ return (s.subs||{})[tr]||{}; }
@@ -1774,13 +1886,13 @@ function shortName(it){ return (it.an || it.d.split(" - ")[0]+(it.d.split(" - ")
 function roundLine(l,f,s){   // raise a line's material to its share of the whole units ordered
   const mat=Math.ceil(l.mat*f*100-1e-6)/100; if(!(mat>l.mat)) return;
   l.mat=mat; l.matT=r2(l.qty*mat); l.unit=r2(l.lab+mat); l.base=r2(l.labT+l.matT); l.tax=r2(l.matT*((s.tax||0)/100));
-  if(l.item.r){ l.opSub=r2(l.base*(subPct(l.item,s)/100)); } else { l.opMat=r2(l.matT*((s.markup||0)/100)); }
+  if(l.item.r){ l.opSub=r2((l.base-(l.pass||0))*(subPct(l.item,s)/100)); } else { l.opMat=r2(Math.max(0,l.matT-(l.pass||0))*((s.markup||0)/100)); }
   l.opGen=r2((l.base+l.tax)*((s.op||0)/100)); l.op=r2(l.opMat+l.opSub+l.opGen); l.rcv=r2(l.base+l.tax+l.op); l.rounded=true;
 }
 function setLineMat(l,matT,s){   // the line's material = its exact share of the whole packages ordered
   if(!(l.qty>0) || Math.abs(matT-l.matT)<0.005) return; if(matT>l.matT) l.rounded=true;
   l.mat=+(matT/l.qty).toFixed(4); l.matT=matT; l.unit=r2(l.lab+l.mat); l.base=r2(l.labT+l.matT); l.tax=r2(l.matT*((s.tax||0)/100));
-  if(l.item.r){ l.opSub=r2(l.base*(subPct(l.item,s)/100)); } else { l.opMat=r2(l.matT*((s.markup||0)/100)); }
+  if(l.item.r){ l.opSub=r2((l.base-(l.pass||0))*(subPct(l.item,s)/100)); } else { l.opMat=r2(Math.max(0,l.matT-(l.pass||0))*((s.markup||0)/100)); }
   l.opGen=r2((l.base+l.tax)*((s.op||0)/100)); l.op=r2(l.opMat+l.opSub+l.opGen); l.rcv=r2(l.base+l.tax+l.op);
 }
 function materialOrders(job,roomLineSets,apply){
@@ -1833,9 +1945,10 @@ function materialOrders(job,roomLineSets,apply){
   });
   const rows=[...groups.values()];
   for(const g of rows){
+    const rawNeed=g.need;   // unrounded, so a tiny need still carries the whole package it forces you to buy
     g.need=Math.round(g.need*10000)/10000;
     g.order=Math.max(1,Math.ceil(g.need-0.0001));
-    const f = g.need>0 ? g.order/g.need : 1;
+    const f = rawNeed>0 ? g.order/rawNeed : 1;
     if(g.allow){ if(apply) for(const l of g.lines){ l.allow.lo=r2(l.allow.lo*f); l.allow.hi=r2(l.allow.hi*f); } g.cost=0; }
     else { g.cost=r2(g.order*g.price); if(apply) for(const p of g.parts) p.l._tgt+=p.need*f*g.price; }
   }
@@ -1982,6 +2095,7 @@ DEFAULT_ITEMS.push(
 const matKey = k => k.replace(/^#/,"");
 const PROD_LINK = {wallpaint:["wall","evo"], trimpaint:["enamel","wbalkyd"], clear:["clear","precat"]};   // paint lines use these finish products
 function matP(s,k){ if(PROD_LINK[k]){ const [g,key]=PROD_LINK[k]; const ov=s&&s.finProd&&+s.finProd[key]; if(ov>0) return ov; const p=FIN_PRODUCTS[g].find(x=>x[0]===key); if(p) return p[2]; }
+  if(s&&s.cmat&&s.cmat[k]) return +s.cmat[k].p||0;
   const o=(s&&s.matP)||{}; return o[k]!=null&&o[k]!=="" ? +o[k] : MATS[k][2]; }
 function recipeParts(it,s){   // [{k, use per unit, price, cov}] for this line's choices (primer, finish-schedule price)
   const R=RECIPES[it.id]; if(!R) return null; const out=[];
@@ -2001,7 +2115,7 @@ function primerSelect(def,cur,attrs){
   const set=primerSet(def); const v=cur||def;
   return `<div class="vz"><label>Primer / undercoat</label><select ${attrs}>${set.map(k=>`<option value="${k}" ${v===k?"selected":""} title="${esc(PRIMER_NOTE[k]||"")}">${esc(MATS[k][0].split(" (")[0])}${k===def?" (default)":""}</option>`).join("")}<option value="none" ${v==="none"?"selected":""}>None</option></select><span style="font-size:11px">${esc(v==="none"?"no primer":PRIMER_NOTE[v]||"")}</span></div>`;
 }
-function syncRecipePrices(job){ const s=job.settings;
+function syncRecipePrices(job){ const s=job.settings; regCustom(job);
   for(const it of job.items){ if(!usesRecipe(it)) continue; const m=recipeM(it,s); if(m!=null) it.m=m; } }
 // default item prices come from the recipes (old built-in prices kept to spot prices you typed yourself)
 const OLD_M = {}; for(const it of DEFAULT_ITEMS){ OLD_M[it.id]=it.m; if(RECIPES[it.id]){ const m=recipeM(it,DEFAULT_SETTINGS); if(m!=null) it.m=m; } }
@@ -2158,6 +2272,739 @@ const SCOPE_REMAP = {trm_p314:"trm_bp", trm_p4:"trm_bp", trm_p514:"trm_bp", trm_
 })();
 
 for(const k in PRESETS) PRESETS[k]=[...new Set(PRESETS[k].map(x=>SCOPE_REMAP[x]||x))];
+/* ---------------- collapsible sections + price book autosave ---------------- */
+const COLL_OPEN={};   // which sections are open - kept until closed or the program is closed
+function cFirst(el){ for(const n of el.childNodes){ if(n.nodeType===3){ if(n.textContent.trim()) return n; } else if(n.nodeType===1){ if(n.matches("small,.csum,.caret,input,select,label,button")) continue; return n.textContent.trim()?n:null; } } return null; }
+function cLabel(el){ const n=cFirst(el); return n?n.textContent.replace(/\s+/g," ").trim():""; }
+function cDeco(lab,sum,noCaret){
+  const n=cFirst(lab);
+  if(sum){ const sp=document.createElement("span"); sp.className="csum"; sp.textContent="· "+sum; if(n&&n.parentNode===lab) lab.insertBefore(sp,n.nextSibling); else lab.appendChild(sp); }
+  if(!noCaret){ const c=document.createElement("span"); c.className="caret"; c.setAttribute("aria-hidden","true"); c.textContent="▸"; lab.prepend(c); }
+}
+function cBox(box,head,lab,prefix,sum){
+  const key=prefix+":"+cLabel(lab), open=!!COLL_OPEN[key];
+  box.classList.add("cbox"); box.classList.toggle("ccl",!open); box.dataset.ck=key;
+  head.classList.add("chead"); head.tabIndex=0; head.setAttribute("aria-expanded",String(open));
+  cDeco(lab,sum);
+}
+function cRows(rows,isHead,prefix,sumFn){
+  let cur=null, grp=[];
+  const flush=()=>{ if(!cur) return; const td=cur.querySelector("td"); const key=prefix+":"+cLabel(td), open=!!COLL_OPEN[key];
+    cur.classList.add("cgh"); cur.classList.toggle("cop",open); cur.dataset.ck=key; cur.tabIndex=0; grp.forEach(r=>r.classList.toggle("ccx",!open)); cDeco(td,sumFn(cur,grp)); };
+  rows.forEach(r=>{ if(isHead(r)){ flush(); cur=r; grp=[]; } else if(cur) grp.push(r); }); flush();
+}
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+function enhanceCollapse(root){
+  const V=VIEW; let any=false;
+  const cnt=(el,sel)=>el.querySelectorAll(sel).length;
+  if(V==="rooms"){
+    root.querySelectorAll("section.cat").forEach(sec=>{ const h=sec.querySelector(":scope>header"); if(!h) return;
+      const grp=sec.classList.contains("prot")||sec.classList.contains("fin");
+      const n=grp?0:cnt(sec,"tbody tr.on");
+      cBox(sec,h,h.querySelector("span")||h,"cat",n?n+" checked":""); any=true; });
+    root.querySelectorAll(".fing").forEach(f=>{ const h=f.querySelector(":scope>.finh"); if(!h) return;
+      const n=cnt(f,"tbody input[type=checkbox]:checked");
+      cBox(f,h,h.firstElementChild||h,"fing",n?plural(n,"step")+" on":""); any=true; });
+  }
+  if(V==="scope"){
+    root.querySelectorAll("fieldset.scg").forEach(fs=>{ const lg=fs.querySelector(":scope>legend"); if(!lg) return;
+      const n=cnt(fs,"input[type=checkbox]:checked"); cBox(fs,lg,lg,"scg",n?n+" selected":""); any=true; });
+    const tb=root.querySelector("table.scmat tbody");
+    if(tb){ cRows([...tb.children],r=>r.classList.contains("scg"),"scm",(h,g)=>{ const n=g.reduce((a,r)=>a+r.querySelectorAll("input:checked").length,0); h.classList.toggle("has",n>0); return n?n+" checked":""; }); any=true; }
+  }
+  if(V==="subs"){
+    root.querySelectorAll("section.subcard").forEach(sc=>{ const h=sc.querySelector(":scope>.row"); const lab=h&&h.querySelector("h2"); if(!lab) return;
+      const sel=sc.querySelector('select[data-k="method"]'); const m=sel&&sel.value?sel.options[sel.selectedIndex].text:"Not confirmed";
+      cBox(sc,h,lab,"sub",m); any=true; });
+  }
+  if(V==="custom"){
+    root.querySelectorAll("section.cuscard").forEach(c=>{ const h=c.querySelector(":scope>h2"); if(!h) return;
+      const n=cnt(c,"tr[data-pbrow],tr[data-cmrow]"), o=cnt(c,"tr.oldrow"); cBox(c,h,h,"cu",plural(n,"item")+(o?" · "+o+" to check":"")); any=true; });
+  }
+  if(V==="prices"||V==="custom"){
+    root.querySelectorAll(".tgrp").forEach(g=>{ const h=g.querySelector(":scope>h3"); if(!h) return; const o=cnt(g,"tr.oldrow"); cBox(g,h,h,V==="custom"?"ctg:"+(g.dataset.sec||""):"tg",plural(cnt(g,"tr[data-pbrow]"),"item")+(o?" · "+o+" to check":"")); any=true; });
+    root.querySelectorAll(".tsub").forEach(g=>{ const h=g.querySelector(":scope>h4"); if(!h) return; const ch=cnt(g,"input.chg"); cBox(g,h,h,"ts",plural(cnt(g,"tr[data-pbrow]"),"item")+(ch?" · "+ch+" changed":"")); });
+  }
+  if(V==="custom"){
+    root.querySelectorAll(".cmgrp").forEach(g=>{ const h=g.querySelector(":scope>h3"); if(!h) return; const o=cnt(g,"tr.oldrow"); cBox(g,h,h,"cm",plural(cnt(g,"tr[data-cmrow]"),"material")+(o?" · "+o+" to check":"")); any=true; });
+    root.querySelectorAll("section.pbcard").forEach(c=>{ const h=c.querySelector(":scope>h2"); if(!h||!c.querySelector("table.pb")) return;
+      const n=cnt(c,"tr[data-pbrow]"), ch=cnt(c,"input.chg");
+      cBox(c,h,h,"pb",plural(n,"item")+(ch?" · "+ch+" changed":"")); any=true; });
+  }
+  if(V==="matprice"){
+    root.querySelectorAll("details.matgrp").forEach(d=>{ const sm=d.querySelector("summary"); if(!sm) return;
+      const key="mg:"+cLabel(sm); d.dataset.ck=key; d.open=!!COLL_OPEN[key];
+      const ch=cnt(d,"input.chg"), n=cnt(d,"tbody tr input");
+      cDeco(sm,ch?plural(ch,"changed price"):plural(n,"product"),true); any=true; });
+  }
+  if(V==="materials"){
+    const tb=root.querySelector(".sheet table tbody");
+    if(tb&&tb.querySelector("tr.catrow")){ cRows([...tb.children],r=>r.classList.contains("catrow"),"mo",h=>h.dataset.csum||""); any=true; }
+  }
+  if(!any) return;
+  const bar=document.createElement("div"); bar.className="collbar";
+  bar.innerHTML=`<button class="btn small" type="button" data-act="collall" data-v="1">Open all</button><button class="btn small" type="button" data-act="collall" data-v="0">Close all</button>`;
+  const pb=root.querySelector(":scope>.pbbar"); if(pb) pb.after(bar); else root.prepend(bar);
+}
+function cSetRow(tr,open){ COLL_OPEN[tr.dataset.ck]=open; tr.classList.toggle("cop",open); let n=tr.nextElementSibling; while(n&&!n.classList.contains("cgh")){ n.classList.toggle("ccx",!open); n=n.nextElementSibling; } }
+function cSetBox(box,open){ COLL_OPEN[box.dataset.ck]=open; box.classList.toggle("ccl",!open); const h=box.querySelector(":scope>.chead"); if(h) h.setAttribute("aria-expanded",String(open)); }
+function collToggle(e){
+  if(e.target.closest("input,select,textarea,button,a,label")) return false;
+  const tr=e.target.closest("tr.cgh"); if(tr){ cSetRow(tr,!tr.classList.contains("cop")); return true; }
+  const h=e.target.closest(".chead"); if(h&&h.parentElement&&h.parentElement.classList.contains("cbox")){ const b=h.parentElement; cSetBox(b,b.classList.contains("ccl")); return true; }
+  return false;
+}
+if(typeof document.addEventListener==="function"){
+document.addEventListener("click",e=>{ collToggle(e); if(e.target.id==="pbModal") e.target.remove(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.getElementById("pbModal")?.remove(); });
+document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".chead,tr.cgh")){ if(collToggle(e)) e.preventDefault(); } });
+document.addEventListener("toggle",e=>{ const d=e.target; if(d.matches&&d.matches("details.matgrp")&&d.dataset.ck) COLL_OPEN[d.dataset.ck]=d.open; },true);
+}
+function collAll(open){ const app=$("#app");
+  app.querySelectorAll(".cbox").forEach(b=>cSetBox(b,open));
+  app.querySelectorAll("tr.cgh").forEach(t=>cSetRow(t,open));
+  app.querySelectorAll("details.matgrp").forEach(d=>{ d.open=open; COLL_OPEN[d.dataset.ck]=open; }); }
+
+/* price book: every change on Production rates / Material pricing (and your company info) saves itself
+   as your own prices - used by this estimate and every new estimate. Saved estimates keep their own prices. */
+const BOOK_SKIP=["subs","plmMinOn","haulMinOn"];   // per-job settings, never part of the price book
+const MAT_SET=["matP","finProd","insP"];           // settings that belong to the Material pricing tab
+const PB_VIEWS=["prices","matprice","cover","custom"];
+let PB_BASE=null, PB_AT={v:null,id:null}, pbTimer=null, PB_STATE="";
+function bookSettings(s){ const o=clone(s||{}); BOOK_SKIP.forEach(k=>delete o[k]); return o; }
+function pbSnap(j){ return {items:clone(j.items), settings:bookSettings(j.settings), company:clone(j.company)}; }
+function flatS(o,p="",out={}){ for(const k in o){ const v=o[k], q=p?p+"."+k:k; if(v&&typeof v==="object"&&!Array.isArray(v)) flatS(v,q,out); else if(v!==undefined) out[q]=JSON.stringify(v); } return out; }
+function setPath(o,path,v){ const ks=path.split("."); for(let i=0;i<ks.length-1;i++){ if(o[ks[i]]==null||typeof o[ks[i]]!=="object") o[ks[i]]={}; o=o[ks[i]]; } o[ks.at(-1)]=v; }
+function delPath(o,path){ const ks=path.split("."); for(let i=0;i<ks.length-1&&o;i++) o=o[ks[i]]; if(o&&typeof o==="object") delete o[ks.at(-1)]; }
+let _DJ=null; function defJob(){ if(!_DJ){ _DJ=newJob(null); migrate(_DJ); syncRecipePrices(_DJ); _DJ.map=new Map(_DJ.items.map(i=>[i.id,i])); } return _DJ; }
+function ensureDefs(){ if(!DEFS||!DEFS.items||!DEFS.settings||(DEFS.priceVer||0)<PRICE_VER){ DEFS={company:clone(JOB.company),settings:bookSettings(JOB.settings),items:clone(JOB.items),priceVer:PRICE_VER}; return true; } return false; }
+function pbRebase(){ PB_BASE=pbSnap(JOB); PB_AT={v:VIEW,id:JOB.id}; }
+// copy only what was just changed into the price book, so an older estimate's other prices never overwrite it
+function pbCapture(){
+  const now=pbSnap(JOB), base=PB_BASE; PB_BASE=now; if(!base) return;
+  if(!ensureDefs()){
+    let ch=false; const bm=new Map(base.items.map(i=>[i.id,i])), nm=new Map(now.items.map(i=>[i.id,i]));
+    for(const it of now.items){ const b=bm.get(it.id); if(b&&JSON.stringify(b)===JSON.stringify(it)) continue; ch=true;
+      const d=DEFS.items.find(x=>x.id===it.id);
+      if(!d){ DEFS.items.push(clone(it)); continue; }
+      if(!b){ Object.assign(d,clone(it)); continue; }
+      for(const k of new Set([...Object.keys(it),...Object.keys(b)])) if(JSON.stringify(it[k])!==JSON.stringify(b[k])){ if(it[k]===undefined) delete d[k]; else d[k]=clone(it[k]); } }
+    for(const b of base.items) if(!nm.has(b.id)){ const i=DEFS.items.findIndex(x=>x.id===b.id); if(i>=0){ DEFS.items.splice(i,1); ch=true; } }
+    const fb=flatS(base.settings), fn=flatS(now.settings);
+    for(const q in fn) if(fn[q]!==fb[q]){ setPath(DEFS.settings,q,JSON.parse(fn[q])); ch=true; }
+    for(const q in fb) if(!(q in fn)){ delPath(DEFS.settings,q); ch=true; }
+    if(JSON.stringify(base.company)!==JSON.stringify(now.company)){ DEFS.company=clone(now.company); ch=true; }
+    if(!ch) return;
+  }
+  pbQueue();
+}
+function setPBState(t){ PB_STATE=t; document.querySelectorAll("[data-pbstate]").forEach(e=>e.textContent=t); }
+function pbQueue(){ setPBState("Saving…"); clearTimeout(pbTimer); pbTimer=setTimeout(pbPersist,700); }
+async function pbPersist(){
+  clearTimeout(pbTimer); pbTimer=null; if(!DEFS) return; DEFS.priceVer=PRICE_VER;
+  const local=lsGet()||{jobs:{}}; local.defs=DEFS; lsSet(local);
+  setPBState("✓ Saved to your price book");
+  if(DB&&UID){ try{ await DB.collection("data/users/"+UID).doc("defaults").set(clone(DEFS)); }catch(e){ setPBState("✓ Saved on this device"); } }
+}
+const PB_PF=["h","m","allow","rx"];
+// how many prices in this estimate differ from your current price book
+function bookDiff(){
+  if(!DEFS||!DEFS.items||(DEFS.priceVer||0)<PRICE_VER) return 0;
+  const jm=new Map(JOB.items.map(i=>[i.id,i])); let n=0;
+  for(const d of DEFS.items){ const it=jm.get(d.id); if(!it||d.cst) continue; if(PB_PF.some(k=>JSON.stringify(it[k]??null)!==JSON.stringify(d[k]??null))) n++; }
+  const fa=flatS(bookSettings(JOB.settings)), fd=flatS(bookSettings(DEFS.settings));
+  for(const q of new Set([...Object.keys(fa),...Object.keys(fd)])) if(q!=="priceUpdated"&&!q.startsWith("cmat.")&&fa[q]!==fd[q]) n++;
+  return n;
+}
+function applyBook(){
+  if(!DEFS||!DEFS.items) return;
+  const dIds=new Set(DEFS.items.map(i=>i.id));
+  const keep=JOB.items.filter(i=>!dIds.has(i.id));
+  const keepS={}; BOOK_SKIP.forEach(k=>{ if(JOB.settings[k]!==undefined) keepS[k]=JOB.settings[k]; });
+  JOB.items=clone(DEFS.items).concat(keep);
+  JOB.settings=Object.assign(clone(DEFS.settings),keepS);
+  syncRecipePrices(JOB); pbRebase(); touch(); render(); toast("This estimate now uses your current prices");
+}
+// changes from the original built-in defaults, per tab
+function resetCount(book,kind){
+  if(!book||!book.items) return 0; const D=defJob(); let n=0;
+  for(const it of book.items){ const d=D.map.get(it.id); if(!d) continue;
+    if(kind==="prod"){ if(Math.abs((+it.h||0)-(+d.h||0))>1e-9) n++; }
+    else { if(!usesRecipe(it)&&Math.abs((+it.m||0)-(+d.m||0))>0.0001) n++; if(JSON.stringify(it.allow||null)!==JSON.stringify(d.allow||null)) n++; } }
+  const fs=flatS(bookSettings(book.settings)), fd=flatS(bookSettings(D.settings));
+  for(const q of new Set([...Object.keys(fs),...Object.keys(fd)])){ if(q==="priceUpdated"||q.startsWith("cmat.")) continue; const isMat=MAT_SET.includes(q.split(".")[0]); if((kind==="mat")!==isMat) continue; if(fs[q]!==fd[q]) n++; }
+  return n;
+}
+function resetBook(book,kind){
+  const D=defJob();
+  for(const it of book.items){ const d=D.map.get(it.id); if(!d) continue;
+    if(kind==="prod") it.h=d.h;
+    else { it.m=d.m; if(d.rx===undefined) delete it.rx; else it.rx=d.rx; if(d.allow===undefined) delete it.allow; else it.allow=clone(d.allow); } }
+  const s=book.settings;
+  if(kind==="prod"){ const ns=bookSettings(D.settings); for(const k of [...MAT_SET,...BOOK_SKIP,"priceUpdated","cmat"]){ if(s[k]!==undefined) ns[k]=s[k]; else delete ns[k]; } book.settings=ns; }
+  else for(const k of MAT_SET){ if(D.settings[k]!==undefined) s[k]=clone(D.settings[k]); else delete s[k]; }
+  syncRecipePrices(book);
+}
+function pricebookBar(kind){
+  const n=resetCount(JOB,kind), nb=resetCount(DEFS,kind), diff=kind==="prod"?bookDiff():0;
+  const title=kind==="prod"?"Production rates":"Material pricing";
+  return `<section class="card pbbar" data-pbkind="${kind}"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px"><h2 style="margin:0">${title} <small class="hint">· your price book</small></h2>
+      <p class="hint" style="margin:4px 0 0">Every change on this tab saves automatically and is used for this estimate and every new estimate. Estimates you've already saved keep their own prices. Changed values are highlighted, with the original default next to them.</p>
+      <p class="hint" style="margin:4px 0 0"><b>${n?plural(n,"change")+" from the original defaults":"Using the original defaults"}</b> <span class="pbst" data-pbstate>${esc(PB_STATE)}</span></p></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap">
+      ${kind==="prod"&&diff?`<button class="btn primary" type="button" data-act="applydefs">Update this estimate to my current prices</button>`:""}
+      <button class="btn" type="button" data-act="resetask" data-kind="${kind}" ${n||nb?"":"disabled"}>Reset to original defaults</button></div></div>
+    ${kind==="prod"&&diff?`<div class="unconf" style="margin-top:8px">This estimate has ${plural(diff,"price")} that differ from your current price book (it was saved with older prices). Your price book isn't changed unless you edit a value here.</div>`:""}
+  </section>`;
+}
+function refreshPbBar(){ const b=document.querySelector("#app>.pbbar"); if(b) b.outerHTML=pricebookBar(b.dataset.pbkind); }
+function resetModal(kind){
+  const n=Math.max(resetCount(JOB,kind),resetCount(DEFS,kind));
+  document.getElementById("pbModal")?.remove();
+  const m=document.createElement("div"); m.id="pbModal"; m.className="mbg"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true");
+  m.innerHTML=`<div class="mbox"><h2 style="margin:0 0 8px">⚠ Reset all prices to the original defaults?</h2>
+    <p>This erases every rate and price you've changed on this tab (<b>${plural(n,"change")}</b>) and puts back the built-in defaults, for this estimate and all new estimates. Estimates you've already saved are not changed. <b>This can't be undone.</b></p>
+    <div class="row" style="justify-content:flex-end;gap:8px;margin-top:14px"><button class="btn" type="button" data-act="resetcancel">Cancel</button><button class="btn danger" type="button" data-act="resetyes" data-kind="${kind}">Yes, reset</button></div></div>`;
+  document.body.appendChild(m); m.querySelector('[data-act="resetcancel"]').focus();
+}
+function doReset(kind){
+  document.getElementById("pbModal")?.remove();
+  resetBook(JOB,kind); ensureDefs(); resetBook(DEFS,kind);
+  pbRebase(); touch(); pbPersist(); render(); toast(kind==="prod"?"Production rates reset to the original defaults":"Material prices reset to the original defaults");
+}
+
+/* ---------------- safe printing, save-on-close, pick up where you left off, earlier versions ---------------- */
+function reportDocHTML(kind){
+  const css=$("#reportcss").textContent;
+  const body = kind==="contract" ? contractHTML(JOB) : kind==="detail" ? reportHTML(JOB,{detail:SHOW.detail}) : clientReportHTML(JOB);
+  const title = (kind==="contract"?"Proposed contract - ":"Estimate - ")+jobName(JOB);
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
+@page{size:letter;margin:0.5in}
+body{margin:0;background:#fff}
+.page{max-width:7.5in;margin:0 auto;padding:0.25in 0}
+@media print{.page{padding:0}}
+${css}</style></head><body><div class="page">${body}</div>${kind!=="detail"?initialsFooter():""}</body></html>`;
+}
+function downloadDoc(kind){
+  const html=reportDocHTML(kind), name=(JOB.job.client||"Estimate").replace(/[^\w\- ]+/g,"").trim()||"Estimate";
+  saveFile(`${name} - ${kind==="contract"?"Proposed contract":kind==="detail"?"Estimate (detailed)":"Estimate"} ${JOB.job.dateEst||today()}.html`, html);
+}
+// prints from a separate hidden page, so the program itself is never touched by the print window
+function printEstimate(kind){
+  flushSave();
+  const old=document.getElementById("printFrame"); if(old) old.remove();
+  const f=document.createElement("iframe"); f.id="printFrame"; f.setAttribute("aria-hidden","true");
+  f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
+  let done=false;
+  const fallback=()=>{ if(done) return; done=true; f.remove(); document.body.classList.add("printing");
+    const back=()=>{ document.body.classList.remove("printing"); window.removeEventListener("afterprint",back); };
+    window.addEventListener("afterprint",back); setTimeout(()=>{ try{ window.print(); }catch(e){ toast("Printing isn't allowed here - use Download for printing"); } setTimeout(back,1500); },50); };
+  f.onload=()=>{ if(done) return; try{ const w=f.contentWindow; if(!w) throw 0; done=true; w.focus(); w.print(); setTimeout(()=>f.remove(),60000); }catch(e){ done=false; fallback(); } };
+  document.body.appendChild(f);
+  try{ f.srcdoc=reportDocHTML(kind); }catch(e){ fallback(); }
+  setTimeout(()=>{ if(!done) fallback(); },4000);
+}
+// save the instant the program is closed, hidden, reloaded or printed
+if(typeof window.addEventListener==="function"){
+  window.addEventListener("pagehide",flushSave);
+  window.addEventListener("beforeunload",flushSave);
+  window.addEventListener("beforeprint",flushSave);
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") flushSave(); });
+}
+function askModal(title,body,buttons){
+  document.getElementById("pbModal")?.remove();
+  const m=document.createElement("div"); m.id="pbModal"; m.className="mbg"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true");
+  m.innerHTML=`<div class="mbox"><h2 style="margin:0 0 8px">${title}</h2>${body}<div class="row" style="justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap">${buttons}</div></div>`;
+  document.body.appendChild(m); const f=m.querySelector("button.primary")||m.querySelector("button"); if(f) f.focus(); return m;
+}
+let RESUME_ASKED=false;
+function offerResume(){
+  if(RESUME_ASKED||!FRESH) return; const l=lsGet(); const j=l&&l.current&&l.jobs&&l.jobs[l.current]; if(!j) return;
+  RESUME_ASKED=true;
+  askModal("Continue where you left off?",`<p><b>${esc(jobName(j))}</b><br><span class="hint">Last saved ${esc(new Date(j.updated).toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit"}))}</span></p>`,
+    `<button class="btn" type="button" data-act="resumenew">Start a new estimate</button><button class="btn primary" type="button" data-act="resumego" data-id="${j.id}">Continue this estimate</button>`);
+}
+function restoreAsk(id){
+  const list=((lsGet()||{}).bak||{})[id]||[]; if(!list.length) return;
+  const m=JOBS.find(x=>x.id===id);
+  askModal("Restore an earlier version?",`<p>Pick the version of <b>${esc(m?m.name:"this estimate")}</b> to go back to. What it looks like now is kept as an earlier version, so you can switch back.</p>`,
+    `<button class="btn" type="button" data-act="resetcancel">Cancel</button>`+list.map((b,i)=>`<button class="btn primary" type="button" data-act="restorego" data-id="${id}" data-i="${i}">Saved ${esc(new Date(b.at).toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit"}))}</button>`).join(""));
+}
+async function restoreGo(id,i){
+  document.getElementById("pbModal")?.remove();
+  if(JOB.id===id) flushSave();
+  const l=lsGet()||{jobs:{}}; const list=(l.bak||{})[id]||[]; const b=list[+i]; if(!b) return;
+  const cur=l.jobs&&l.jobs[id];
+  const j=clone(b.job); j.updated=Date.now();
+  if(cur){ list.splice(+i,1); list.unshift({t:Date.now(),at:cur.updated,job:cur}); l.bak[id]=list.slice(0,2); lsSet(l); }
+  migrate(j); JOB=j; FRESH=false; ROOM_IX=0; await persist(); render(); toast("Earlier version restored");
+}
+
+/* ---------------- Custom Items: your own work lines, sub lines and materials ----------------
+   Saved to your price book (every estimate, synced). Created from the Rooms tab while estimating,
+   or ahead of time on Production rates, Material pricing or the Custom Items tab. */
+const AGE_MONTHS=6;
+function isOld(d){ if(!d) return false; const t=new Date(d+"T12:00:00"); const lim=new Date(); lim.setMonth(lim.getMonth()-AGE_MONTHS); return t<lim; }
+function updTxt(d){ return d?new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"not recorded"; }
+function customTag(it){ return `<span class="tag ctag${isOld(it.upd)?" old":""}" title="Your own item - its price doesn't update itself. Last updated ${esc(updTxt(it.upd))}">Custom${isOld(it.upd)?" · check price":""}</span>`; }
+function bannerTitles(){ return MAT_GROUPS.map(g=>g.t); }
+function banCat(t){ const g=MAT_GROUPS.find(x=>x.t===t); if(!g) return "CST"; if(g.ins) return "INS";
+  for(const [,l] of g.subs||[]) for(const k of l){ if(typeof k==="string"&&MATS[k]){ const c=MATS[k][4]; return CATS.find(x=>x.c===c)?c:(c==="SUN"||c==="PRO"?"PNT":"CST"); } if(k&&k.fp) return "PNT"; }
+  return "CST"; }
+function banTrade(t){ const g=MAT_GROUPS.find(x=>x.t===t); if(!g) return "SVC"; if(g.ins) return "INS";
+  for(const [,l] of g.subs||[]) for(const k of l){ if(typeof k==="string"&&MATS[k]) return MATS[k][4]; if(k&&k.fp) return "PNT"; } return "SVC"; }
+function catBanner(g){ for(const t of bannerTitles()) if(banCat(t)===g) return t; return bannerTitles()[0]; }
+function regCustom(job){
+  const cm=(job.settings&&job.settings.cmat)||{};
+  for(const [k,c] of Object.entries(cm)) MATS[k]=[c.n||"Custom material",c.pkg||"each",+c.p||0,+c.cov||1,banTrade(c.ban)];
+  for(const it of job.items||[]) if(it.cst){ if(it.mat&&cm[it.mat.k]||it.mat&&MATS[it.mat.k]&&!it.mat.k.startsWith("cm-")) RECIPES[it.id]=[[it.mat.k,+it.mat.use||0]]; else delete RECIPES[it.id]; }
+}
+// every estimate carries all of your custom items and materials
+function syncCustoms(job){
+  if(!DEFS||!DEFS.items) return; const have=new Set(job.items.map(i=>i.id));
+  for(const d of DEFS.items) if(d.cst&&!have.has(d.id)) job.items.push(clone(d));
+  const dc=(DEFS.settings&&DEFS.settings.cmat)||{}; job.settings.cmat=job.settings.cmat||{};
+  for(const k in dc) if(!job.settings.cmat[k]) job.settings.cmat[k]=clone(dc[k]);
+  regCustom(job);
+}
+function bookPutItem(it){ ensureDefs(); const i=DEFS.items.findIndex(x=>x.id===it.id); if(i>=0) DEFS.items[i]=clone(it); else DEFS.items.push(clone(it)); pbQueue(); }
+function bookPutMat(k,c){ ensureDefs(); DEFS.settings.cmat=DEFS.settings.cmat||{}; if(c) DEFS.settings.cmat[k]=clone(c); else delete DEFS.settings.cmat[k]; pbQueue(); }
+function protCat(p){ const it=JOB.items.find(i=>i.prot===p); return it?it.g:"GEN"; }
+function wzBtn(g,s,q){ const cat=CATS.find(c=>c.c===g); return `<div style="padding:6px 12px"><button class="btn small" type="button" data-act="wzopen" data-g="${esc(g)}" data-s="${esc(s||"")}" data-q="${q>0?r2(q):""}">+ Custom line${s?` in ${esc(s)}`:cat?` in ${esc(cat.label)}`:""}</button></div>`; }
+function matOptions(sel){
+  const cm=JOB.settings.cmat||{};
+  const mine=Object.entries(cm).map(([k,c])=>`<option value="${k}" ${sel===k?"selected":""}>${esc(c.n)} (${esc(c.pkg)}, ${money(+c.p||0)})</option>`).join("");
+  const store=MAT_GROUPS.map(g=>{ const ks=(g.subs||[]).flatMap(([,l])=>l.filter(x=>typeof x==="string"&&MATS[x])); return ks.length?`<optgroup label="${esc(g.t)}">${ks.map(k=>`<option value="${k}" ${sel===k?"selected":""}>${esc(MATS[k][0])} (${esc(MATS[k][1])}, ${money(matP(JOB.settings,k))})</option>`).join("")}</optgroup>`:""; }).join("");
+  return `${mine?`<optgroup label="Your custom materials">${mine}</optgroup>`:""}${store}`;
+}
+function matCovNote(k){ const M=MATS[k]; if(!M) return ""; const c=(JOB.settings.cmat||{})[k]; return c?`1 ${esc(c.pkg)} covers ${qfmt(c.cov)} ${esc(c.cu||"")}`:`priced per ${esc(M[1])}${M[3]!==1?` (${qfmt(M[3])} per package)`:""}`; }
+
+/* ----- step-by-step window ----- */
+let WZ=null;
+function wzOpen(o){
+  const g=o.g&&CATS.find(c=>c.c===o.g)?o.g:"CST";
+  WZ={kind:"item", step:1, room:!!o.room, q:o.q||"", linkMat:o.matk||"",
+    it:{d:o.d||"", g, s:o.s||"Custom", u:o.u||(g==="PNT"?"SF":"EA"), who:"", h:"", prod:""},
+    mat:{mode:o.matk?"custom":"none", k:o.matk||"", use:1, m:"", lo:"", hi:"", n:{n:"",pkg:"sheet",p:"",cov:"",cu:"SF",ban:catBanner(g)}}};
+  wzRender();
+}
+function wzOpenMat(o){ WZ={kind:"mat", linkTo:o.linkTo||"", n:{n:"",pkg:"each",p:"",cov:1,cu:"EA",ban:o.ban||bannerTitles()[0]}}; wzRender(); }
+const WZ_STEPS=["The work","Labor","Material","Review"];
+function wzSet(path,v){ const ks=path.split("."); let o=WZ; for(let i=0;i<ks.length-1;i++) o=o[ks[i]]; o[ks.at(-1)]=v; }
+function wzField(el,changed){
+  const v=el.type==="checkbox"?el.checked:el.value; wzSet(el.dataset.wz,v);
+  if(el.dataset.wz==="it.prod"){ const x=document.querySelector('[data-wz="it.h"]'); if(x&&+v>0){ x.value=+(1/+v).toFixed(5); WZ.it.h=x.value; } }
+  if(el.dataset.wz==="it.h"){ const x=document.querySelector('[data-wz="it.prod"]'); if(x) x.value=+v>0?+(1/+v).toFixed(2):""; }
+  if(el.dataset.wz==="it.g"){ WZ.it.s="Custom"; if(WZ.mat) WZ.mat.n.ban=catBanner(v); }
+  if(changed && (el.tagName==="SELECT"||el.type==="radio")) wzRender();
+}
+function wzItem(){ // the work line as it will be saved
+  const W=WZ.it, it={id:"", cst:true, g:W.g, s:(W.s||"Custom").trim()||"Custom", o:[], d:W.d.trim()||"Custom line", u:W.u, h:+W.h||0, m:0, fill:null, upd:today()};
+  if(W.who){ it.r=W.who; it.tr=W.who; }
+  const M=WZ.mat;
+  if(M.mode==="store"||M.mode==="custom"){ if(M.k) it.mat={k:M.k,use:+M.use||0}; }
+  else if(M.mode==="new"){ it.mat={k:"(new)",use:+M.use||0}; }
+  else if(M.mode==="allow"){ it.allow=[+M.lo||0,+M.hi||0]; it.an=it.d; }
+  else it.m=+M.m||0;
+  return it;
+}
+function wzUnitM(it){ const M=WZ.mat; let price=0,cov=1;
+  if(M.mode==="new"){ price=+M.n.p||0; cov=+M.n.cov||1; }
+  else if(it.mat&&MATS[it.mat.k]){ price=matP(JOB.settings,it.mat.k); cov=MATS[it.mat.k][3]||1; } else return +it.m||0;
+  return +((+it.mat.use||0)*price/cov).toFixed(4); }
+function wzErr(){
+  const W=WZ.it, M=WZ.mat;
+  if(WZ.step===1 && !W.d.trim()) return "Describe the work first.";
+  if(WZ.step===3){ if(M.mode==="custom"&&!M.k) return "Pick one of your custom materials."; if(M.mode==="store"&&!M.k) return "Pick a store product.";
+    if(M.mode==="new"&&(!M.n.n.trim()||!(+M.n.p>0)||!(+M.n.cov>0))) return "Give the new material a name, a price and how much one covers."; }
+  return "";
+}
+function wzStep(d){ if(d>0){ const e=wzErr(); if(e){ const x=document.getElementById("wzErr"); if(x) x.textContent=e; return; } } WZ.step=Math.max(1,Math.min(4,WZ.step+d)); wzRender(); }
+function wzRender(){
+  if(!WZ) return;
+  if(WZ.kind==="mat"){ const N=WZ.n;
+    askModal("Add a custom material",`<p class="hint">It's saved to your Material pricing list and your Custom Items, for every estimate.</p>${matFields("n",N)}<p class="err" id="wzErr"></p>`,
+      `<button class="btn" type="button" data-act="resetcancel">Cancel</button><button class="btn primary" type="button" data-act="wzmatsave">Save material</button>`);
+    document.querySelector("#pbModal .mbox").classList.add("wide"); return; }
+  const W=WZ.it, M=WZ.mat, cat=CATS.find(c=>c.c===W.g);
+  const steps=`<div class="wzsteps">${WZ_STEPS.map((t,i)=>`<span class="${i+1===WZ.step?"on":i+1<WZ.step?"done":""}">${i+1}. ${t}</span>`).join("")}</div>`;
+  let body="";
+  if(WZ.step===1){
+    const subs=[...new Set(["Custom"].concat(cat?cat.subs:[]))];
+    body=`<label class="f">Describe the work<input type="text" data-wz="it.d" value="${esc(W.d)}" placeholder="e.g. Glaze faux finish - walls"></label>
+      <div class="grid g2"><label class="f">Category<select data-wz="it.g">${CATS.map(c=>`<option value="${c.c}" ${c.c===W.g?"selected":""}>${esc(c.label)}</option>`).join("")}</select></label>
+      <label class="f">Sub-heading (where it shows in the category)<input type="text" list="wzSubs" data-wz="it.s" value="${esc(W.s)}"><datalist id="wzSubs">${subs.map(x=>`<option value="${esc(x)}">`).join("")}</datalist></label>
+      <label class="f">Unit<select data-wz="it.u">${UNITS.map(u=>`<option value="${u}" ${u===W.u?"selected":""}>${u} - ${UNIT_NAMES[u]}</option>`).join("")}</select></label>
+      <label class="f">Who does the work<select data-wz="it.who"><option value="">Your crew</option>${TRADES.map(([k,l])=>`<option value="${k}" ${W.who===k?"selected":""}>${esc(l)} subcontractor</option>`).join("")}</select></label></div>`;
+  } else if(WZ.step===2){
+    const sub=W.who?`${esc(tradeLabel(W.who))} sub`:"your crew";
+    body=`<p>How long does it take ${sub} per ${esc(UNIT_NAMES[W.u]||W.u).replace(/s$/,"")}? Fill in either box.</p>
+      <div class="grid g2"><label class="f">Hours per ${esc(W.u)}<input type="number" step="any" min="0" data-wz="it.h" value="${esc(W.h)}"></label>
+      <label class="f">or ${esc(W.u)} per hour<input type="number" step="any" min="0" data-wz="it.prod" value="${+W.h>0?+(1/+W.h).toFixed(2):""}"></label></div>
+      <p class="hint">Billed at ${W.who?`the ${esc(tradeLabel(W.who))} sub's rate (Subcontractors tab)`:`your crew rate, ${money(+JOB.settings.rate||0)}/hr`}. Leave at 0 for material-only lines.</p>`;
+  } else if(WZ.step===3){
+    const opt=(v,l)=>`<label class="row wzr"><input type="radio" name="wzm" data-wz="mat.mode" value="${v}" ${M.mode===v?"checked":""}> ${l}</label>`;
+    const useRow=(cu)=>`<label class="f">Each ${esc(W.u)} of work uses<span class="row" style="gap:6px"><input type="number" step="any" min="0" data-wz="mat.use" value="${esc(M.use)}" style="width:100px"> ${esc(cu)}</span></label>`;
+    let extra="";
+    if(M.mode==="none") extra=`<label class="f">Material cost per ${esc(W.u)} (optional, before waste)<input type="number" step="any" min="0" data-wz="mat.m" value="${esc(M.m)}"></label>`;
+    if(M.mode==="custom"){ const cm=Object.entries(JOB.settings.cmat||{}); extra=cm.length?`<label class="f">Your custom material<select data-wz="mat.k"><option value="">- pick -</option>${cm.map(([k,c])=>`<option value="${k}" ${M.k===k?"selected":""}>${esc(c.n)} (${esc(c.pkg)}, ${money(+c.p||0)})</option>`).join("")}</select></label>${M.k?useRow((JOB.settings.cmat[M.k]||{}).cu||"")+`<p class="hint">${matCovNote(M.k)}</p>`:""}`:`<p class="hint">You don't have any custom materials yet - choose "A new custom material".</p>`; }
+    if(M.mode==="store") extra=`<label class="f">Store product<select data-wz="mat.k"><option value="">- pick -</option>${MAT_GROUPS.map(g=>{ const ks=(g.subs||[]).flatMap(([,l])=>l.filter(x=>typeof x==="string"&&MATS[x]&&!x.startsWith("cm-"))); return ks.length?`<optgroup label="${esc(g.t)}">${ks.map(k=>`<option value="${k}" ${M.k===k?"selected":""}>${esc(MATS[k][0])} (${esc(MATS[k][1])}, ${money(matP(JOB.settings,k))})</option>`).join("")}</optgroup>`:""; }).join("")}</select></label>${M.k?useRow(MATS[M.k][3]>1?"units ("+qfmt(MATS[M.k][3])+" per "+MATS[M.k][1]+")":MATS[M.k][1])+`<p class="hint">${matCovNote(M.k)}</p>`:""}`;
+    if(M.mode==="new") extra=`<div class="wznew">${matFields("mat.n",M.n)}${useRow(M.n.cu)}</div>`;
+    if(M.mode==="allow") extra=`<div class="grid g2"><label class="f">Allowance low ($ per ${esc(W.u)})<input type="number" step="any" min="0" data-wz="mat.lo" value="${esc(M.lo)}"></label><label class="f">Allowance high ($ per ${esc(W.u)})<input type="number" step="any" min="0" data-wz="mat.hi" value="${esc(M.hi)}"></label></div><p class="hint">For finishes not yet chosen - shown as a range, not in the total.</p>`;
+    body=`<p>What material does it use?</p>${opt("none","No material, or I'll type a cost")}${opt("store","A store product from my Material pricing list")}${opt("custom","One of my custom materials")}${opt("new","+ A new custom material")}${opt("allow","A finish allowance range")}<div style="margin-top:10px">${extra}</div>`;
+  } else {
+    const it=wzItem(); it.m=it.allow?0:wzUnitM(it); const P=unitParts(it.mat?{...it,mat:undefined}:it,JOB.settings,"std");
+    const mname=M.mode==="new"?M.n.n:it.mat&&MATS[it.mat.k]?MATS[it.mat.k][0]:"";
+    body=`<table class="wzrev"><tbody>
+      <tr><td>Work</td><td><b>${esc(it.d)}</b></td></tr>
+      <tr><td>Shows in</td><td>${esc(catLabel(it.g))} → ${esc(it.s)}</td></tr>
+      <tr><td>Done by</td><td>${it.r?esc(tradeLabel(it.r))+" subcontractor":"Your crew"}</td></tr>
+      <tr><td>Labor</td><td>${+(+it.h).toFixed(4)} hrs per ${esc(it.u)}${it.h>0?` (${+(1/it.h).toFixed(2)} ${esc(it.u)} per hour)`:""}</td></tr>
+      <tr><td>Material</td><td>${it.allow?`allowance ${money(it.allow[0])}-${money(it.allow[1])} per ${esc(it.u)}`:mname?`${esc(mname)} - ${money(it.m)} per ${esc(it.u)}${M.mode==="new"?' <span class="tag ctag">new</span>':""}`:it.m?`${money(it.m)} per ${esc(it.u)}`:"none"}</td></tr>
+      <tr><td>Price per ${esc(it.u)}</td><td><b>${money(P.full)}</b> <span class="hint">incl. waste &amp; O&amp;P</span></td></tr></tbody></table>
+      <p class="hint">Saved to your Custom Items and price book - it'll be in every estimate.${WZ.room?" It's added to this room, checked"+(WZ.q?` with ${qfmt(+WZ.q)} ${esc(it.u)}`:"")+".":""}</p>`;
+  }
+  askModal(`New custom line${cat?` <small class="hint">· ${esc(cat.label)}</small>`:""}`,`${steps}${body}<p class="err" id="wzErr"></p>`,
+    `<button class="btn" type="button" data-act="resetcancel">Cancel</button>${WZ.step>1?`<button class="btn" type="button" data-act="wzback">Back</button>`:""}${WZ.step<4?`<button class="btn primary" type="button" data-act="wznext">Next</button>`:`<button class="btn primary" type="button" data-act="wzsave">Save custom line</button>`}`);
+  document.querySelector("#pbModal .mbox").classList.add("wide");
+  const f=document.querySelector("#pbModal input[type=text],#pbModal input[type=number]"); if(f&&WZ.step!==4) f.focus();
+}
+function matFields(pre,N){
+  return `<label class="f">Material name<input type="text" data-wz="${pre}.n" value="${esc(N.n)}" placeholder="e.g. Kerdi-Board 1/2&quot; 4x8"></label>
+    <div class="grid g4"><label class="f">Sold as<input type="text" list="wzPkg" data-wz="${pre}.pkg" value="${esc(N.pkg)}"><datalist id="wzPkg">${["each","sheet","box","gallon","5-gal bucket","bag","roll","tube","bundle","case","per LF","per SF"].map(x=>`<option value="${x}">`).join("")}</datalist></label>
+    <label class="f">Your price ($ per package)<input type="number" step="0.01" min="0" data-wz="${pre}.p" value="${esc(N.p)}"></label>
+    <label class="f">One package covers<input type="number" step="any" min="0" data-wz="${pre}.cov" value="${esc(N.cov)}"></label>
+    <label class="f">Covers unit<select data-wz="${pre}.cu">${["SF","LF","EA","SY","gallon","each"].map(u=>`<option ${u===N.cu?"selected":""}>${u}</option>`).join("")}</select></label></div>
+    <label class="f">Material pricing category<select data-wz="${pre}.ban">${bannerTitles().map(t=>`<option ${t===N.ban?"selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+}
+function newCmat(N){
+  const k=newId("cm"); const c={n:N.n.trim(),pkg:(N.pkg||"each").trim(),p:+N.p||0,cov:+N.cov||1,cu:N.cu||"EA",ban:N.ban||bannerTitles()[0],upd:today()};
+  JOB.settings.cmat=JOB.settings.cmat||{}; JOB.settings.cmat[k]=c; bookPutMat(k,c); regCustom(JOB); return k;
+}
+function wzSave(){
+  const e=wzErr(); if(e){ document.getElementById("wzErr").textContent=e; return; }
+  const it=wzItem(); it.id=newId("cst");
+  if(WZ.mat.mode==="new"){ it.mat.k=newCmat(WZ.mat.n); }
+  if(it.mat){ it.rx=true; } 
+  JOB.items.push(it); regCustom(JOB); syncRecipePrices(JOB); bookPutItem(it);
+  const room=WZ.room&&VIEW==="rooms"?JOB.rooms[ROOM_IX]:null;
+  if(room){ room.sel[it.id]={on:true,q:WZ.q?String(WZ.q):""}; }
+  WZ=null; document.getElementById("pbModal")?.remove();
+  if(PB_VIEWS.includes(VIEW)) pbRebase();
+  touch(); render(); toast("Custom line saved - it's in your Custom Items and every estimate");
+  if(room) setTimeout(()=>{ const q=document.getElementById(`q_${room.id}_${it.id}`); if(q){ q.scrollIntoView({block:"center"}); q.focus(); } },30);
+}
+function wzMatSave(){
+  const N=WZ.n; if(!N.n.trim()||!(+N.p>0)||!(+N.cov>0)){ document.getElementById("wzErr").textContent="Give it a name, a price and how much one package covers."; return; }
+  const k=newCmat(N), link=WZ.linkTo; WZ=null; document.getElementById("pbModal")?.remove();
+  if(link){ const it=JOB.items.find(i=>i.id===link); if(it){ it.mat={k,use:1}; it.rx=true; it.upd=today(); regCustom(JOB); syncRecipePrices(JOB); bookPutItem(it); } if(PB_VIEWS.includes(VIEW)) pbRebase(); touch(); render(); toast("Material saved and linked"); return; }
+  if(PB_VIEWS.includes(VIEW)) pbRebase(); touch(); render();
+  const c=JOB.settings.cmat[k];
+  askModal("Add a work line that installs this material?",`<p><b>${esc(c.n)}</b> is saved. Add the matching work line now so it's ready to use in rooms - the category and material are filled in for you.</p>`,
+    `<button class="btn" type="button" data-act="resetcancel">Skip</button><button class="btn primary" type="button" data-act="pairyes" data-k="${k}">Yes, add a work line</button>`);
+}
+function usersOf(k){ return JOB.items.filter(i=>i.cst&&i.mat&&i.mat.k===k); }
+function delCmatAsk(k){ const c=(JOB.settings.cmat||{})[k]; if(!c) return; const u=usersOf(k);
+  askModal(`Delete "${esc(c.n)}"?`,u.length?`<p>⚠ Used by: <b>${u.map(i=>esc(i.d)).join(", ")}</b>.</p><p>If you delete it, ${u.length===1?"that line keeps":"those lines keep"} today's material price as a typed-in price. Estimates you've already saved keep their own copy.</p>`:`<p>It's removed from your Material pricing list and Custom Items. Estimates you've already saved keep their own copy.</p>`,
+    `<button class="btn" type="button" data-act="resetcancel">Cancel</button><button class="btn danger" type="button" data-act="delcmatyes" data-k="${k}">${u.length?"Delete anyway":"Delete"}</button>`); }
+function delCmat(k){ document.getElementById("pbModal")?.remove();
+  for(const it of usersOf(k)){ const m=recipeM(it,JOB.settings); if(m!=null) it.m=m; delete it.mat; delete RECIPES[it.id]; it.rx=false; bookPutItem(it); }
+  delete JOB.settings.cmat[k]; bookPutMat(k,null); if(PB_VIEWS.includes(VIEW)) pbRebase(); touch(); render(); toast("Custom material deleted"); }
+function delCstAsk(id){ const it=JOB.items.find(i=>i.id===id); if(!it) return; const rooms=JOB.rooms.filter(r=>r.sel[id]&&r.sel[id].on).map(r=>r.name||"Room");
+  askModal(`Delete "${esc(it.d||"custom line")}"?`,`<p>It's removed from your Custom Items and won't be in new estimates.${rooms.length?` It's also removed from this estimate's rooms: <b>${rooms.map(esc).join(", ")}</b>.`:""} Estimates you've already saved keep their own copy.</p>`,
+    `<button class="btn" type="button" data-act="resetcancel">Cancel</button><button class="btn danger" type="button" data-act="delcstyes" data-id="${id}">Delete</button>`); }
+function delCst(id){ document.getElementById("pbModal")?.remove(); JOB.items=JOB.items.filter(i=>i.id!==id); JOB.rooms.forEach(r=>delete r.sel[id]); delete RECIPES[id];
+  if(DEFS&&DEFS.items){ DEFS.items=DEFS.items.filter(i=>i.id!==id); pbQueue(); } if(PB_VIEWS.includes(VIEW)) pbRebase(); touch(); render(); toast("Custom line deleted"); }
+
+/* ----- Material pricing: custom rows under their banner ----- */
+function cmatRowsHTML(ban){
+  const rows=Object.entries(JOB.settings.cmat||{}).filter(([,c])=>c.ban===ban); if(!rows.length) return "";
+  return `<div class="tablewrap"><table class="pb matcat"><thead><tr><th class="l">Your custom materials</th><th class="l">Sold as</th><th>Your price</th><th></th></tr></thead><tbody>${rows.map(([k,c])=>`<tr>
+    <td>${esc(c.n)} <span class="tag ctag${isOld(c.upd)?" old":""}">Custom${isOld(c.upd)?" · check price":""}</span></td><td>${esc(c.pkg)} · covers ${qfmt(c.cov)} ${esc(c.cu)}</td>
+    <td class="r">$ <input type="number" step="0.01" min="0" data-cmat="${k}" data-k="p" value="${esc(c.p)}" aria-label="${esc(c.n)} price"></td><td class="hint" style="font-size:12px">updated ${esc(updTxt(c.upd))} · <a href="#" data-act="go" data-view="custom">edit on Custom Items</a></td></tr>`).join("")}</tbody></table></div>`;
+}
+
+/* ----- Production rates: skilled subs grouped by trade, then by group ----- */
+function sklCard(cat,its,s){
+  const trades=[...new Set(TRADES.map(t=>t[0]).concat(its.map(i=>i.tr||"")))].filter(tr=>its.some(i=>(i.tr||"")===tr));
+  const body=trades.map(tr=>{ const ti=its.filter(i=>(i.tr||"")===tr), lab=tr?tradeLabel(tr):"Other";
+    const groups=[...new Set(SUB_GROUP_ORDER.filter(g=>ti.some(i=>i.s===g)).concat(ti.map(i=>i.s)))];
+    const short=g=>String(g||"").replace(/^[^–]+–\s*/,"")||lab;
+    const inner = ti.length>5 ? groups.map(g=>{ const gi=ti.filter(i=>i.s===g); return gi.length?`<div class="tsub"><h4 class="tsh">${esc(short(g))}</h4><div class="tablewrap"><table class="pb">${pbHead()}<tbody>${gi.map(it=>pbRow(it,s)).join("")}</tbody></table></div></div>`:""; }).join("")
+      : `<div class="tablewrap"><table class="pb">${pbHead()}<tbody>${ti.map(it=>pbRow(it,s)).join("")}</tbody></table></div>`;
+    return `<div class="tgrp"><h3 class="tgh">${esc(lab)}</h3>${inner}</div>`; }).join("");
+  const note=catHeaderNote(cat.c);
+  return `<section class="card pbcard"><h2>${esc(cat.label)}${note?` <small class="hint">· ${esc(note)}</small>`:""}</h2>${body}${wzBtn(cat.c,"")}</section>`;
+}
+
+/* ----- the Custom Items tab ----- */
+function viewCustom(){
+  const S=JOB.settings, its=JOB.items.filter(i=>i.cst), crew=its.filter(i=>!i.r), subs=its.filter(i=>i.r), cm=Object.entries(S.cmat||{});
+  const old=its.filter(i=>isOld(i.upd)).length+cm.filter(([,c])=>isOld(c.upd)).length;
+  const catOpts=g=>CATS.map(c=>`<option value="${c.c}" ${c.c===g?"selected":""}>${esc(c.label)}</option>`).join("");
+  // a work line laid out exactly like its row on Production rates, plus the details only custom items have
+  const row=it=>{ const o=isOld(it.upd);
+    let h=pbRow(it,S);
+    const first=`<td class="cdet">
+      <input type="text" data-cst="${it.id}" data-k="d" value="${esc(it.d)}" aria-label="Description" class="cdesc"> ${customTag(it)}
+      <div class="row cmeta"><select data-cst="${it.id}" data-k="g" aria-label="Category">${catOpts(it.g)}</select>
+        <input type="text" data-cst="${it.id}" data-k="s" value="${esc(it.s||"")}" aria-label="Sub-heading" title="Sub-heading">
+        <select data-cst="${it.id}" data-k="u" aria-label="Unit">${UNITS.map(u=>`<option value="${u}" ${u===it.u?"selected":""}>${u}</option>`).join("")}</select>
+        <select data-cst="${it.id}" data-k="r" aria-label="Who does it"><option value="" ${!it.r?"selected":""}>Your crew</option>${TRADES.map(([k,l])=>`<option value="${k}" ${it.tr===k?"selected":""}>${esc(l)} sub</option>`).join("")}</select></div>
+      <div class="cmeta hint">Updated ${esc(updTxt(it.upd))}${o?` · <b class="oldtxt">price may be out of date - check it</b>`:""} · <button class="btn small danger" type="button" data-act="delcstask" data-id="${it.id}">Delete</button></div></td>`;
+    h=h.replace(/^<tr data-pbrow="([^"]*)"><td>[\s\S]*?<\/td>/,(m0,id)=>`<tr data-pbrow="${id}" class="${o?"oldrow":""}">${first}`);
+    const link=`<div class="cmlink"><select data-cst="${it.id}" data-k="mat" aria-label="Material"><option value="">Typed-in cost</option>${matOptions(it.mat?it.mat.k:"")}<option value="__new">+ New custom material…</option></select>${it.mat?`<span>uses <input type="number" step="any" min="0" data-cst="${it.id}" data-k="use" value="${esc(it.mat.use)}"> per ${esc(it.u)}</span>`:""}</div>`;
+    h=h.replace(new RegExp(`(<input[^>]*id="pb_${it.id}_m"[^>]*>)`),(m0)=>m0+link);
+    return h; };
+  // grouped like the Production rates tab: category → sub-heading
+  const byCat=(list,sec)=>{ const cats=CATS.filter(c=>list.some(i=>i.g===c.c)); if(!cats.length) return `<p class="hint" style="padding:0 12px">None yet.</p>`;
+    return cats.map(c=>{ const ci=list.filter(i=>i.g===c.c); const subs=[...new Set(c.subs.filter(x=>ci.some(i=>i.s===x)).concat(ci.map(i=>i.s||"")))];
+      const rows=subs.map(sn=>`<tr><td colspan="12" class="sub">${esc(String(sn||"Other").replace(/^[^–]+–\s*/,""))}</td></tr>`+ci.filter(i=>(i.s||"")===sn).map(row).join("")).join("");
+      return `<div class="tgrp" data-sec="${sec}"><h3 class="tgh">${esc(c.label)}</h3><div class="tablewrap"><table class="pb custtbl">${pbHead()}<tbody>${rows}</tbody></table></div></div>`; }).join(""); };
+  // subcontractor lines grouped like Skilled subcontractors: trade → group
+  const byTrade=list=>{ const trs=[...new Set(list.map(i=>i.tr||""))]; if(!trs.length) return `<p class="hint" style="padding:0 12px">None yet.</p>`;
+    return trs.map(tr=>{ const ti=list.filter(i=>(i.tr||"")===tr); const groups=[...new Set(ti.map(i=>catLabel(i.g)+"||"+(i.s||"")))];
+      const rows=groups.map(gk=>{ const [cl,sn]=gk.split("||"); return `<tr><td colspan="12" class="sub">${esc(cl)}${sn?" → "+esc(String(sn).replace(/^[^–]+–\s*/,"")):""}</td></tr>`+ti.filter(i=>catLabel(i.g)+"||"+(i.s||"")===gk).map(row).join(""); }).join("");
+      return `<div class="tgrp" data-sec="sub"><h3 class="tgh">${esc(tr?tradeLabel(tr):"Other")} subcontractor</h3><div class="tablewrap"><table class="pb custtbl">${pbHead()}<tbody>${rows}</tbody></table></div></div>`; }).join(""); };
+  // materials grouped by their Material pricing banner, in the same colors
+  const mrow=([k,c])=>{ const o=isOld(c.upd), u=usersOf(k);
+    return `<tr data-cmrow="${k}" class="${o?"oldrow":""}"><td><input type="text" data-cmat="${k}" data-k="n" value="${esc(c.n)}" class="cdesc" aria-label="Material name"> <span class="tag ctag${o?" old":""}">Custom${o?" · check price":""}</span>
+      <div class="cmeta"><label class="hint">Banner <select data-cmat="${k}" data-k="ban" aria-label="Material pricing category">${bannerTitles().map(t=>`<option ${t===c.ban?"selected":""}>${esc(t)}</option>`).join("")}</select></label></div></td>
+    <td><input type="text" data-cmat="${k}" data-k="pkg" value="${esc(c.pkg)}" style="width:90px;text-align:left" aria-label="Sold as"></td>
+    <td class="r">$ <input type="number" step="0.01" min="0" data-cmat="${k}" data-k="p" value="${esc(c.p)}" aria-label="Price"></td>
+    <td class="r"><input type="number" step="any" min="0" data-cmat="${k}" data-k="cov" value="${esc(c.cov)}" aria-label="Covers"> <select data-cmat="${k}" data-k="cu" aria-label="Covers unit">${["SF","LF","EA","SY","gallon","each"].map(x=>`<option ${x===c.cu?"selected":""}>${x}</option>`).join("")}</select></td>
+    <td style="font-size:12px">${u.length?u.map(i=>esc(i.d)).join("<br>"):`<span class="hint">not linked</span> <button class="btn small" type="button" data-act="pairyes" data-k="${k}">+ Add a work line</button>`}</td>
+    <td class="hint" style="font-size:12px;white-space:nowrap">${esc(updTxt(c.upd))}${o?`<br><b class="oldtxt">Price may be out of date - check it</b>`:""}</td>
+    <td><button class="btn small danger" type="button" data-act="delcmat" data-k="${k}">Delete</button></td></tr>`; };
+  const mats=cm.length?MAT_GROUPS.filter(g=>cm.some(([,c])=>c.ban===g.t)).concat(cm.some(([,c])=>!MAT_GROUPS.find(g=>g.t===c.ban))?[{t:"Other",c:"#5a6b7b"}]:[]).map(g=>{
+      const list=cm.filter(([,c])=>g.t==="Other"?!MAT_GROUPS.find(x=>x.t===c.ban):c.ban===g.t);
+      return `<div class="cmgrp"><h3 class="cban" style="background:${g.c}">${esc(g.t)}</h3><div class="tablewrap"><table class="pb custtbl cmtbl"><thead><tr><th class="l">Material</th><th class="l">Sold as</th><th>Your price<br><span>per package</span></th><th>One package covers</th><th class="l">Used by</th><th class="l">Last updated</th><th></th></tr></thead><tbody>${list.map(mrow).join("")}</tbody></table></div></div>`; }).join("")
+    :`<p class="hint" style="padding:0 12px">None yet.</p>`;
+  const tbl=list=>byCat(list,"lab");
+  return `<section class="card pbbar"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px"><h2 style="margin:0">Custom Items <small class="hint">· everything you've added yourself</small></h2>
+      <p class="hint" style="margin:4px 0 0">Your own work lines, subcontractor lines and materials, saved to your price book and in every estimate. They also show in their categories on the Rooms, Production rates and Material pricing tabs - you can add them from any of those too. Custom prices don't update themselves: anything not changed in ${AGE_MONTHS} months is flagged.</p>
+      <p class="hint" style="margin:4px 0 0"><b>${plural(crew.length,"work line")} · ${plural(subs.length,"subcontractor line")} · ${plural(cm.length,"material")}</b>${old?` · <b class="oldtxt">${plural(old,"custom price")} over ${AGE_MONTHS} months old</b>`:""} <span class="pbst" data-pbstate>${esc(PB_STATE)}</span></p></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn primary" type="button" data-act="wzopen" data-g="CST">+ New custom line</button><button class="btn" type="button" data-act="newcmat">+ New custom material</button></div></div></section>
+  <section class="card cuscard"><h2>Labor - your crew's work lines</h2>${tbl(crew)}${wzBtn("CST","")}</section>
+  <section class="card cuscard"><h2>Materials</h2>${mats}<div style="padding:6px 12px"><button class="btn small" type="button" data-act="newcmat">+ New custom material</button></div></section>
+  <section class="card cuscard"><h2>Subcontractor lines</h2>${byTrade(subs)}<p class="hint" style="padding:0 12px">To add one, choose a subcontractor under "Who does the work" in the new-line window.</p>${wzBtn("SKL","")}</section>`;
+}
+
+/* ---------------- major items: split into separate pieces, allowances (no waste), appliances ----------------
+   Equipment and fixtures are bought from suppliers, not store packages: each is an allowance range on the
+   estimate, and typing a fixed price (Rooms tab or Finish schedule) turns it into a firm price. No waste on them. */
+const MAJOR_NEW=[
+  SKL("plm","Fixtures",{id:"plm_ksink2",o:["plm_kitchen"],d:"Kitchen sink - set & connect drain (disposal / dishwasher tie-in)",u:"EA",h:1.75,m:30,allow:[200,900],an:"Kitchen sink"}),
+  SKL("plm","Fixtures",{id:"plm_kfaucet",o:["plm_kitchen"],d:"Kitchen faucet - install & connect supplies",u:"EA",h:0.75,m:10,allow:[150,700],an:"Kitchen faucet"}),
+  SKL("plm","Fixtures",{id:"plm_ftub",o:["plm_bath"],d:"Freestanding tub - set, level & connect drain",u:"EA",h:4.00,m:40,allow:[900,3500],an:"Freestanding tub"}),
+  SKL("plm","Fixtures",{id:"plm_tubfill",o:["plm_bath"],d:"Floor-mount tub filler - rough supplies & install",u:"EA",h:3.00,m:30,allow:[400,1500],an:"Tub filler"}),
+  SKL("ele","Rough-in",{id:"ele_evcirc",o:["ele_ev"],d:"EV charger circuit - 50 A circuit from panel to charger location",u:"EA",h:4.50,m:350}),
+  SKL("ele","Devices & fixtures",{id:"ele_evchg",o:["ele_ev"],d:"EV charger - mount, connect & commission",u:"EA",h:1.00,m:0,allow:[400,800],an:"EV charger"}),
+  SKL("ele","Devices & fixtures",{id:"ele_heatmat2",o:["ele_heat"],d:"Heated floor mat - install under tile & test",u:"SF",h:0.035,m:0,allow:[10,16],an:"Heated floor mat",fill:"floor"}),
+  SKL("ele","Devices & fixtures",{id:"ele_heatstat",o:["ele_heat"],d:"Heated floor thermostat & GFCI - install & wire",u:"EA",h:1.00,m:10,allow:[150,350],an:"Floor heat thermostat"}),
+  SKL("hvc","Equipment",{id:"hvc_ms_out",o:["hvc_equip"],d:"Mini-split outdoor unit (condenser) - set on pad or wall bracket, disconnect & start-up",u:"EA",h:6.00,m:120,allow:[1500,4500],an:"Mini-split outdoor unit"}),
+  SKL("hvc","Equipment",{id:"hvc_ms_wall",o:["hvc_equip"],d:"Mini-split indoor head - wall-mounted, mount & connect",u:"EA",h:4.00,m:25,allow:[350,1100],an:"Wall-mounted indoor head"}),
+  SKL("hvc","Equipment",{id:"hvc_ms_cass",o:["hvc_equip"],d:"Mini-split indoor head - ceiling cassette, frame opening & connect",u:"EA",h:7.00,m:60,allow:[700,1800],an:"Ceiling cassette head"}),
+  SKL("hvc","Equipment",{id:"hvc_ms_duct",o:["hvc_equip"],d:"Mini-split indoor unit - slim ducted, install with short duct runs & grilles",u:"EA",h:10.00,m:180,allow:[900,2200],an:"Slim ducted indoor unit"}),
+  SKL("hvc","Equipment",{id:"hvc_ms_line",o:["hvc_equip"],d:"Mini-split line set, control wire & condensate line - run & cover",u:"LF",h:0.15,m:9}),
+  SKL("hvc","Equipment",{id:"hvc_ms_pump",o:["hvc_equip"],d:"Condensate pump - install",u:"EA",h:1.00,m:0,allow:[100,250],an:"Condensate pump"}),
+  SKL("hvc","Equipment",{id:"hvc_furn",o:["hvc_equip"],d:"Gas furnace - replace, connect to existing ducts, vent & gas",u:"EA",h:10.00,m:150,allow:[3000,7000],an:"Gas furnace"}),
+  SKL("hvc","Equipment",{id:"hvc_hp_out",o:["hvc_equip"],d:"Heat pump or AC outdoor unit - set on pad, line set & start-up",u:"EA",h:8.00,m:200,allow:[3500,9000],an:"Heat pump / AC outdoor unit"}),
+  SKL("hvc","Equipment",{id:"hvc_coil",o:["hvc_equip"],d:"Indoor coil or air handler - install & connect",u:"EA",h:5.00,m:60,allow:[1200,4000],an:"Indoor coil / air handler"}),
+  SKL("hvc","Equipment",{id:"hvc_tstat",o:["hvc_equip"],d:"Thermostat - smart, install & wire",u:"EA",h:1.00,m:0,allow:[120,350],an:"Thermostat"})];
+const MAJOR_OLD=["hvc_mini","hvc_furnace","plm_ksink","plm_freetub","ele_ev","ele_heatmat"];   // replaced by the separate pieces above
+LEGACY_IDS.push(...MAJOR_OLD);
+for(let i=DEFAULT_ITEMS.length-1;i>=0;i--) if(MAJOR_OLD.includes(DEFAULT_ITEMS[i].id)) DEFAULT_ITEMS.splice(i,1);
+for(const it of MAJOR_NEW){ it.s=SUB_GROUP[it.id]||it.s; it.nw=true; it.anw=true; const at=DEFAULT_ITEMS.findLastIndex(x=>x.g==="SKL"&&x.tr===it.tr&&x.s===it.s); DEFAULT_ITEMS.splice(at>=0?at+1:DEFAULT_ITEMS.length,0,it); }
+// appliances: priced by allowance (you rarely buy these at a store) - type a fixed price to make it firm
+const APP_ALLOW={app_fridge:[1200,4000,"Refrigerator"],app_rangee:[700,2500,"Electric range"],app_rangeg:[900,3000,"Gas range"],app_dw:[600,1500,"Dishwasher"],
+  app_hood:[300,1500,"Range hood"],app_micro:[350,900,"Over-range microwave"],app_washer:[700,1500,"Washer"],app_dryere:[600,1400,"Electric dryer"],
+  app_dryerg:[700,1500,"Gas dryer"],app_cooktop:[800,2500,"Cooktop"],app_wallov:[1500,4000,"Wall oven"]};
+// brings a price book (or a new estimate) up to date without touching prices you've set
+function bookUpgrade(items){ let ch=false;
+  for(const it of items||[]){
+    if(it.r && it.nw===undefined){ it.nw=true; ch=true; }                       // subs price their own materials: no waste
+    const A=APP_ALLOW[it.id]; if(A && !it.up1){ it.up1=true; ch=true; if(!it.allow){ it.allow=[A[0],A[1]]; it.an=A[2]; it.anw=true; } }
+  }
+  return ch; }
+bookUpgrade(DEFAULT_ITEMS);
+
+/* ---------------- special pricing (this estimate only) ---------------- */
+function dealCalc(job,g){
+  const dl=(job.job&&job.job.deal)||{};
+  const labBase=r2(g.lab||0), matBase=r2((g.mat||0)+(g.tax||0)+(g.opMat||0));
+  const one=(t,v,base)=>{ v=+v||0; if(!(v>0)||!(base>0)) return 0; return t==="pct"?r2(base*Math.min(v,100)/100):t==="amt"?r2(Math.min(v,base)):0; };
+  let lab=one(dl.labT,dl.labV,labBase), mat=one(dl.matT,dl.matV,matBase);
+  const cap=Math.max(0,r2(g.rcv||0)); if(lab+mat>cap){ mat=r2(Math.min(mat,cap)); lab=r2(Math.min(lab,cap-mat)); }   // never below $0
+  return {lab,mat,total:r2(lab+mat),labBase,matBase,labT:dl.labT||"",labV:+dl.labV||0,matT:dl.matT||"",matV:+dl.matV||0,note:(dl.note||"").trim()};
+}
+function dealDesc(t,v){ return t==="pct"?`${+v}% off`:t==="amt"?`${money(v)} off`:""; }
+function dealCard(t){
+  const D=t.disc||dealCalc(JOB,t), dl=JOB.job.deal||{};
+  const sel=(k,v)=>`<select data-deal="${k}" style="width:auto"><option value="" ${!v?"selected":""}>None</option><option value="pct" ${v==="pct"?"selected":""}>% off</option><option value="amt" ${v==="amt"?"selected":""}>$ off</option></select>`;
+  return `<section class="card"><h2>Special pricing <small class="hint">· for this client, this estimate only</small></h2>
+    <div class="grid g3" style="align-items:end">
+      <label class="f">Labor discount<span class="row" style="gap:6px">${sel("labT",dl.labT)}<input type="number" step="any" min="0" data-deal="labV" value="${esc(dl.labV??"")}" style="width:110px" ${dl.labT?"":"disabled"} aria-label="Labor discount amount"></span><small class="hint">Your crew's labor: ${money(D.labBase)}${D.lab?` → <b>−${money(D.lab)}</b>`:""}</small></label>
+      <label class="f">Material discount<span class="row" style="gap:6px">${sel("matT",dl.matT)}<input type="number" step="any" min="0" data-deal="matV" value="${esc(dl.matV??"")}" style="width:110px" ${dl.matT?"":"disabled"} aria-label="Material discount amount"></span><small class="hint">Materials incl. waste, tax &amp; O&amp;P: ${money(D.matBase)}${D.mat?` → <b>−${money(D.mat)}</b>`:""}</small></label>
+      <label class="f">Name shown on the estimate<input type="text" data-deal="note" value="${esc(dl.note||"")}" placeholder="Special pricing"></label></div>
+    <p class="hint" style="margin-top:6px">Subcontractor work and allowances aren't discounted. A $ discount can't be more than the amount it comes off. Your price book isn't changed.</p></section>`;
+}
+
+/* ---------------- client copy, line edits & the proposed contract ---------------- */
+const SITE_LABEL="Jobsite setup, protection, daily cleanup & minimum trip charges";
+function lineKey(room,l){ return room.id+"|"+((l.item&&l.item.id)||l.desc||"")+"|"+(l.v||""); }
+const ovSet=v=>v!==undefined&&v!==null&&v!=="";
+// your edits to single lines on the client estimate & contract (rooms, hours and the material order are untouched)
+function applyEdits(job,rooms,gl,minTot){
+  const O=job.ovr||{}; let delta=0;
+  for(const x of rooms){ let c=0;
+    for(const l of x.lines){ l.lk=lineKey(x.room,l); const o=O[l.lk];
+      l.cdesc=l.desc; l.cq=l.qty; l.cunit=l.qty>0?r2(l.rcv/l.qty):l.rcv; l.crcv=l.rcv; l.cnc=false; l.ovr=null; l.stale=false;
+      if(o){ l.ovr=o; if(ovSet(o.d)) l.cdesc=o.d;
+        if(o.nc){ l.cnc=true; l.crcv=0; }
+        else if(ovSet(o.q)||ovSet(o.p)){ l.cq=ovSet(o.q)?+o.q:l.qty; l.cunit=ovSet(o.p)?+o.p:l.cunit; l.crcv=r2(l.cq*l.cunit); }
+        if(o.orig && (Math.abs((o.orig.q||0)-l.qty)>0.001 || Math.abs((o.orig.rcv||0)-l.rcv)>0.02)) l.stale=true;
+        delta+=l.crcv-l.rcv; }
+      c+=l.crcv; }
+    x.crcv=r2(c); }
+  const siteBase=r2((gl?gl.rcv:0)+minTot), so=O.__site; let site=siteBase;
+  if(so){ if(so.nc) site=0; else if(ovSet(so.p)) site=+so.p; delta+=site-siteBase; }
+  return {delta:r2(delta), site:r2(site), siteBase};
+}
+function findLine(t,lk){ for(const x of t.rooms) for(const l of x.lines) if(l.lk===lk) return {x,l}; return null; }
+function lnEditOpen(lk){
+  const t=totals(JOB), o=(JOB.ovr||{})[lk]||{};
+  if(lk==="__site"){
+    askModal("Edit: "+SITE_LABEL,`<p class="hint">Calculated: ${money(t.siteBase)} (setup &amp; cleanup labor${t.minTot?` + ${money(t.minTot)} minimum-charge round-ups`:""}). Changes only the client estimate and contract.</p>
+      <label class="f">Text on the estimate<input type="text" data-lnf="d" value="${esc(ovSet(o.d)?o.d:SITE_LABEL)}"></label>
+      <label class="f">Price<input type="number" step="0.01" min="0" data-lnf="p" value="${esc(ovSet(o.p)?o.p:t.siteBase)}"></label>
+      <label class="row" style="gap:6px"><input type="checkbox" data-lnf="nc" ${o.nc?"checked":""}> No charge</label>`,
+      `<button class="btn" type="button" data-act="resetcancel">Cancel</button>${JOB.ovr&&JOB.ovr.__site?`<button class="btn" type="button" data-act="lnreset" data-lk="__site">Reset to calculated</button>`:""}<button class="btn primary" type="button" data-act="lnsave" data-lk="__site">Save</button>`); return; }
+  const f=findLine(t,lk); if(!f) return; const l=f.l;
+  askModal("Edit this line on the client estimate",`<p class="hint">${esc(f.x.room.name||"Room")} · calculated: ${qfmt(l.qty)} ${esc(l.u)} × ${money(l.qty>0?l.rcv/l.qty:l.rcv)} = <b>${money(l.rcv)}</b>. Changes only the client estimate and contract - rooms, hours and the material order stay as they are.</p>
+    <label class="f">Description<input type="text" data-lnf="d" value="${esc(l.cdesc)}"></label>
+    <div class="grid g2"><label class="f">Quantity (${esc(l.u)})<input type="number" step="any" min="0" data-lnf="q" value="${esc(l.cq)}"></label>
+    <label class="f">Price per ${esc(l.u)}<input type="number" step="0.01" min="0" data-lnf="p" value="${esc(l.cunit)}"></label></div>
+    <label class="row" style="gap:6px"><input type="checkbox" data-lnf="nc" ${l.cnc?"checked":""}> No charge (shows "No charge" to the client)</label>`,
+    `<button class="btn" type="button" data-act="resetcancel">Cancel</button>${l.ovr?`<button class="btn" type="button" data-act="lnreset" data-lk="${esc(lk)}">Reset to calculated</button>`:""}<button class="btn primary" type="button" data-act="lnsave" data-lk="${esc(lk)}">Save</button>`);
+}
+function lnEditSave(lk){
+  const M=document.getElementById("pbModal"); if(!M) return; const v=k=>{ const e=M.querySelector(`[data-lnf="${k}"]`); return !e?undefined:e.type==="checkbox"?e.checked:e.value; };
+  const t=totals(JOB); JOB.ovr=JOB.ovr||{}; const o={};
+  if(lk==="__site"){ const d=v("d").trim(); if(d&&d!==SITE_LABEL) o.d=d; const p=v("p"); if(p!==""&&Math.abs(+p-t.siteBase)>0.004) o.p=+p; if(v("nc")) o.nc=true; }
+  else { const f=findLine(t,lk); if(!f) return; const l=f.l, unit=l.qty>0?r2(l.rcv/l.qty):l.rcv;
+    const d=v("d").trim(); if(d&&d!==l.desc) o.d=d;
+    const q=v("q"), p=v("p"); if(q!==""&&Math.abs(+q-l.qty)>0.0005) o.q=+q; if(p!==""&&Math.abs(+p-unit)>0.004) o.p=+p;
+    if(v("nc")) o.nc=true; if(Object.keys(o).length) o.orig={q:l.qty,rcv:l.rcv}; }
+  if(Object.keys(o).length) JOB.ovr[lk]=o; else delete JOB.ovr[lk];
+  M.remove(); touch(); render(); toast(Object.keys(o).length?"Line edited on the client estimate & contract":"Line back to calculated");
+}
+function lnEditReset(lk){ document.getElementById("pbModal")?.remove(); if(JOB.ovr) delete JOB.ovr[lk]; touch(); render(); toast("Line back to calculated"); }
+function initialsFooter(){ return `<div class="initials">Owner initials ______ &nbsp;&nbsp; Contractor initials ______</div>`; }
+function docHead(job,title,sub){
+  const c=job.company, j=job.job, ins=j.type==="insurance";
+  const est=esc(j.estName || (j.client||"ESTIMATE").toUpperCase().replace(/\s+/g,"_"));
+  const info=(k,v)=>v?`<div><span>${k}</span><b>${esc(v)}</b></div>`:"";
+  return `<div class="top"><div class="co"><h1>${esc(c.name)}</h1><div>${esc(c.line2)}</div><div>${[c.phone,c.email].filter(Boolean).map(esc).join(" · ")}</div>${c.ccb?`<div>Oregon CCB #${esc(c.ccb)}</div>`:""}</div>
+      <div class="doc"><div class="t">${title}</div>${sub?`<div>${sub}</div>`:""}<div><b>${est}</b></div><div>${fmtDate(j.dateEst)}</div><div>Estimator: ${esc(c.estimator)}</div></div></div>
+    <div class="info">${info(ins?"Insured:":"Client:",j.client)}${info("Property:",[j.address,j.city].filter(Boolean).join(", "))}${ins?`${info("Insurance company:",j.carrier)}${info("Claim number:",j.claim)}`:info("Project:",j.loss)}</div>`;
+}
+const ALLOW_NOTE="Items marked as an allowance have not been selected yet. The ranges shown are historic price ranges for similar materials - they are not contract amounts and are not included in the price. When each material is selected, a written change order will set its contract amount.";
+// the estimate the client gets: work and prices only
+function clientReportHTML(job,opts={}){
+  const t=totals(job), s=job.settings;
+  const eb=lk=>opts.edit?` <button class="lnedit" type="button" data-act="lnedit" data-lk="${esc(lk)}" title="Edit this line">✎</button>`:"";
+  const lineRow=l=>{ const fse=l.fam&&(job.fs||{})[l.fam.key]; const sel=fse&&(fse.color||fse.product)?` <span class="csel">${esc([fse.color,fse.product,fse.sheen].filter(Boolean).join(" · "))}</span>`:"";
+    const alw=l.allow?`<div class="callow">Plus material allowance (not included): ${money0(l.allow.lo)} - ${money0(l.allow.hi)}</div>`:"";
+    return `<tr class="line${l.ovr?" ced":""}"><td class="desc">${esc(l.cdesc)}${l.v?` <span class="csel">${esc(l.v)}</span>`:""}${sel}${eb(l.lk)}${alw}</td><td>${qfmt(l.cq)} ${esc(l.u)}</td><td>${l.cnc?"":qfmt(l.cunit)}</td><td>${l.cnc?"No charge":qfmt(l.crcv)}</td></tr>`; };
+  const rooms=t.rooms.filter(x=>x.lines.length).map(x=>{
+    const groups=groupLines(x.lines).map(G=>{ const ls=G.subs.flatMap(S=>S.lines); const gt=r2(ls.reduce((a,l)=>a+l.crcv,0));
+      return `<tr class="catrow"><td class="desc">${esc(G.label)}</td><td></td><td></td><td>${money(gt)}</td></tr>${G.subs.map(S=>`${S.s&&G.subs.length>1?`<tr class="subrow"><td class="desc" colspan="4">${esc(S.s)}</td></tr>`:""}${S.lines.map(lineRow).join("")}`).join("")}`; }).join("");
+    return `<div class="room"><div class="rhead"><b>${esc(x.room.name||"Room")}</b></div>
+      <table class="ctab"><colgroup><col><col style="width:13%"><col style="width:13%"><col style="width:14%"></colgroup><thead><tr><th class="l">Description</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead><tbody>${groups}
+      <tr class="rtot"><td class="desc">${esc(x.room.name||"Room")} total</td><td></td><td></td><td>${money(x.crcv)}</td></tr></tbody></table>${x.room.notes?`<div class="rnote">${esc(x.room.notes)}</div>`:""}</div>`; }).join("");
+  const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
+  const site=t.site>0||t.siteBase>0||so?`<div class="room"><table class="ctab"><colgroup><col><col style="width:13%"><col style="width:13%"><col style="width:14%"></colgroup><tbody><tr class="line${so?" ced":""}"><td class="desc">${esc(siteD)}${eb("__site")}</td><td></td><td></td><td>${so&&so.nc?"No charge":money(t.site)}</td></tr></tbody></table></div>`:"";
+  const allowLines=t.rooms.flatMap(x=>x.lines.filter(l=>l.allow).map(l=>({room:x.room.name,l})));
+  const D=t.disc;
+  return `<div class="rp client">${docHead(job,"ESTIMATE")}
+    ${rooms||`<p>No line items yet.</p>`}${site}
+    <div class="ctot"><table><tbody>
+      ${D&&D.total?`<tr><td class="desc">Subtotal</td><td>${money(t.rcv+D.total)}</td></tr><tr><td class="desc" colspan="2"><b>${esc(D.note||"Special pricing")}</b></td></tr>${D.lab?`<tr><td class="desc">Labor discount (${dealDesc(D.labT,D.labV)})</td><td>−${money(D.lab)}</td></tr>`:""}${D.mat?`<tr><td class="desc">Material discount (${dealDesc(D.matT,D.matV)})</td><td>−${money(D.mat)}</td></tr>`:""}`:""}
+      <tr class="tot"><td class="desc">Estimate total</td><td>${money(t.rcv)}</td></tr></tbody></table></div>
+    ${allowLines.length?`<div class="recap"><h2>Material allowances - not included in the total</h2><table><tbody><tr><th class="l">Item</th><th>Qty</th><th>Historic range</th></tr>
+      ${allowLines.map(({room,l})=>`<tr><td class="desc">${esc(room||"Room")} - ${esc(allowName(l.item))}${l.v?` (${esc(l.v)})`:""}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${money0(l.allow.lo)} - ${money0(l.allow.hi)}</td></tr>`).join("")}</tbody></table><p class="cnote">${ALLOW_NOTE}</p></div>`:""}
+    ${job.job.notes?`<div class="rnote">${esc(job.job.notes)}</div>`:""}
+  </div>`;
+}
+/* ----- proposed contract ----- */
+const DEF_EXCL=["Permits and permit fees, unless listed in the scope.","Testing or abatement of hazardous materials (asbestos, lead, mold), unless listed in the scope.","Concealed or unforeseen conditions found after work begins (rot, structural, code upgrades) - handled by change order.","Appliances, fixtures and finish materials supplied by the owner.","Engineering, design and architectural fees, unless listed in the scope.","Moving or storing furniture and personal belongings, unless listed in the scope.","Landscaping and exterior work, unless listed in the scope."].join("\n");
+const fixExcl=t=>typeof t==="string"?t.replace(/^Moving or storing furniture and personal belongings\.\s*$/m,"Moving or storing furniture and personal belongings, unless listed in the scope."):t;
+function exclText(){ return JOB.job.excl!=null&&JOB.job.excl!==""?JOB.job.excl:(JOB.settings.excl||DEF_EXCL); }
+function exclDefault(){ const v=exclText(); JOB.settings.excl=v; ensureDefs(); DEFS.settings.excl=v; pbQueue(); touch(); toast("Saved as your default exclusions for new estimates"); }
+function payData(){ JOB.job.pay=JOB.job.pay||{on:false,rows:[{d:"Deposit at signing",v:"30%"},{d:"Progress payment at rough-in / midpoint",v:"40%"},{d:"Final payment at completion",v:"30%"}]}; return JOB.job.pay; }
+function payAmt(v,total){ v=String(v||"").trim(); if(!v) return 0; if(/%$/.test(v)) return r2(total*(parseFloat(v)||0)/100); return r2(parseFloat(v.replace(/[$,]/g,""))||0); }
+function contractScope(t,job){
+  return t.rooms.filter(x=>x.lines.length).map(x=>{
+    const groups=groupLines(x.lines).map(G=>{ const items=[]; const seen=new Set();
+      for(const S of G.subs) for(const l of S.lines){
+        if((l.fin||l.prot) && !l.ovr){ const k="s:"+(S.s||""); if(seen.has(k)) continue; seen.add(k);
+          const steps=[...new Set(S.lines.filter(x=>(x.fin||x.prot)&&!x.ovr).map(x=>x.cdesc.split(" - ")[0].replace(/\s*\(.*?\)\s*/g," ").trim()))];
+          items.push(`${esc(S.s||"Prep")}: ${esc(steps.join("; ").toLowerCase().replace(/^./,c=>c))}`); continue; }
+        const fse=l.fam&&(job.fs||{})[l.fam.key]; const sel=fse&&(fse.color||fse.product)?` - ${esc([fse.color,fse.product].filter(Boolean).join(", "))}`:"";
+        items.push(`${esc(l.cdesc)}${l.v?` (${esc(l.v)})`:""}${sel} <span class="cq">(${qfmt(l.cq)} ${esc(l.u)})</span>${l.cnc?` <b>- no charge</b>`:""}${l.allow?` <i>- material by allowance, see below</i>`:""}`); }
+      return `<div class="kcat"><b>${esc(G.label)}</b><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`; }).join("");
+    return `<div class="kroom"><h3>${esc(x.room.name||"Room")}</h3>${groups}</div>`; }).join("");
+}
+function contractHTML(job){
+  const t=totals(job);
+  const allowLines=t.rooms.flatMap(x=>x.lines.filter(l=>l.allow).map(l=>({room:x.room.name,l})));
+  const P=job.job.pay&&job.job.pay.on?job.job.pay:null;
+  const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
+  const excl=exclText().split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const fsHas=Object.values(job.fs||{}).some(e=>e&&(e.color||e.product||e.sheen));
+  return `<div class="rp contract">${docHead(job,"PROPOSED CONTRACT","Exhibit A - Scope of Work &amp; Contract Price")}
+    <h2 class="kh">Scope of work</h2>
+    ${contractScope(t,job)||`<p>No work listed yet.</p>`}
+    ${t.site>0||so?`<div class="kroom"><h3>General</h3><div class="kcat"><ul><li>${esc(siteD)}${so&&so.nc?" <b>- no charge</b>":""}</li></ul></div></div>`:""}
+    <div class="kprice"><span>Contract price</span><b>${money(t.rcv)}</b>
+      <small>Includes all labor, materials, subcontractors, setup and cleanup listed above${t.disc&&t.disc.total?`, after ${esc(t.disc.note||"special pricing")} (${money(t.disc.total)} off)`:""}.${allowLines.length?` <strong>Does not include</strong> the material allowances below.`:""}</small></div>
+    ${allowLines.length?`<h2 class="kh">Material allowances - not yet selected</h2><table class="ktab"><tbody><tr><th class="l">Item</th><th>Qty</th><th>Historic range</th></tr>
+      ${allowLines.map(({room,l})=>`<tr><td class="desc">${esc(room||"Room")} - ${esc(allowName(l.item))}${l.v?` (${esc(l.v)})`:""}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${money0(l.allow.lo)} - ${money0(l.allow.hi)}</td></tr>`).join("")}</tbody></table><p class="cnote">${ALLOW_NOTE}</p>`:""}
+    ${P&&P.rows.length?`<h2 class="kh">Payment schedule</h2><table class="ktab"><tbody>${P.rows.map(r=>`<tr><td class="desc">${esc(r.d)}</td><td>${/%$/.test(String(r.v||"").trim())?esc(r.v):""}</td><td>${money(payAmt(r.v,t.rcv))}</td></tr>`).join("")}</tbody></table>`:""}
+    ${excl.length?`<h2 class="kh">Not included</h2><ul class="kexcl">${excl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${fsHas?finishScheduleReport(job,t):""}
+    ${job.job.notes?`<div class="rnote">${esc(job.job.notes)}</div>`:""}
+  </div>`;
+}
+function viewContract(){
+  const t=totals(JOB), fs=JOB.fs||{};
+  const unsel=[], firm=new Map();
+  t.rooms.forEach(x=>x.lines.forEach(l=>{ if(l.allow&&l.fam&&!l.fam.gal) unsel.push({x,l}); else if(l.fsFirm&&l.fam) firm.set(l.fam.key,{l,x}); }));
+  const byKey=new Map(); for(const u of unsel){ const k=u.l.fam.key; if(!byKey.has(k)) byKey.set(k,{l:u.l,rooms:[],qty:0}); const o=byKey.get(k); o.rooms.push(u.x.room.name||"Room"); o.qty+=u.l.qty; }
+  const P=payData(); const pt=P.rows.reduce((a,r)=>a+payAmt(r.v,t.rcv),0);
+  return `<section class="card"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px"><h2 style="margin:0">Proposed Contract <small class="hint">· Exhibit A - scope of work &amp; one contract price</small></h2>
+      <p class="hint">Built from the estimate: the scope room by room, then one price with every round-up, setup line, edit and special pricing already in it. Print it and attach it to your contract. The boxes on this page (above the sheet) aren't printed.</p></div>
+      <div class="row" style="gap:6px"><button class="btn primary" type="button" data-act="printcontract">Print contract</button><button class="btn" type="button" data-act="dlcontract">Download</button></div></div></section>
+    ${byKey.size?`<section class="card warncard"><h2>⚠ ${plural(byKey.size,"item")} not selected yet</h2><p class="hint">These show on the contract with their historic range and the change-order disclosure - they're not in the contract price. Type the final price per unit to make it a firm number (it's also saved on the Finish schedule, and the range disappears).</p>
+      <div class="tablewrap"><table class="pb"><thead><tr><th class="l">Item</th><th class="l">Where</th><th>Qty</th><th>Historic range</th><th>Final price per unit</th></tr></thead><tbody>
+      ${[...byKey].map(([k,o])=>`<tr><td>${esc(o.l.fam.label)}${o.l.fam.sel?` <span class="tag sep">${esc(o.l.fam.sel)}</span>`:""}</td><td>${esc([...new Set(o.rooms)].join(", "))}</td><td class="r num">${qfmt(o.qty)} ${esc(o.l.u)}</td><td class="r num">${money(o.l.allow.plo)} - ${money(o.l.allow.phi)}/${esc(o.l.u)}</td>
+        <td class="r">$ <input type="number" step="0.01" min="0" data-fs="${esc(k)}" data-fk="price" value="${esc((fs[k]||{}).price||"")}" placeholder="-" aria-label="Final price per ${esc(o.l.u)}"> /${esc(o.l.u)}</td></tr>`).join("")}</tbody></table></div></section>`:""}
+    ${firm.size?`<section class="card"><h2>Selected items <small class="hint">· firm prices in the contract</small></h2><p class="hint">Check "No markup" to pass an item through at your cost (waste and tax still apply where they normally do). This changes the estimate too, so the two always match.</p>
+      <div class="tablewrap"><table class="pb"><thead><tr><th class="l">Item</th><th>Your price per unit</th><th>No markup</th></tr></thead><tbody>
+      ${[...firm].map(([k,{l}])=>`<tr><td>${esc(l.fam.label)}${l.fam.sel?` <span class="tag sep">${esc(l.fam.sel)}</span>`:""}</td><td class="r">$ <input type="number" step="0.01" min="0" data-fs="${esc(k)}" data-fk="price" value="${esc((fs[k]||{}).price||(l.allowFix?l.fsPrice:""))}"> /${esc(l.u)}</td><td style="text-align:center"><input type="checkbox" data-fs="${esc(k)}" data-fk="nomk" ${(fs[k]||{}).nomk?"checked":""} aria-label="No markup"></td></tr>`).join("")}</tbody></table></div></section>`:""}
+    <section class="card"><h2>Payment schedule</h2><label class="row" style="gap:6px"><input type="checkbox" data-pay="0:on" ${P.on?"checked":""}> Show a payment schedule on the contract</label>
+      ${P.on?`<div class="tablewrap"><table class="pb"><thead><tr><th class="l">Payment</th><th>Amount (% or $)</th><th>Amount</th><th></th></tr></thead><tbody>${P.rows.map((r,i)=>`<tr><td><input type="text" data-pay="${i}:d" value="${esc(r.d)}" style="width:320px;text-align:left"></td><td class="r"><input type="text" data-pay="${i}:v" value="${esc(r.v)}" style="width:90px"></td><td class="r num">${money(payAmt(r.v,t.rcv))}</td><td><button class="btn small" type="button" data-act="paydel" data-i="${i}">Remove</button></td></tr>`).join("")}
+        <tr><td><button class="btn small" type="button" data-act="payadd">+ Add a payment</button></td><td></td><td class="r num"><b>${money(pt)}</b>${Math.abs(pt-t.rcv)>0.5?` <span class="oldtxt">≠ contract price ${money(t.rcv)}</span>`:""}</td><td></td></tr></tbody></table></div>`:""}</section>
+    <section class="card"><h2>Not included (exclusions)</h2><p class="hint">One per line. Printed on the contract.</p>
+      <textarea id="exclText" rows="7" style="width:100%">${esc(exclText())}</textarea>
+      <div class="row" style="margin-top:6px"><button class="btn small" type="button" data-act="exclsave">Make this my default for new estimates</button></div></section>
+    <div class="sheetwrap"><div class="sheet">${contractHTML(JOB)}</div></div>`;
+}
+
 const ROUND_NOTE = "Every line is built from real store products; this list adds them up across the job and orders whole packages - and that rounding is already in the line prices, so this list matches the estimate. Material quantities are priced in whole purchasable units (full gallons, sheets, boxes). Finishes marked as a separate selection are ordered and rounded on their own.";
 function materialsHTML(job){
   const t=totals(job), mo=t.mo, s=job.settings;
@@ -2165,7 +3012,8 @@ function materialsHTML(job){
   const packaged=r2(mo.rows.filter(g=>!g.allow&&g.lines.some(l=>!(l.item&&l.item.r))).reduce((a,g)=>a+g.cost,0));
   const subMat=r2(t.rooms.reduce((a,x)=>a+x.lines.filter(l=>l.item&&l.item.r).reduce((b,l)=>b+l.matT,0),0));
   const body=CATS.map(c=>c.c).concat(["SUN","PRO","EXT","SVC"]).filter((c,i,a)=>a.indexOf(c)===i).map(gc=>{ const rs=mo.rows.filter(r=>r.cat===gc); if(!rs.length) return "";
-    return `<tr class="catrow"><td class="desc" colspan="6">${esc(MAT_CATS[gc]&&!CATS.find(c=>c.c===gc)?MAT_CATS[gc]:catLabel(gc))}</td></tr>`+rs.map(g=>`<tr class="line">
+    const cs=r2(rs.filter(g=>!g.allow).reduce((a,g)=>a+g.cost,0)), ha=rs.some(g=>g.allow);
+    return `<tr class="catrow" data-csum="${cs?money(cs):""}${cs&&ha?" + allowances":ha?"allowances":""}"><td class="desc" colspan="6">${esc(MAT_CATS[gc]&&!CATS.find(c=>c.c===gc)?MAT_CATS[gc]:catLabel(gc))}</td></tr>`+rs.map(g=>`<tr class="line">
       <td class="desc">${esc(g.name)}${g.sel?`<div class="detail"><b>Separate selection:</b> ${esc(g.sel)}</div>`:""}</td>
       <td class="desc" style="font-size:9.5px">${g.rooms.map(q=>g.comp?esc(q.name):`${esc(q.name)} ${qfmt(q.qty)} ${esc(q.u)}`).join(g.comp?", ":"<br>")}</td>
       <td>${g.comp?`${qfmt(g.need)}`:`${qfmt(g.needUnits)} ${esc(g.u)}`}</td>
@@ -2353,6 +3201,8 @@ function totals(job){
   const minTot=r2(mins.reduce((a,m)=>a+m.rcv,0));
   const rcvPre=g.rcv;               // total of the actual line items
   g.rcv=r2(rcvPre+minTot);          // estimate total after rounding up to minimum charges
+  const ov=applyEdits(job,rooms,gl,minTot); g.ovr=ov.delta; g.site=ov.site; g.siteBase=ov.siteBase; g.rcv=r2(g.rcv+ov.delta);   // your line edits on the estimate
+  const disc=dealCalc(job,g); g.rcvBeforeDisc=g.rcv; g.rcv=r2(g.rcv-disc.total); g.disc=disc;   // special pricing for this client
   const days = g.hrs>0 ? Math.ceil(g.hrs/(+s.hrsPerDay||8)*2)/2 : 0;
   return {rooms, ...g, gl, rcvPre, cats, plmSum, mins, minTot, mo, auto, autoFirst:first, days};
 }
@@ -2366,7 +3216,8 @@ function groupLines(lines){
     const subOrder = cat ? cat.subs : [...new Set(ls.map(l=>l.s||""))];
     const subs=[];
     for(const s of subOrder){ const sl=ls.filter(l=>(l.s||"")===s); if(sl.length) subs.push({s, lines:sl}); }
-    const rest=ls.filter(l=>!subOrder.includes(l.s||"")); if(rest.length) subs.push({s:"Other", lines:rest});
+    const rest=ls.filter(l=>!subOrder.includes(l.s||""));   // sub-headings not in the category's list (finish steps, custom lines) keep their own name
+    for(const x of [...new Set(rest.map(l=>l.s||""))]) subs.push({s:x||"Other", lines:rest.filter(l=>(l.s||"")===x)});
     out.push({g, label:catLabel(g), subs, ...sumLines(ls)});
   }
   return out;
@@ -2381,39 +3232,57 @@ let saveTimer = null, writing = Promise.resolve();
 const LS_KEY = "delmar-estimator-v1";
 
 function lsGet(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"null");}catch(e){return null;}}
-function lsSet(v){try{localStorage.setItem(LS_KEY,JSON.stringify(v));}catch(e){}}
-function jobName(j){return j.job.estName || j.job.client || "Untitled estimate";}
+function lsSet(v){try{localStorage.setItem(LS_KEY,JSON.stringify(v)); return true;}catch(e){ return false; }}
+function stampTxt(t){ const d=new Date(t||Date.now()); return d.toLocaleDateString("en-US",{month:"short",day:"numeric"})+", "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).toLowerCase(); }
+function jobName(j){return j.job.estName || j.job.client || j.job.address || "Untitled – "+stampTxt(j.created||j.updated);}
 
 function setSaveState(t){$("#saveState").textContent=t;}
 let FRESH=false;   // a blank estimate opened at startup - not saved until something is entered
-function touch(){ FRESH=false; JOB.updated=Date.now(); refreshHeader(); setSaveState("Saving…"); clearTimeout(saveTimer); saveTimer=setTimeout(persist,900); }
+function touch(){ FRESH=false; JOB.updated=Date.now(); refreshHeader(); setSaveState("Saving…"); clearTimeout(saveTimer); saveTimer=setTimeout(persist,250); if(PB_VIEWS.includes(VIEW)) pbCapture(); }
+// safety check: never save a broken estimate over the last good save
+function jobProblem(j){
+  if(!j||!Array.isArray(j.rooms)||!j.rooms.length) return "the estimate has no rooms";
+  if(!Array.isArray(j.items)||j.items.length<50) return "the price list is missing";
+  if(!j.settings||!isFinite(+j.settings.rate)) return "the labor rate isn't a number";
+  for(const it of j.items) for(const k of ["h","m"]) if(it[k]!=null&&it[k]!==""&&!isFinite(+it[k])) return `"${it.d||it.id}" has a price that isn't a number`;
+  try{ const t=totals(j); if(!isFinite(t.rcv)) return "the total isn't a number"; }catch(e){ return "the estimate can't be totaled"; }
+  return "";
+}
+const BAK_EVERY=10*60000;   // keep earlier versions of each job, at least 10 minutes apart (on this device)
+let lastProblem="";
+function flushSave(){ if(saveTimer){ clearTimeout(saveTimer); saveTimer=null; persist(); } }
 async function persist(){
+  saveTimer=null;
+  if(FRESH) return;
+  const why=jobProblem(JOB);
+  if(why){ setSaveState("⚠ Not saved - "+why+". Your last good save is kept."); if(why!==lastProblem) toast("⚠ Not saved: "+why+". Your last good save is kept - fix it or open the job again from Jobs."); lastProblem=why; return; }
+  lastProblem="";
   const snap=clone(JOB);
   const i=JOBS.findIndex(x=>x.id===snap.id);
   const meta={id:snap.id,name:jobName(snap),updated:snap.updated};
   if(i>=0) JOBS[i]=meta; else JOBS.unshift(meta);
-  const local=lsGet()||{jobs:{}}; local.jobs=local.jobs||{}; local.jobs[snap.id]=snap; local.current=snap.id; if(DEFS) local.defs=DEFS; lsSet(local);
+  const local=lsGet()||{jobs:{}}; local.jobs=local.jobs||{};
+  const prev=local.jobs[snap.id]; local.bak=local.bak||{};
+  const list=local.bak[snap.id]||[];
+  if(prev && prev.updated!==snap.updated && (!list[0] || Date.now()-(list[0].t||0)>=BAK_EVERY)){ list.unshift({t:Date.now(),at:prev.updated,job:prev}); local.bak[snap.id]=list.slice(0,2); }
+  local.jobs[snap.id]=snap; local.current=snap.id; if(DEFS) local.defs=DEFS;
+  if(!lsSet(local)){ local.bak={}; if(!lsSet(local)){ setSaveState("⚠ This device's storage is full - delete old jobs"); } }
   if(DB && UID){
     writing = writing.then(()=>DB.collection("data/users/"+UID).doc(snap.id).set(snap))
       .then(()=>{ if(!window.APP_MODE) setSaveState("Saved to your account"); })
       .catch(e=>{setSaveState(e && e.code==="quota_exceeded" ? "Storage full - delete old jobs" : "Saved on this PC only");});
   } else setSaveState("Saved on this PC");
 }
-async function saveDefaults(){
-  DEFS={company:clone(JOB.company),settings:clone(JOB.settings),items:clone(JOB.items),priceVer:PRICE_VER};
-  const local=lsGet()||{jobs:{}}; local.defs=DEFS; lsSet(local);
-  if(DB&&UID){try{await DB.collection("data/users/"+UID).doc("defaults").set(DEFS);}catch(e){}}
-  toast("Saved as your defaults for new estimates");
-}
+async function saveDefaults(){ ensureDefs(); await pbPersist(); }
 async function loadJob(id){
   let j=null;
   if(DB&&UID){try{const s=await DB.collection("data/users/"+UID).doc(id).get(); if(s.exists) j=clone(s.data());}catch(e){}}
   if(!j){const l=lsGet(); j=l&&l.jobs&&l.jobs[id]?l.jobs[id]:null;}
-  if(j){migrate(j); JOB=j; FRESH=false; ROOM_IX=0; render(); setSaveState("Opened"); const l=lsGet()||{jobs:{}}; l.current=id; lsSet(l);}
+  if(j){migrate(j); syncCustoms(j); JOB=j; FRESH=false; ROOM_IX=0; render(); setSaveState("Opened"); const l=lsGet()||{jobs:{}}; l.current=id; lsSet(l);}
 }
 async function deleteJob(id){
   JOBS=JOBS.filter(x=>x.id!==id);
-  const l=lsGet()||{jobs:{}}; if(l.jobs) delete l.jobs[id]; lsSet(l);
+  const l=lsGet()||{jobs:{}}; if(l.jobs) delete l.jobs[id]; if(l.bak) delete l.bak[id]; if(l.current===id) delete l.current; lsSet(l);
   if(DB&&UID){try{await DB.collection("data/users/"+UID).doc(id).delete();}catch(e){}}
   if(JOB.id===id){ if(JOBS[0]) await loadJob(JOBS[0].id); else {JOB=newJob(DEFS); migrate(JOB); FRESH=true; render();} }
   else render();
@@ -2429,6 +3298,7 @@ function refreshHeader(){
 }
 function render(){
   refreshHeader();
+  if(PB_AT.v!==VIEW||PB_AT.id!==JOB.id) pbRebase();
   const app=$("#app");
   if(VIEW==="cover") app.innerHTML=viewCover();
   else if(VIEW==="scope") app.innerHTML=viewScope();
@@ -2438,8 +3308,12 @@ function render(){
   else if(VIEW==="finishes") app.innerHTML=viewFinishes();
   else if(VIEW==="subs") app.innerHTML=viewSubs();
   else if(VIEW==="prices") app.innerHTML=viewPrices();
+  else if(VIEW==="matprice") app.innerHTML=viewMatPricing();
+  else if(VIEW==="custom") app.innerHTML=viewCustom();
+  else if(VIEW==="contract") app.innerHTML=viewContract();
   else app.innerHTML=viewJobs();
   tidyNumbers(app);
+  enhanceCollapse(app);
 }
 // show stored numbers without long decimal tails (0.0166666 -> 0.0167); the value saved is unchanged until you edit it
 function tidyNumbers(root){ root.querySelectorAll('input[type="number"]').forEach(i=>{ const v=i.value; if(v!==""&&/\.\d{5,}/.test(v)) i.value=String(+(+v).toFixed(4)); }); }
@@ -2494,7 +3368,7 @@ function viewCover(){
       ${fld("company.ccb","Oregon CCB #")}
       ${fld("company.estimator","Estimator")}
     </div>
-    <div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="savedefaults">Use these for new estimates</button></div>
+    <p class="hint" style="margin-top:10px">Saved automatically - every new estimate starts with this company info. <span class="pbst" data-pbstate></span></p>
   </section>`;
 }
 function diffSelect(id,val,extraAttr=""){
@@ -2532,8 +3406,10 @@ function itemRow(r,it,dims,t,ix){
     const lab = NET_FILL[it.fill]?NET_FILL[it.fill].lab : it.fill==="floor"?"floor":it.fill==="perim"?"perim.":"walls";
     fillBtn=`<button class="fill" type="button" data-act="fill" data-item="${it.id}" data-v="${fv}" title="Use room ${lab}: ${fv}">${lab}</button>`;
   }
-  const allowTxt = line && line.fsPrice ? `<span class="allow" style="color:var(--accent)">Finish schedule price: ${money(line.fsPrice)}/${line.fsGal?"gal":esc(it.u)}${line.fsFirm?" - firm price, replaces the allowance":""}</span>`
+  const allowTxt = line && line.allowFix ? `<span class="allow" style="color:var(--accent)">Fixed price: ${money(line.fsPrice)} per ${esc(it.u)} (in the total)</span>`
+    : line && line.fsPrice ? `<span class="allow" style="color:var(--accent)">Finish schedule price: ${money(line.fsPrice)}/${line.fsGal?"gal":esc(it.u)}${line.fsFirm?" - firm price, replaces the allowance":""}</span>`
     : pit.allow ? `<span class="allow" data-allow="${it.id}">${allowHTML(line,pit)}</span>` : "";
+  const fixTxt = s.on && line && line.fam && !line.fam.gal && pit.allow && !line.allowFix ? `<span class="fixp"><label>Fixed price $<input type="number" step="0.01" min="0" data-fs="${esc(line.fam.key)}" data-fk="price" value="${esc(((JOB.fs||{})[line.fam.key]||{}).price??"")}" placeholder="-" aria-label="Fixed price per ${esc(it.u)}"></label> per ${esc(it.u)} <small>- replaces the allowance${line.fam.sel?` for "${esc(line.fam.sel)}"`:""} in every room (also on the Finish schedule)</small></span>` : "";
   const insTxt = it.ia ? `${INS_AREAS[it.id]?insRowControls(r,it,s):""}${INS_AREAS[it.id]&&INS_AREAS[it.id].note?`<small>${esc(INS_AREAS[it.id].note)}</small>`:""}${line&&line.unconf?`<div class="unconf" id="uc_${it.id}">⚠ Unconfirmed - auto-filled with the full room ${it.ia==="wall"?"wall area":it.ia==="floor"?"floor area":"perimeter"} (${qfmt(line.qty)} ${it.u}). Type the real amount or <button class="btn small" type="button" data-act="inscf" data-item="${it.id}">Confirm ${qfmt(line.qty)} ${it.u}</button></div>`:""}${s.on&&!(+s.q>0)&&!(insAuto(it,r)>0)?`<div class="unconf">Enter the room size or type the ${it.u} to price this line.</div>`:""}` : "";
   const ov = s.on ? overlapNote(r,it.id) : "";
   const netTxt = NET_FILL[it.fill] ? (()=>{ const nf=netFill(r,it.fill); return nf.less>0?`<small>Auto: ${qfmt(nf.total)} ${NET_FILL[it.fill].lab} − ${qfmt(nf.less)} new work finished under Finishes = ${qfmt(nf.net)}</small>`:""; })() : "";
@@ -2546,12 +3422,12 @@ function itemRow(r,it,dims,t,ix){
     <td class="t num" data-tot="${it.id}">${s.on&&gt?money(gt):""}</td></tr>`; }
   return `<tr class="${s.on?"on":""}">
     <td class="cb"><input type="checkbox" id="cb_${r.id}_${it.id}" data-item="${it.id}" ${s.on?"checked":""} aria-label="${esc(it.d)}"></td>
-    <td class="d"><label for="cb_${r.id}_${it.id}">${esc(it.d)}</label>${it.n?`<small>${esc(it.n)}</small>`:""}${insTxt}${allowTxt}${netTxt}${ov}${s.on&&TEX_ITEMS[it.id]?texSelect(it.id,s.tx):""}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products (hover to see)</small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
+    <td class="d"><label for="cb_${r.id}_${it.id}">${esc(it.d)}</label>${it.n?`<small>${esc(it.n)}</small>`:""}${insTxt}${allowTxt}${fixTxt}${netTxt}${ov}${s.on&&TEX_ITEMS[it.id]?texSelect(it.id,s.tx):""}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products (hover to see)</small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
     <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}" value="${esc(isAuto&&s.auto?"":s.q)}" placeholder="${isAuto?"auto":it.ia&&insAuto(it,r)>0?Math.round(insAuto(it,r))+" auto":it.fill&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
     <td class="u">${unitCell(it.u)}</td>
     <td class="df">${diffSelect(`df_${r.id}_${it.id}`, d, `data-diff="${it.id}" aria-label="Difficulty"`)}</td>
     <td class="hr num" data-hrs="${it.id}" title="Estimated hours">${sumH?hfmt(sumH)+" h":""}</td>
-    <td class="m">${INS_AREAS[it.id]?`<span class="hint" style="font-size:12px">${pit.allow?"sub installed - allowance":money(pit.m)}<br>set by type &amp; R-value</span>`:`<input type="number" step="any" min="0" id="m_${r.id}_${it.id}" data-mat="${it.id}" value="${esc(it.m)}" aria-label="${it.r==="tst"?"Price per sample":"Material cost per "+esc(it.u)}">${it.r==="tst"?`<div class="hint" style="font-size:11px">your price per ${it.id==="tst_fee"?"job":"sample"}</div>`:""}${it.allow?`<div class="alw" title="Finish allowance per ${esc(it.u)} - low / high">allow. <input type="number" step="any" min="0" id="al_${r.id}_${it.id}" data-alo="${it.id}" value="${esc(it.allow[0])}" aria-label="Allowance low"> - <input type="number" step="any" min="0" id="ah_${r.id}_${it.id}" data-ahi="${it.id}" value="${esc(it.allow[1])}" aria-label="Allowance high"></div>`:""}`}</td>
+    <td class="m">${INS_AREAS[it.id]?`<span class="hint" style="font-size:12px">${pit.allow?"sub installed - allowance":money(pit.m)}<br>set by type &amp; R-value</span>`:`<input type="number" step="any" min="0" id="m_${r.id}_${it.id}" data-mat="${it.id}" value="${esc(it.m)}" aria-label="${it.r==="tst"?"Price per sample":"Material cost per "+esc(it.u)}">${it.r==="tst"?`<div class="hint" style="font-size:11px">your price per ${it.id==="tst_fee"?"job":"sample"}</div>`:""}${it.allow?`<div class="alw" title="Material allowance per ${esc(it.u)}: a low-high range is a budget (not in the total); one number is a fixed price (in the total)">${allowFixed(it.allow)?"fixed":"allow."} <input type="number" step="any" min="0" id="al_${r.id}_${it.id}" data-alo="${it.id}" value="${esc(it.allow[0])}" aria-label="Allowance low"> - <input type="number" step="any" min="0" id="ah_${r.id}_${it.id}" data-ahi="${it.id}" value="${esc(it.allow[1])}" aria-label="Allowance high"><div class="alwh">range = budget · one number = fixed price</div></div>`:""}`}</td>
     <td class="p num" data-pu="${it.id}" title="Price per ${it.u} incl. O&P${it.allow?" (labor + supplies; finish material is an allowance)":""}">${money(line&&line.fsPrice&&line.qty?line.rcv/line.qty:p.full)}</td>
     <td class="t num" data-tot="${it.id}">${lines.length?money(sumT):""}</td></tr>`;
 }
@@ -2560,6 +3436,7 @@ function allowHTML(line,it){
   const lab = it.anw && it.ia ? "Installed allowance by sub" : "Material allowance";
   if(line && line.allow) return `${lab} (not in price): ${money0(line.allow.lo)} - ${money0(line.allow.hi)}`;
   if(!it||!it.allow) return "";
+  if(allowFixed(it.allow)) return `Fixed price ${money(allowFixed(it.allow))}/${it.u} (in the total)`;
   return `${lab} $${qfmt(it.allow[0])} - $${qfmt(it.allow[1])}/${it.u} (not in price)`;
 }
 function autoNoteHTML(id,s,t,ix){
@@ -2638,7 +3515,7 @@ function protBlock(r,t,ix){
     const msel=P.methods?`<label class="row" style="gap:4px;font-size:12.5px">Application<select data-png="${p}" data-pk="method" style="width:auto;font-size:12.5px;padding:3px 6px">${P.methods.map(x=>`<option value="${x}" ${x===cfg.method?"selected":""}>${FIN_METHODS[x]}</option>`).join("")}</select></label>`:"";
     return `<div class="fing"><div class="finh"><div><b>${esc(P.label)}</b> <label class="row" style="display:inline-flex;gap:4px;font-size:12.5px;margin-left:8px"><input type="checkbox" data-png="${p}" data-pk="on" ${cfg.off?"":"checked"}> include</label></div><b class="num" data-pgt="${p}">${gt?money(gt):""}</b></div>
       ${msel?`<div class="row finctl">${msel}<span class="hint" style="font-size:12px">Spraying needs much more masking than brush &amp; roll.</span></div>`:""}
-      <div class="tablewrap"><table class="items"><thead><tr><th></th><th class="l">Step</th><th>Qty<br><span>blank = auto</span></th><th>Unit</th><th class="hr">Hours</th><th class="p">Price/unit<br><span>incl. O&amp;P</span></th><th>Total</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      <div class="tablewrap"><table class="items"><thead><tr><th></th><th class="l">Step</th><th>Qty<br><span>blank = auto</span></th><th>Unit</th><th class="hr">Hours</th><th class="p">Price/unit<br><span>incl. O&amp;P</span></th><th>Total</th></tr></thead><tbody>${rows}</tbody></table></div>${wzBtn(protCat(p),P.label,src)}</div>`;
   }).join("");
   if(!groups) return "";
   return `<section class="cat prot"><header><span>Prep &amp; protection - filled in automatically <small>· by trade and method. Home condition: <b>${HOME_COND[cond]}</b> (change on the cover page). Room: ${qfmt(M.floor)} SF floor, ${qfmt(M.perim)} LF perimeter, ${M.open} door &amp; window openings${M.cab?`, ${qfmt(M.cab)} LF cabinets`:""}.</small></span></header>${groups}</section>`;
@@ -2674,7 +3551,7 @@ function finBlock(r,t,ix){
     return `<div class="fing"><div class="finh"><div><b>${esc(G.label.replace("Finish - ",""))}</b> <label class="row" style="display:inline-flex;gap:4px;font-size:12.5px;margin-left:8px"><input type="checkbox" data-fing="${g}" data-fk="on" ${cfg.off?"":"checked"}> include</label>
         <div class="hint" style="font-size:12px">Auto-filled from: ${from} = <b>${qfmt(src.q)} ${G.u}</b></div></div><b class="num" data-fgt="${g}">${gt?money(gt):""}</b></div>
       ${G.prod||G.methods.length>1?`<div class="row finctl">${ctr}</div>`:""}
-      <div class="tablewrap"><table class="items"><thead><tr><th></th><th class="l">Step</th><th>Qty<br><span>blank = auto</span></th><th>Unit</th><th class="hr">Hours</th><th class="p">Price/unit<br><span>incl. O&amp;P</span></th><th>Total</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      <div class="tablewrap"><table class="items"><thead><tr><th></th><th class="l">Step</th><th>Qty<br><span>blank = auto</span></th><th>Unit</th><th class="hr">Hours</th><th class="p">Price/unit<br><span>incl. O&amp;P</span></th><th>Total</th></tr></thead><tbody>${rows}</tbody></table></div>${wzBtn("PNT",G.label.replace("Finish - ",""),src.q)}</div>`;
   }).join("");
   if(!groups) return "";
   return `<section class="cat fin"><header><span>Finishes - filled in automatically <small>· from this room's trim, doors &amp; drywall. Uncheck a step, type your own quantity, or change the method and product.</small></span></header>${groups}</section>`;
@@ -2701,7 +3578,7 @@ function viewRooms(){
     const subs=cat.subs.concat([...new Set(its.map(i=>i.s).filter(s=>!cat.subs.includes(s)))]);
     const body=`<div class="tablewrap"><table class="items">${thead}<tbody>`+subs.map(sname=>{ const si=its.filter(i=>(i.s||"")===sname); if(!si.length) return "";
       return `<tr class="subhr"><td colspan="9">${esc(sname)}</td></tr>${si.map(it=>itemRow(r,it,d,t,ROOM_IX)).join("")}`; }).join("")+(cus?`<tr class="subhr"><td colspan="9">Custom</td></tr>${cus}`:"")+`</tbody></table></div>
-      <div style="padding:6px 12px"><button class="btn small" type="button" data-act="addcus" data-g="${cat.c}">+ Custom line in ${esc(cat.label)}</button></div>`;
+      ${wzBtn(cat.c,"")}`;
     const note=catHeaderNote(cat.c);
     return `<section class="cat"><header><span>${esc(cat.label)}${note?` <small>· ${esc(note)}</small>`:""}</span><span class="num" data-gsub="${cat.c}">${sub?money(sub):""}</span></header>${body}</section>`;
   }).join("");
@@ -2757,7 +3634,7 @@ function viewRooms(){
         <div style="padding:8px 12px"><button class="btn small" type="button" data-act="addsub">Add a subcontractor line</button></div>${subTradeList()}</section>
       <section class="cat"><header><span>Other items <small>· your own price</small></span></header>
         <div class="tablewrap"><table class="items"><tbody>${custom}</tbody></table></div>
-        <div style="padding:8px 12px"><button class="btn small" type="button" data-act="addcus">Add a custom line</button></div></section>
+        <div style="padding:8px 12px"><button class="btn small" type="button" data-act="addcus">Add a one-time line (this room only)</button> <span class="hint" style="font-size:12px">For something you'll use again, use "+ Custom line" in its category - it's saved to your Custom Items.</span></div></section>
       <label class="f" for="rnotes" style="margin-top:14px">Room notes (print on the report)<textarea id="rnotes" data-rnotes="1">${esc(r.notes)}</textarea></label>
       <div class="roomfoot"><span>${esc(r.name||"Room")} · <span class="num" id="roomHrs">${hfmt(tr.hrs)}</span> crew hrs</span><b class="num" style="font-size:18px" id="roomTot">${money(tr.rcv)}</b>
         <span class="row">${ROOM_IX>0?`<button class="btn" type="button" data-act="room" data-ix="${ROOM_IX-1}">Previous room</button>`:""}
@@ -2767,7 +3644,7 @@ function viewRooms(){
 
 /* ----- report ----- */
 function fmtDate(s){if(!s) return ""; const [y,m,d]=s.split("-"); return `${+m}/${+d}/${y}`;}
-const SHOW={detail:false, all:false};
+const SHOW={detail:false, all:false, client:false};
 function reportHTML(job, opts={}){
   const t=totals(job), s=job.settings, c=job.company, j=job.job;
   const ins = j.type==="insurance";
@@ -2786,7 +3663,10 @@ function reportHTML(job, opts={}){
     const fse = l.fam && (job.fs||{})[l.fam.key];
     const ftag = fse && (fse.color||fse.product) ? `<span class="tag">${esc([fse.color,fse.product,fse.sheen].filter(Boolean).join(" · "))}</span>` : "";
     const vtag = ftag + (l.v ? `<span class="tag sep">${l.accent?"Accent":"Separate selection"}: ${esc(l.v)}</span>` : "") + (l.unconf ? `<span class="tag sep">Quantity not yet confirmed</span>` : "");
-    return `<tr class="line"><td class="desc">${esc(l.desc)}${tag}${vtag}${det}${autoTxt}${alw}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${l.hrs?hfmt(l.hrs):"-"}</td><td>${qfmt(l.unit)}</td>${lm}${hasTax?`<td>${qfmt(l.tax)}</td>`:""}<td>${qfmt(l.op)}</td><td>${qfmt(l.rcv)}</td></tr>`;
+    const edt = opts.edit ? ` <button class="lnedit" type="button" data-act="lnedit" data-lk="${esc(l.lk||"")}" title="Edit this line on the client estimate & contract">✎</button>` : "";
+    const ov = l.ovr ? `<div class="edited">✎ Client copy: ${l.cnc?"<b>No charge</b>":`${esc(l.cdesc!==l.desc?"“"+l.cdesc+"” · ":"")}${qfmt(l.cq)} ${esc(l.u)} × ${money(l.cunit)} = <b>${money(l.crcv)}</b>`} <span>(was ${money(l.rcv)})</span>${l.stale?` <b class="oldtxt">· room changed since you edited this - check it</b>`:""}</div>` : "";
+    const nm = l.nomk ? `<span class="tag">at cost - no markup</span>` : "";
+    return `<tr class="line"><td class="desc">${esc(l.desc)}${edt}${tag}${nm}${vtag}${det}${autoTxt}${alw}${ov}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${l.hrs?hfmt(l.hrs):"-"}</td><td>${qfmt(l.unit)}</td>${lm}${hasTax?`<td>${qfmt(l.tax)}</td>`:""}<td>${qfmt(l.op)}</td><td>${qfmt(l.rcv)}</td></tr>`;
   };
   const rooms=t.rooms.filter(x=>x.lines.length).map(x=>{
     const r=x.room, d=roomDims(r);
@@ -2860,7 +3740,11 @@ function reportHTML(job, opts={}){
         <tr class="rtot"><td class="desc">Total of line items</td><td>${qfmt(t.rcvPre)}</td></tr>
         ${t.mins.length?`<tr><td class="desc" colspan="2" style="padding-top:8px"><b>Rounded up to minimum charges</b> - this work is billed at a minimum charge, so the total is raised to that minimum. These are not additional work items.</td></tr>
         ${t.mins.map(m=>`<tr><td class="desc">${esc(m.what)}: ${m.has}; ${m.need}. Round-up ${money(m.base)}${m.op?` + ${money(m.op)} O&amp;P`:""}</td><td>${qfmt(m.rcv)}</td></tr>`).join("")}`:""}
-        <tr class="tot"><td class="desc">${ins?"Replacement Cost Value (RCV) - estimate total":"Estimate total"}${t.mins.length?" (includes round-up to minimum charges)":""}</td><td>${money(t.rcv)}</td></tr>
+        ${t.ovr?`<tr><td class="desc">Your line edits on the client estimate (${t.ovr>0?"added":"taken off"})</td><td>${t.ovr>0?"":"−"}${qfmt(Math.abs(t.ovr))}</td></tr>`:""}
+        ${t.disc&&t.disc.total?`<tr><td class="desc" colspan="2" style="padding-top:8px"><b>${esc(t.disc.note||"Special pricing")}</b></td></tr>
+        ${t.disc.lab?`<tr><td class="desc">Labor discount (${dealDesc(t.disc.labT,t.disc.labV)} of ${money(t.disc.labBase)} labor)</td><td>−${qfmt(t.disc.lab)}</td></tr>`:""}
+        ${t.disc.mat?`<tr><td class="desc">Material discount (${dealDesc(t.disc.matT,t.disc.matV)} of ${money(t.disc.matBase)} materials)</td><td>−${qfmt(t.disc.mat)}</td></tr>`:""}`:""}
+        <tr class="tot"><td class="desc">${ins?"Replacement Cost Value (RCV) - estimate total":"Estimate total"}${t.mins.length?" (includes round-up to minimum charges)":""}${t.disc&&t.disc.total?" (after special pricing)":""}</td><td>${money(t.rcv)}</td></tr>
         ${t.allowHi?`<tr><td class="desc">Plus finish material allowances</td><td>${money0(t.allowLo)} - ${money0(t.allowHi)}</td></tr>
         <tr class="tot"><td class="desc">Budget range with allowances</td><td>${money0(t.rcv+t.allowLo)} - ${money0(t.rcv+t.allowHi)}</td></tr>`:""}
       </tbody></table></div>
@@ -2878,22 +3762,30 @@ function viewReport(){
         <label class="row" for="showDetail" style="gap:6px;font-size:13px"><input id="showDetail" type="checkbox" ${SHOW.detail?"checked":""}> Show production &amp; price math under each line</label>
         <label class="row" for="plmMinOn" style="gap:6px;font-size:13px"><input id="plmMinOn" type="checkbox" ${JOB.settings.plmMinOn!==false?"checked":""}> Apply subcontractor minimum charges</label>
         <label class="row" for="haulMinOn" style="gap:6px;font-size:13px"><input id="haulMinOn" type="checkbox" ${JOB.settings.haulMinOn!==false?"checked":""}> Apply haul-off minimum (${+JOB.settings.haulMinHrs} hrs + ${money(JOB.settings.haulMinFee)} dump fee)</label>
-        <button class="btn primary" type="button" data-act="printest">Print estimate</button>
-        <button class="btn" type="button" data-act="download">Download for printing</button>
+        <button class="btn ${SHOW.client?"":"primary"}" type="button" data-act="viewclient">${SHOW.client?"← Back to full estimate":"View client estimate"}</button>
+        <button class="btn primary" type="button" data-act="printest" data-kind="client">Print client estimate</button>
+        <button class="btn" type="button" data-act="download" data-kind="client">Download client estimate</button>
+        <button class="btn" type="button" data-act="printest" data-kind="detail">Print detailed copy</button>
+        <button class="btn" type="button" data-act="download" data-kind="detail">Download detailed copy</button>
       </div>
     </div>
+    <p class="hint" style="margin-top:6px"><b>The client copy</b> shows only the work and the prices - no hours, rates, markup or round-ups (those are in one "Jobsite setup" line). <b>✎ on any line</b> changes its text, quantity or price on the client copy and the contract only - rooms, hours and the material order don't change.</p>
     <p class="hint" style="margin-top:6px">The download is a web page file. Open it, press Ctrl+P, and print it or choose "Save as PDF". Turn on "Background graphics" in the print settings if the colored bands don't show.</p>
   </section>
   ${checksCard()}
-  <div class="sheetwrap"><div class="sheet">${reportHTML(JOB,{detail:SHOW.detail})}</div></div>`;
+  ${dealCard(totals(JOB))}
+  ${SHOW.client?`<div class="viewbar"><b>Client estimate</b> - exactly what prints or downloads with "client estimate". ✎ still edits a line. <button class="btn small" type="button" data-act="viewclient">← Back to full estimate</button></div>`:""}
+  <div class="sheetwrap"><div class="sheet">${SHOW.client?clientReportHTML(JOB,{edit:true}):reportHTML(JOB,{detail:SHOW.detail,edit:true})}</div></div>`;
 }
 function pbRow(it,s){
   const p=unitParts(it,s,"std"), pc=unitParts(it,s,"cmp"), pu=unitParts(it,s,"cus");
-  return `<tr data-pbrow="${it.id}"><td>${esc(it.d)}${it.tr?` <span class="tag">${tradeLabel(it.tr)} sub</span>`:""}${it.n?`<small class="un">${esc(it.n)}</small>`:""}${+it.m>0&&!it.r?`<a class="hd" href="${hdLink(it)}" target="_blank" rel="noopener">check price ↗</a>`:""}</td><td>${unitCell(it.u)}</td>
-    <td class="r"><input type="number" step="any" min="0" id="pb_${it.id}_prod" data-pb="${it.id}" data-k="prod" value="${it.h>0?+(1/it.h).toFixed(2):""}" aria-label="Standard production, units per hour"></td>
-    <td class="r"><input type="number" step="any" min="0" id="pb_${it.id}_h" data-pb="${it.id}" data-k="h" value="${it.h}" aria-label="Standard hours per unit"></td>
+  const D=defJob().map.get(it.id), chH=D&&Math.abs((+it.h||0)-(+D.h||0))>1e-9, chM=D&&!usesRecipe(it)&&Math.abs((+it.m||0)-(+D.m||0))>0.0001;
+  const dH=chH?` class="chg" title="Default ${+(+D.h).toFixed(4)} hrs per unit${D.h>0?` (${+(1/D.h).toFixed(2)} per hour)`:""}"`:"", dM=chM?` class="chg" title="Default $${+(+D.m).toFixed(2)}"`:"";
+  return `<tr data-pbrow="${it.id}"><td>${esc(it.d)}${it.cst?` ${customTag(it)}`:""}${it.tr?` <span class="tag">${tradeLabel(it.tr)} sub</span>`:""}${it.n?`<small class="un">${esc(it.n)}</small>`:""}${+it.m>0&&!it.r?`<a class="hd" href="${hdLink(it)}" target="_blank" rel="noopener">check price ↗</a>`:""}</td><td>${unitCell(it.u)}</td>
+    <td class="r"><input type="number" step="any" min="0" id="pb_${it.id}_prod" data-pb="${it.id}" data-k="prod" value="${it.h>0?+(1/it.h).toFixed(2):""}" aria-label="Standard production, units per hour"${dH}></td>
+    <td class="r"><input type="number" step="any" min="0" id="pb_${it.id}_h" data-pb="${it.id}" data-k="h" value="${it.h}" aria-label="Standard hours per unit"${dH}></td>
     <td class="r num" data-c="pc">${pfmt(pc.prod)}</td><td class="r num" data-c="pu">${pfmt(pu.prod)}</td>
-    <td class="r"><input type="number" step="any" min="0" id="pb_${it.id}_m" data-pb="${it.id}" data-k="m" value="${it.m}" aria-label="Material cost per unit before waste"></td>
+    <td class="r"><input type="number" step="any" min="0" id="pb_${it.id}_m" data-pb="${it.id}" data-k="m" value="${it.m}" aria-label="Material cost per unit before waste"${dM}></td>
     <td class="r"><input class="wide" type="number" step="any" min="0" id="pb_${it.id}_alo" data-pb="${it.id}" data-k="alo" value="${it.allow?it.allow[0]:""}" placeholder="-" aria-label="Allowance low per unit"></td>
     <td class="r"><input class="wide" type="number" step="any" min="0" id="pb_${it.id}_ahi" data-pb="${it.id}" data-k="ahi" value="${it.allow?it.allow[1]:""}" placeholder="-" aria-label="Allowance high per unit"></td>
     <td class="r num"><b data-c="full">${money(p.full)}</b></td><td class="r num" data-c="fc">${money(pc.full)}</td><td class="r num" data-c="fu">${money(pu.full)}</td></tr>`;
@@ -2945,14 +3837,15 @@ function viewPrices(){
   const s=JOB.settings;
   const cards=CATS.map(cat=>{
     const its=JOB.items.filter(i=>i.g===cat.c && !INS_AREAS[i.id] && !i.trig); if(!its.length) return "";
+    if(cat.c==="SKL") return sklCard(cat,its,s);
     const subs=cat.subs.concat([...new Set(its.map(i=>i.s).filter(x=>!cat.subs.includes(x)))]);
     const rows=subs.map(sn=>{const si=its.filter(i=>i.s===sn); return si.length?`<tr><td colspan="12" class="sub">${esc(sn)}</td></tr>`+si.map(it=>pbRow(it,s)).join(""):"";}).join("");
     const note=catHeaderNote(cat.c);
     return `<section class="card pbcard"><h2>${esc(cat.label)}${note?` <small class="hint">· ${esc(note)}</small>`:""}</h2>
-      <div class="tablewrap"><table class="pb">${pbHead()}<tbody>${rows}</tbody></table></div></section>`;
+      <div class="tablewrap"><table class="pb">${pbHead()}<tbody>${rows}</tbody></table></div>${wzBtn(cat.c,"")}</section>`;
   }).join("");
   const F=(path,label,help,extra)=>`<div>${fld(path,label,"number",extra||'step="any" min="0"')}<p class="hint fh">${help}</p></div>`;
-  return `${keyHTML("prices")}
+  return `${pricebookBar("prod")}${keyHTML("prices")}
   <section class="card">
     <h2>Labor rates &amp; markup</h2>
     <div class="grid g4">
@@ -2989,19 +3882,16 @@ function viewPrices(){
       ${F("settings.loadCY","Cubic yards per haul-off load","Size of one truck load, used to count loads automatically.",'step="any" min="0.5"')}
       ${F("settings.pmPct","Project management hours (% of crew hours)","Automatic project management time, 1 hour minimum.")}
     </div>
-    <div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="savedefaults">Use these rates for new estimates</button>
-      <button class="btn" type="button" data-act="resetprices">Reset this estimate to original rates</button></div>
   </section>
-  ${customBuilder()}
-  ${matCatalogCard()}
   <section class="card"><h2>Production rates &amp; prices by category</h2>
-    <p class="hint">Each category below has its own column headings. Changes here apply to this estimate; click "Use these rates for new estimates" above to keep them for future jobs.</p></section>
+    <p class="hint">Click a category to open it. Each one has its own column headings. Your changes save automatically and are used for this estimate and every new one.</p></section>
   ${cards}`;
 }
+function viewMatPricing(){ return `${pricebookBar("mat")}${matCatalogCard()}`; }
 function viewJobs(){
   const list=JOBS.slice().sort((a,b)=>b.updated-a.updated).map(m=>`<div class="jobrow" aria-current="${m.id===JOB.id}">
     <div><b>${esc(m.name)}</b><div class="hint">Last edited ${new Date(m.updated).toLocaleString()}</div></div>
-    <div class="row"><button class="btn small" type="button" data-act="open" data-id="${m.id}">Open</button>
+    <div class="row">${((lsGet()||{}).bak||{})[m.id]?.length?`<button class="btn small" type="button" data-act="restoreask" data-id="${m.id}">Restore an earlier version</button>`:""}<button class="btn small" type="button" data-act="open" data-id="${m.id}">Open</button>
     <button class="btn small danger" type="button" data-act="deljob" data-id="${m.id}">Delete</button></div></div>`).join("");
   return `<section class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Your estimates</h2>
       <button class="btn primary" type="button" data-act="newjob">Start a new estimate</button></div>
@@ -3026,25 +3916,53 @@ document.addEventListener("click", async e=>{
   else if(a==="fill"){const r=JOB.rooms[ROOM_IX]; const cur=r.sel[b.dataset.item]||{}; r.sel[b.dataset.item]={...cur,on:true,q:+b.dataset.v,auto:false}; touch(); render();}
   else if(a==="addcus"){const r=JOB.rooms[ROOM_IX]; (r.custom=r.custom||[]).push(Object.assign({on:true,d:"",q:"",u:"EA",p:""},b.dataset.g?{g:b.dataset.g}:{})); touch(); render(); setTimeout(()=>{ const ins=document.querySelectorAll('[data-cus][data-k="d"]'); const last=[...ins].find(i=>+i.dataset.cus===r.custom.length-1); if(last) last.focus(); },30);}
   else if(a==="delcus"){JOB.rooms[ROOM_IX].custom.splice(+b.dataset.i,1); touch(); render();}
-  else if(a==="matjump"){ const d=document.getElementById("mg_"+b.dataset.i); if(d){ d.open=true; d.scrollIntoView({behavior:"smooth",block:"start"}); } }
-  else if(a==="printest"){ document.body.classList.add("printing"); setTimeout(()=>{ try{ window.print(); }catch(e){ toast("Printing isn't allowed here - use Download for printing"); } setTimeout(()=>document.body.classList.remove("printing"),500); },50); }
+  else if(a==="matjump"){ const d=document.getElementById("mg_"+b.dataset.i); if(d){ d.open=true; COLL_OPEN[d.dataset.ck]=true; d.scrollIntoView({behavior:"smooth",block:"start"}); } }
+  else if(a==="printest"){ printEstimate(b.dataset.kind||"client"); }
+  else if(a==="printcontract"){ printEstimate("contract"); }
+  else if(a==="dlcontract"){ downloadDoc("contract"); }
+  else if(a==="lnedit"){ lnEditOpen(b.dataset.lk); }
+  else if(a==="viewclient"){ SHOW.client=!SHOW.client; render(); window.scrollTo(0,0); }
+  else if(a==="lnsave"){ lnEditSave(b.dataset.lk); }
+  else if(a==="lnreset"){ lnEditReset(b.dataset.lk); }
+  else if(a==="exclsave"){ exclDefault(); }
+  else if(a==="payadd"){ const P=payData(); P.rows.push({d:"Payment",v:""}); touch(); render(); }
+  else if(a==="paydel"){ const P=payData(); P.rows.splice(+b.dataset.i,1); touch(); render(); }
+  else if(a==="resumego"){ document.getElementById("pbModal")?.remove(); await loadJob(b.dataset.id); }
+  else if(a==="resumenew"){ document.getElementById("pbModal")?.remove(); const lc=lsGet(); if(lc){ delete lc.current; lsSet(lc); } }
+  else if(a==="restoreask"){ restoreAsk(b.dataset.id); }
+  else if(a==="restorego"){ restoreGo(b.dataset.id,b.dataset.i); }
   else if(a==="rxreset"){ const it=JOB.items.find(i=>i.id===b.dataset.id); if(it){ delete it.rx; syncRecipePrices(JOB); touch(); render(); toast("Material price follows the store products again"); } }
   else if(a==="addacc"){ const h=accHost(b.dataset.acc); h.a.push({n:"",q:""}); touch(); render(); }
   else if(a==="delacc"){ const h=accHost(b.dataset.acc); h.a.splice(h.i,1); touch(); render(); }
   else if(a==="addhook"){const r=JOB.rooms[ROOM_IX], id=b.dataset.item, cur=r.sel[id]; r.sel[id]={...(cur||{}),on:true,q:1}; r.scope=r.scope||{}; r.scope.plm_rec=true; touch(); render(); toast("Plumbing hookup added under Skilled subcontractors");}
   else if(a==="addsub"){const r=JOB.rooms[ROOM_IX]; (r.subs=r.subs||[]).push({on:true,trade:"Plumber",d:"",q:1,u:"EA",p:""}); touch(); render();}
   else if(a==="delsub"){JOB.rooms[ROOM_IX].subs.splice(+b.dataset.i,1); touch(); render();}
+  else if(a==="wzopen"){ wzOpen({g:b.dataset.g, s:b.dataset.s||"", q:b.dataset.q||"", room:VIEW==="rooms"}); }
+  else if(a==="newcmat"){ wzOpenMat({ban:b.dataset.ban||""}); }
+  else if(a==="wznext"){ wzStep(1); }
+  else if(a==="wzback"){ wzStep(-1); }
+  else if(a==="wzsave"){ wzSave(); }
+  else if(a==="wzmatsave"){ wzMatSave(); }
+  else if(a==="pairyes"){ const k=b.dataset.k; document.getElementById("pbModal")?.remove(); const c=JOB.settings.cmat[k]; wzOpen({g:banCat(c.ban), s:"", q:"", room:false, matk:k, d:c.n+" - install", u:UNITS.includes(c.cu)?c.u2||c.cu:"EA"}); }
+  else if(a==="delcmat"){ delCmatAsk(b.dataset.k); }
+  else if(a==="delcmatyes"){ delCmat(b.dataset.k); }
+  else if(a==="delcstask"){ delCstAsk(b.dataset.id); }
+  else if(a==="delcstyes"){ delCst(b.dataset.id); }
   else if(a==="addcst"){JOB.items.push({id:newId("cst"),cst:true,g:"CST",s:"Custom",o:[],d:"",u:"EA",h:0,m:0,fill:null}); touch(); render(); const ins=document.querySelectorAll('[data-k="d"][data-cst]'); ins[ins.length-1]?.focus();}
   else if(a==="delcst"){ if(b.dataset.sure!=="1"){b.dataset.sure="1"; b.textContent="Click again"; return;} JOB.items=JOB.items.filter(i=>i.id!==b.dataset.id); JOB.rooms.forEach(r=>delete r.sel[b.dataset.id]); touch(); render();}
   else if(a==="savedefaults"){saveDefaults();}
-  else if(a==="resetprices"){JOB.items=clone(DEFAULT_ITEMS); JOB.settings=clone(DEFAULT_SETTINGS); touch(); render(); toast("Rates reset to the originals");}
-  else if(a==="download"){downloadReport();}
+  else if(a==="applydefs"){applyBook();}
+  else if(a==="resetask"){resetModal(b.dataset.kind);}
+  else if(a==="resetcancel"){document.getElementById("pbModal")?.remove();}
+  else if(a==="resetyes"){doReset(b.dataset.kind);}
+  else if(a==="collall"){collAll(b.dataset.v==="1");}
+  else if(a==="download"){downloadDoc(b.dataset.kind||"client");}
   else if(a==="csvout"){ exportPriceCSV(); }
   else if(a==="signout"){ if(window.DelmarCloud) DelmarCloud.logOut(); }
   else if(a==="inscf"){ const r=JOB.rooms[ROOM_IX]; const cur=r.sel[b.dataset.item]||{}; r.sel[b.dataset.item]={...cur, cf:true}; touch(); render(); }
   else if(a==="dlmat"){ const css=$("#reportcss").textContent; const nm=(JOB.job.client||"Estimate").replace(/[^\w\- ]+/g,"").trim()||"Estimate";
     saveFile(`${nm} - Material order ${JOB.job.dateEst||today()}.html`, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Material order - ${esc(jobName(JOB))}</title><style>@page{size:letter;margin:0.5in}body{margin:0;background:#fff}.page{max-width:7.5in;margin:0 auto;padding:0.25in 0}@media print{.page{padding:0}}${css}</style></head><body><div class="page">${materialsHTML(JOB,true)}</div></body></html>`); }
-  else if(a==="newjob"){ if(!FRESH) await persist(); JOB=newJob(DEFS); migrate(JOB); FRESH=true; ROOM_IX=0; VIEW="cover"; setSaveState("New estimate - saves as soon as you enter something"); render();}
+  else if(a==="newjob"){ if(!FRESH){ clearTimeout(saveTimer); await persist(); } const lc=lsGet(); if(lc){ delete lc.current; lsSet(lc); } JOB=newJob(DEFS); migrate(JOB); syncCustoms(JOB); FRESH=true; ROOM_IX=0; VIEW="cover"; setSaveState("New estimate - saves as soon as you enter something"); render();}
   else if(a==="open"){ if(!FRESH) await persist(); await loadJob(b.dataset.id); VIEW="cover"; render();}
   else if(a==="deljob"){ if(b.dataset.sure!=="1"){b.dataset.sure="1"; b.textContent="Click again to delete"; return;} await deleteJob(b.dataset.id);}
   else if(a==="exportjson"){saveFile(`${jobName(JOB).replace(/[^\w\- ]+/g,"")} backup.json`, JSON.stringify(JOB,null,1));}
@@ -3084,9 +4002,17 @@ document.addEventListener("input", e=>{
     touch(); refreshHeader(); return; }
   if(el.dataset.insp){ const S=JOB.settings; S.insP=S.insP||{}; const o=S.insP[el.dataset.insp]=S.insP[el.dataset.insp]||{}; if(el.value==="") delete o[el.dataset.ipk]; else o[el.dataset.ipk]=+el.value; touch(); softRefresh(); return; }
   if(el.dataset.fprod){ JOB.settings.finProd=JOB.settings.finProd||{}; if(el.value==="") delete JOB.settings.finProd[el.dataset.fprod]; else JOB.settings.finProd[el.dataset.fprod]=+el.value; touch(); softRefresh(); return; }
-  if(el.dataset.cst && el.tagName==="INPUT"){ const it=JOB.items.find(i=>i.id===el.dataset.cst); const k=el.dataset.k;
-    if(k==="d") it.d=el.value; else if(k==="h"||k==="m") it[k]=el.value===""?0:+el.value;
-    else { const a=(it.allow||[null,null]).slice(); a[k==="alo"?0:1]=el.value===""?null:+el.value; it.allow=(a[0]==null&&a[1]==null)?null:[a[0]||0,a[1]||0]; if(it.allow) it.an=it.d; }
+  if(el.dataset.wz){ wzField(el); return; }
+  if(el.dataset.lnf){ return; }
+  if(el.dataset.pay){ return; }
+  if(el.id==="exclText"){ JOB.job.excl=el.value; touch(); return; }
+  if(el.dataset.deal){ JOB.job.deal=JOB.job.deal||{}; const k=el.dataset.deal; JOB.job.deal[k]=k==="labV"||k==="matV"?(el.value===""?"":+el.value):el.value; touch(); return; }
+  if(el.dataset.cmat && el.tagName==="INPUT"){ const c=(JOB.settings.cmat||{})[el.dataset.cmat]; if(!c) return; const k=el.dataset.k;
+    c[k]= (k==="p"||k==="cov") ? (el.value===""?0:+el.value) : el.value; c.upd=today(); regCustom(JOB); touch(); softRefresh(); return; }
+  if(el.dataset.cst && el.tagName==="INPUT" && el.dataset.k==="use"){ const it=JOB.items.find(i=>i.id===el.dataset.cst); if(it&&it.mat){ it.mat.use=+el.value||0; it.upd=today(); regCustom(JOB); touch(); softRefresh(); } return; }
+  if(el.dataset.cst && el.tagName==="INPUT"){ const it=JOB.items.find(i=>i.id===el.dataset.cst); const k=el.dataset.k; if(k!=="d") it.upd=today();
+    if(k==="d") it.d=el.value; else if(k==="s") it.s=el.value; else if(k==="h"||k==="m"){ it[k]=el.value===""?0:+el.value; if(k==="m"&&it.mat) it.rx=false; }
+    else if(k==="alo"||k==="ahi"){ const a=(it.allow||[null,null]).slice(); a[k==="alo"?0:1]=el.value===""?null:+el.value; it.allow=(a[0]==null&&a[1]==null)?null:[a[0]||0,a[1]||0]; if(it.allow) it.an=it.d; }
     const pc=document.querySelector(`[data-cstp="${it.id}"]`); if(pc) pc.innerHTML=`<b>${money(unitParts(it,JOB.settings,"std").full)}</b>`;
     touch(); softRefresh(); return; }
   if(el.dataset.mat||el.dataset.alo||el.dataset.ahi){ const id=el.dataset.mat||el.dataset.alo||el.dataset.ahi; const it=JOB.items.find(i=>i.id===id); const v=el.value===""?0:+el.value;
@@ -3099,6 +4025,7 @@ document.addEventListener("input", e=>{
     else if(k==="h"){ it.h=v||0; }
     else if(k==="m"){ it.m=v||0; if(RECIPES[it.id]) it.rx=false; }
     else if(k==="alo"||k==="ahi"){ const a=it.allow?it.allow.slice():[null,null]; a[k==="alo"?0:1]=v; it.allow=(a[0]==null&&a[1]==null)?null:[a[0]||0,a[1]||0]; }
+    if(it.cst) it.upd=today();
     touch(); softRefresh(); return;}
   if(el.id==="roomCount"){const n=Math.max(1,Math.min(40,+el.value||1));
     while(JOB.rooms.length<n) JOB.rooms.push(newRoom(""));
@@ -3107,6 +4034,12 @@ document.addEventListener("input", e=>{
 });
 document.addEventListener("change", e=>{
   const el=e.target;
+  if(VIEW==="prices"||VIEW==="matprice"){
+    if(el.dataset.pb){ const it=JOB.items.find(i=>i.id===el.dataset.pb), D=it&&defJob().map.get(it.id);
+      if(D){ const chH=Math.abs((+it.h||0)-(+D.h||0))>1e-9, chM=!usesRecipe(it)&&Math.abs((+it.m||0)-(+D.m||0))>0.0001;
+        ["prod","h"].forEach(k=>{ const x=document.getElementById(`pb_${it.id}_${k}`); if(x){ x.classList.toggle("chg",chH); x.title=chH?`Default ${+(+D.h).toFixed(4)} hrs per unit${D.h>0?` (${+(1/D.h).toFixed(2)} per hour)`:""}`:""; } });
+        const xm=document.getElementById(`pb_${it.id}_m`); if(xm){ xm.classList.toggle("chg",chM); xm.title=chM?`Default $${+(+D.m).toFixed(2)}`:""; } } }
+    setTimeout(()=>{ if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".pbbar")) return; refreshPbBar(); },0); }
   if(el.id==="glDollar"){ const rt=+JOB.settings.rate||0, v=+el.value; if(rt>0&&v>=0){ JOB.settings.glPct=r2(v/rt*100*10000)/10000; touch(); } render(); return; }
   if(el.dataset.path==="settings.glPct"||el.dataset.path==="settings.rate"){ render(); return; }
   if(el.dataset.fprod){ render(); return; }
@@ -3148,8 +4081,19 @@ document.addEventListener("change", e=>{
     if(k==="on") c.off=!el.checked; else if(k==="vsep"){ c.vsep=el.value==="sep"; c.acc= el.value==="acc" ? (c.acc&&c.acc.length?c.acc:[{n:"",q:""}]) : []; } else if(k==="coats"){ if(+el.value>0) c.coats=+el.value; } else c[k]=el.value; touch(); render(); return; }
   if(el.dataset.fstep){ const r=JOB.rooms[ROOM_IX]; r.fin=r.fin||{}; const c=r.fin[el.dataset.g]=r.fin[el.dataset.g]||{}; c.st=c.st||{}; const st=c.st[el.dataset.fstep]=c.st[el.dataset.fstep]||{};
     st.off=!el.checked; touch(); render(); return; }
+  if(el.dataset.wz){ wzField(el,true); return; }
+  if((el.dataset.alo||el.dataset.ahi) && VIEW==="rooms"){ const ae=document.activeElement, aid=ae&&ae.id; render(); if(aid&&aid!==el.id){ const x=document.getElementById(aid); if(x) x.focus(); } return; }
+  if(el.dataset.pay){ const P=payData(); const [i,k]=el.dataset.pay.split(":"); if(k==="on") P.on=el.checked; else if(P.rows[+i]) P.rows[+i][k]=el.value; touch(); render(); return; }
+  if(el.dataset.fs && el.dataset.fk==="nomk"){ JOB.fs=JOB.fs||{}; const e=JOB.fs[el.dataset.fs]=JOB.fs[el.dataset.fs]||{}; e.nomk=el.checked; touch(); render(); return; }
+  if(el.dataset.cst && el.tagName==="INPUT" && el.dataset.k==="s" && VIEW==="custom"){ render(); return; }
+  if(el.dataset.deal){ JOB.job.deal=JOB.job.deal||{}; const k=el.dataset.deal; JOB.job.deal[k]=k==="labV"||k==="matV"?(el.value===""?"":+el.value):el.value; touch(); render(); return; }
+  if(el.dataset.cmat && el.tagName==="SELECT"){ const c=(JOB.settings.cmat||{})[el.dataset.cmat]; if(c){ c[el.dataset.k]=el.value; regCustom(JOB); touch(); render(); } return; }
+  if(el.dataset.cst && el.tagName==="SELECT" && el.dataset.k==="mat"){ const it=JOB.items.find(i=>i.id===el.dataset.cst);
+    if(el.value==="__new"){ wzOpenMat({ban:catBanner(it.g),linkTo:it.id}); el.value=it.mat?it.mat.k:""; return; }
+    if(!el.value){ delete it.mat; delete RECIPES[it.id]; it.rx=false; } else { it.mat={k:el.value,use:(it.mat&&it.mat.use)||1}; it.rx=true; }
+    it.upd=today(); regCustom(JOB); syncRecipePrices(JOB); touch(); render(); return; }
   if(el.dataset.cst && el.tagName==="SELECT"){ const it=JOB.items.find(i=>i.id===el.dataset.cst); const k=el.dataset.k;
-    if(k==="g"){ it.g=el.value; it.s=(CATS.find(c=>c.c===el.value)||{subs:["Custom"]}).subs[0]; }
+    if(k==="g"){ it.g=el.value; it.s="Custom"; it.upd=today(); }
     else if(k==="r"){ if(el.value){ it.r=el.value; it.tr=el.value; } else { delete it.r; delete it.tr; } }
     else it[k]=el.value;
     touch(); render(); return; }
@@ -3199,7 +4143,7 @@ function softRefresh(){
     const rh=document.getElementById("roomHrs"); if(rh) rh.textContent=hfmt(tr.hrs);
     const dm=document.getElementById("dimout"); if(dm) dm.innerHTML = dimText(roomDims(r));
   }
-  if(VIEW==="prices"){
+  if(VIEW==="prices"||VIEW==="custom"){
     const s=JOB.settings, act=document.activeElement;
     document.querySelectorAll("[data-pbrow]").forEach(tr=>{const it=JOB.items.find(i=>i.id===tr.dataset.pbrow);
       const p=unitParts(it,s,"std"), pc=unitParts(it,s,"cmp"), pu=unitParts(it,s,"cus");
@@ -3229,12 +4173,7 @@ async function saveFile(filename, data){
 function downloadReport(){
   const css=$("#reportcss").textContent;
   const title=`Estimate - ${jobName(JOB)}`;
-  const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
-@page{size:letter;margin:0.5in}
-body{margin:0;background:#fff}
-.page{max-width:7.5in;margin:0 auto;padding:0.25in 0}
-@media print{.page{padding:0}}
-${css}</style></head><body><div class="page">${reportHTML(JOB,{detail:SHOW.detail})}</div></body></html>`;
+  const html=reportDocHTML();
   const name=(JOB.job.client||"Estimate").replace(/[^\w\- ]+/g,"").trim()||"Estimate";
   saveFile(`${name} - Estimate ${JOB.job.dateEst||today()}.html`, html);
 }
@@ -3264,6 +4203,8 @@ function migrate(j){
   const ord=DEFAULT_ITEMS.map(d=>d.id); j.items.sort((a,b)=>{const x=ord.indexOf(a.id), y=ord.indexOf(b.id); return (x<0?999:x)-(y<0?999:y);});
   for(const k in DEFAULT_SETTINGS) if(j.settings[k]==null) j.settings[k]=clone(DEFAULT_SETTINGS[k]);
   if(!j.job.type) j.job.type="remodel";
+  if(typeof fixExcl==="function"){ j.job.excl=fixExcl(j.job.excl); j.settings.excl=fixExcl(j.settings.excl); }
+  for(const it of j.items) if(SUB_GROUP[it.id] && it.g==="SKL") it.s=SUB_GROUP[it.id];
   for(const r of j.rooms){ r.subs=r.subs||[]; r.custom=r.custom||[]; r.diff=r.diff||"std"; r.scope=r.scope||{}; r.prot=r.prot||{};
     if(!r.fin){ r.fin={}; for(const g in FIN_GROUPS) if(FIN_GROUPS[g].legacy.some(id=>r.sel&&r.sel[id]&&r.sel[id].on)) r.fin[g]={off:true}; } if(r.sel) delete r.sel.gen_setup; }
 }
@@ -3303,7 +4244,7 @@ function showSetup(){
   if(l&&l.jobs&&Object.keys(l.jobs).length){ JOBS=Object.values(l.jobs).map(j=>({id:j.id,name:jobName(j),updated:j.updated})); }
   migrate(JOB); render(); setSaveState(navigator.onLine?"":"Offline - saving on this device");
   if("serviceWorker" in navigator){ const had=!!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").catch(()=>{});
-    navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(had){ toast("Program updated - reloading"); setTimeout(()=>location.reload(),800); } }); }
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(had){ flushSave(); toast("Program updated - reloading"); setTimeout(()=>location.reload(),800); } }); }
   if(!CFG||!window.DelmarCloud){ showSetup(); return; }
   DelmarCloud.init(CFG);
   DelmarCloud.onSync(st=>setSaveState(st==="synced"?"Saved & synced":st==="offline"?"Saved on this device - syncs when online":"Saved on this device - syncing…"));
@@ -3328,6 +4269,7 @@ function showSetup(){
       if(FRESH){ JOB=newJob(DEFS); migrate(JOB); FRESH=true; } else if(map[JOB.id]){ JOB=map[JOB.id]; migrate(JOB); }
       render();
     }catch(e){ /* offline with nothing cached yet - keep what's on the device */ render(); }
+    offerResume();
     stopWatch=DelmarCloud.watch(ch=>{
       const local=lsGet()||{jobs:{}}; local.jobs=local.jobs||{};
       if(ch.id==="defaults"){ if(ch.data){ DEFS=ch.data; local.defs=DEFS; lsSet(local); } return; }
