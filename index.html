@@ -40,8 +40,8 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .brand b{font-size:15px}
 .brand span{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
 .steps{display:flex;gap:4px;flex-wrap:wrap}
-.step{border:1px solid var(--line);background:transparent;padding:6px 7px;border-radius:6px;cursor:pointer;display:flex;gap:4px;align-items:center;font-size:13px;white-space:nowrap}
-.step .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600}
+.step{border:1px solid var(--line);background:transparent;padding:5px 6px;border-radius:6px;cursor:pointer;display:flex;gap:3px;align-items:center;font-size:12.5px;white-space:nowrap}
+.step .n{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600}
 .step[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .step[aria-current="true"] .n{background:var(--accent-ink);color:var(--accent)}
 .spacer{flex:1}
@@ -117,6 +117,7 @@ textarea{min-height:64px;resize:vertical}
 
 /* report sheet */
 .sheetwrap{overflow-x:auto}
+@media (max-width:880px){.sheet{width:auto!important;padding:.35in .3in!important}}
 .sheet{background:#fff;color:#111;width:8.5in;max-width:none;margin:0 auto;padding:.55in .6in;box-shadow:0 1px 6px rgba(0,0,0,.18);font-family:Arial,Helvetica,sans-serif;font-size:10.5px}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:6px;font-size:13px;z-index:20;max-width:90vw}
 .notice{border-left:3px solid var(--warn);background:var(--accent-soft);padding:8px 12px;border-radius:4px;font-size:13px}
@@ -296,6 +297,9 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 .rp .kroom{margin:6px 0 8px;break-inside:avoid-page}.rp .kroom h3{font-size:12px;margin:8px 0 2px;color:#173a57}
 .rp .kcat{margin:2px 0 2px 8px}.rp .kcat b{font-size:10.5px}.rp .kcat ul,.rp .kexcl{margin:2px 0 4px 18px;padding:0}.rp .kcat li,.rp .kexcl li{margin:1px 0}
 .rp .cq{color:#5a6470;font-size:9px}
+.rp .dealban{margin:8px 0 10px;padding:8px 12px;border-radius:5px;background:#e8f5ec;border:1.5px solid #2f7a3b;color:#1d5a28;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp .dealban b{display:block;font-size:14px}.rp .dealban span{font-size:10px}
+.rp .ksave{flex-basis:100%;font-size:13px;font-weight:bold;color:#1d5a28;margin-top:4px}
 .rp .crooms{font-size:9px;color:#5a6470;margin-top:1px}.rp .crooms span{margin-right:12px;white-space:nowrap}
 .rp .krooms{font-size:9px;color:#5a6470;margin:0 0 2px}
 .rp.contract .kcat{margin:6px 0 8px;break-inside:avoid-page}.rp.contract .kcat h3{font-size:11.5px;margin:8px 0 2px;color:#173a57}
@@ -401,7 +405,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261129-192732";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261129-193901";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -2916,6 +2920,11 @@ function lnEditSave(lk){
   M.remove(); touch(); render(); toast(Object.keys(o).length?"Line edited on the client estimate & contract":"Line back to calculated");
 }
 function lnEditReset(lk){ document.getElementById("pbModal")?.remove(); if(JOB.ovr) delete JOB.ovr[lk]; touch(); render(); toast("Line back to calculated"); }
+// special pricing shown right under the client info so it's noticed
+function dealBanner(t){ const D=t.disc; if(!D||!(D.total>0)) return "";
+  const one=(w,T,V,amt)=>T==="pct"?`${w} ${+V}% off: ${money(amt)}`:`${w}: ${money(amt)} off`;
+  const parts=[]; if(D.lab) parts.push(one("labor",D.labT,D.labV,D.lab)); if(D.mat) parts.push(one("materials",D.matT,D.matV,D.mat));
+  return `<div class="dealban"><b>${esc(D.note||"Special pricing")} - you save ${money(D.total)}</b>${parts.length?`<span>${parts.join(" · ")}</span>`:""}</div>`; }
 function initialsFooter(){ return `<div class="initials">Owner initials ______ &nbsp;&nbsp; Contractor initials ______</div>`; }
 function docHead(job,title,sub){
   const c=job.company, j=job.job, ins=j.type==="insurance";
@@ -2982,7 +2991,7 @@ function clientReportHTML(job,opts={}){
   const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
   const site=t.site>0||t.siteBase>0||so?`<tr class="line${so?" ced":""}"><td class="desc"><b>${esc(siteD)}</b>${eb("__site")}</td><td></td><td></td><td>${so&&so.nc?"No charge":qfmt(t.site)}</td></tr>`:"";
   const D=t.disc;
-  return `<div class="rp client">${docHead(job,"ESTIMATE")}
+  return `<div class="rp client">${docHead(job,"ESTIMATE")}${dealBanner(t)}
     ${body||site?`<table class="ctab"><colgroup><col><col style="width:13%"><col style="width:13%"><col style="width:14%"></colgroup><thead><tr><th class="l">Work</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead><tbody>${body}${site}</tbody></table>`:`<p>No line items yet.</p>`}
     <div class="ctot"><table><tbody>
       ${D&&D.total?`<tr><td class="desc">Subtotal</td><td>${money(t.rcv+D.total)}</td></tr><tr><td class="desc" colspan="2"><b>${esc(D.note||"Special pricing")}</b></td></tr>${D.lab?`<tr><td class="desc">Labor discount (${dealDesc(D.labT,D.labV)})</td><td>−${money(D.lab)}</td></tr>`:""}${D.mat?`<tr><td class="desc">Material discount (${dealDesc(D.matT,D.matV)})</td><td>−${money(D.mat)}</td></tr>`:""}`:""}
@@ -3015,11 +3024,12 @@ function contractHTML(job){
   const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
   const excl=exclText().split(/\n+/).map(x=>x.trim()).filter(Boolean);
   const fsHas=Object.values(job.fs||{}).some(e=>e&&(e.color||e.product||e.sheen));
-  return `<div class="rp contract">${docHead(job,"PROPOSED CONTRACT","Exhibit A - Scope of Work &amp; Contract Price")}
+  return `<div class="rp contract">${docHead(job,"PROPOSED CONTRACT","Exhibit A - Scope of Work &amp; Contract Price")}${dealBanner(t)}
     <h2 class="kh">Scope of work</h2>
     ${contractScope(t,job)||`<p>No work listed yet.</p>`}
     <div class="kprice"><span>Contract price</span><b>${money(t.rcv)}</b>
-      <small>Includes all labor, materials, subcontractors, setup and cleanup listed above${t.disc&&t.disc.total?`, after ${esc(t.disc.note||"special pricing")} (${money(t.disc.total)} off)`:""}.${allowLines.length?` <strong>Does not include</strong> the material allowances below.`:""}</small></div>
+      ${t.disc&&t.disc.total?`<div class="ksave">${esc(t.disc.note||"Special pricing")}: ${money(t.disc.total)} savings already included</div>`:""}
+      <small>Includes all labor, materials, subcontractors, setup and cleanup listed above.${allowLines.length?` <strong>Does not include</strong> the material allowances below.`:""}</small></div>
     ${allowLines.length?`<h2 class="kh">Material allowances - not yet selected</h2>${allowTable(t,"").replace(/<h2><\/h2>/,"")}`:""}
     ${P&&P.rows.length?`<h2 class="kh">Payment schedule</h2><table class="ktab"><tbody>${P.rows.map(r=>`<tr><td class="desc">${esc(r.d)}</td><td>${/%$/.test(String(r.v||"").trim())?esc(r.v):""}</td><td>${money(payAmt(r.v,t.rcv))}</td></tr>`).join("")}</tbody></table>`:""}
     ${excl.length?`<h2 class="kh">Not included</h2><ul class="kexcl">${excl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
