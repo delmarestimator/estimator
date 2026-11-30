@@ -158,6 +158,9 @@ tr.cgh{cursor:pointer}
 .mbg{position:fixed;inset:0;background:rgba(10,25,40,.45);display:flex;align-items:center;justify-content:center;z-index:999;padding:16px}
 .mbox{background:#fff;border-radius:12px;max-width:520px;width:100%;padding:20px 22px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
 .btn.danger{background:#b3261e;border-color:#b3261e;color:#fff}
+.cxtag{display:block;color:#2a6fb0;font-size:11.5px}
+input.cpyq{background:#fff1cc!important;border-color:#e0a84a!important}
+.copyrow{gap:10px;flex-wrap:wrap;align-items:end}
 #printArea{display:none}
 @page{size:letter;margin:0.5in}
 @media print{
@@ -394,7 +397,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261129-182151";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261129-185558";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -1061,7 +1064,7 @@ function finLines(r,job){
       const st=cfg.st[it.id]||{}; if(!stepOn(cfg,it,src)) continue;
       const q = st.q!==undefined && st.q!=="" ? +st.q : finAutoQty(it,src.q,r);
       if(!(q>0)) continue;
-      const fi=finItem(it,cfg,G,s);
+      const fi=applyCx(finItem(it,cfg,G,s),st.cx);
       const vary=(it.fk==="coat"||it.fk==="stain")&&FIN_VARIETY[g];
       if(!vary){ out.push({item:fi, g:"PNT", s:G.label, desc:fi.d, u:it.u, fin:g, v:"", ...lineCalc(q,fi,s,lineDiff(r,{}))}); continue; }
       const sp=splitAccents(cfg,q);
@@ -1206,8 +1209,8 @@ function protLines(r,job,L){
       const q = st.q!==undefined&&st.q!=="" ? +st.q : m[it.pq];
       if(!(q>0)) continue;
       const d = cfg.method && it.pm ? `${it.d} (${FIN_METHODS[cfg.method].toLowerCase()})` : it.d;
-      const li={...it, d};
-      out.push({item:li, g:it.g, s:it.s, desc:d, u:it.u, prot:p, ...lineCalc(q,li,s,lineDiff(r,{}))});
+      const li=applyCx({...it, d},st.cx);
+      out.push({item:li, g:it.g, s:it.s, desc:li.d, u:it.u, prot:p, ...lineCalc(q,li,s,lineDiff(r,{}))});
     }
   }
   return out;
@@ -2670,7 +2673,7 @@ function wzRender(){
       <tr><td>Labor</td><td>${+(+it.h).toFixed(4)} hrs per ${esc(it.u)}${it.h>0?` (${+(1/it.h).toFixed(2)} ${esc(it.u)} per hour)`:""}</td></tr>
       <tr><td>Material</td><td>${it.allow?`allowance ${money(it.allow[0])}-${money(it.allow[1])} per ${esc(it.u)}`:mname?`${esc(mname)} - ${money(it.m)} per ${esc(it.u)}${M.mode==="new"?' <span class="tag ctag">new</span>':""}`:it.m?`${money(it.m)} per ${esc(it.u)}`:"none"}</td></tr>
       <tr><td>Price per ${esc(it.u)}</td><td><b>${money(P.full)}</b> <span class="hint">incl. waste &amp; O&amp;P</span></td></tr></tbody></table>
-      <p class="hint">Saved to your Custom Items and price book - it'll be in every estimate.${WZ.room?" It's added to this room, checked"+(WZ.q?` with ${qfmt(+WZ.q)} ${esc(it.u)}`:"")+".":""}</p>`;
+      <p class="hint">Saved to your Custom Items and price book - it'll be in every estimate.${WZ.room?" It's added to this room, checked"+(WZ.q?` with ${qfmt(+WZ.q)} ${esc(it.u)}`:"")+".":""}${WZ.replaceId?" The original line is unchecked in this room so it isn't charged twice.":""}</p>`;
   }
   askModal(`New custom line${cat?` <small class="hint">· ${esc(cat.label)}</small>`:""}`,`${steps}${body}<p class="err" id="wzErr"></p>`,
     `<button class="btn" type="button" data-act="resetcancel">Cancel</button>${WZ.step>1?`<button class="btn" type="button" data-act="wzback">Back</button>`:""}${WZ.step<4?`<button class="btn primary" type="button" data-act="wznext">Next</button>`:`<button class="btn primary" type="button" data-act="wzsave">Save custom line</button>`}`);
@@ -2696,7 +2699,7 @@ function wzSave(){
   if(it.mat){ it.rx=true; } 
   JOB.items.push(it); regCustom(JOB); syncRecipePrices(JOB); bookPutItem(it);
   const room=WZ.room&&VIEW==="rooms"?JOB.rooms[ROOM_IX]:null;
-  if(room){ room.sel[it.id]={on:true,q:WZ.q?String(WZ.q):""}; }
+  if(room){ room.sel[it.id]={on:true,q:WZ.q?String(WZ.q):""}; if(WZ.replaceId&&room.sel[WZ.replaceId]) room.sel[WZ.replaceId].on=false; }   // your version replaces the original in this room
   WZ=null; document.getElementById("pbModal")?.remove();
   if(PB_VIEWS.includes(VIEW)) pbRebase();
   touch(); render(); toast("Custom line saved - it's in your Custom Items and every estimate");
@@ -3012,6 +3015,73 @@ function viewContract(){
     <div class="sheetwrap"><div class="sheet">${contractHTML(JOB)}</div></div>`;
 }
 
+/* ---------------- copy another room's selections into this room ---------------- */
+const ROOM_OWN=["id","name","l","w","h","fo","po","wo","ow","open","notes","cpy"];   // what the room keeps as its own
+function copyRoom(src){
+  const r=JOB.rooms[ROOM_IX], S=JOB.rooms[src]; if(!r||!S||r===S) return;
+  for(const k of Object.keys(r)) if(!ROOM_OWN.includes(k)) delete r[k];
+  for(const [k,v] of Object.entries(S)) if(!ROOM_OWN.includes(k)) r[k]=clone(v);
+  r.sel=r.sel||{}; r.scope=r.scope||{}; r.custom=r.custom||[];
+  r.cpy={}; for(const [id,x] of Object.entries(r.sel)) if(x&&x.on&&x.q!==""&&x.q!=null&&!x.auto) r.cpy[id]=true;   // typed quantities: highlighted to check
+  touch(); render();
+  const n=Object.keys(r.cpy).length;
+  toast(`Copied ${S.name||"the room"}'s selections${n?` - check the ${n} highlighted quantit${n===1?"y":"ies"}`:""}`);
+}
+
+/* ---------------- customize any line: just this room, or save as your own custom item ---------------- */
+function applyCx(it,c){ if(!c) return it; const o={...it, _cx:true};
+  if(ovSet(c.d)) o.d=c.d; if(ovSet(c.h)) o.h=+c.h; if(ovSet(c.m)){ o.m=+c.m; o.rx=false; delete o._fs; } return o; }
+function cxBtn(kind,id,g){ return ` <button class="lnedit" type="button" data-act="cx" data-kind="${kind}" data-item="${esc(id)}" data-g="${esc(g)}" title="Customize this line">✎</button>`; }
+function cxTag(c,it){ if(!c) return ""; const p=[]; if(ovSet(c.h)) p.push(`${+(+c.h).toFixed(4)} hrs/${esc(it.u)}`); if(ovSet(c.m)) p.push(`${money(+c.m)}/${esc(it.u)} material`); if(ovSet(c.d)) p.push("own description");
+  return `<small class="cxtag">✎ Customized for this room${p.length?": "+p.join(" · "):""}</small>`; }
+function cxHost(kind,id,g,make){ const r=JOB.rooms[ROOM_IX]; if(!r) return null;
+  if(kind==="i"){ if(make) r.sel[id]=r.sel[id]||{on:false,q:""}; return r.sel[id]||null; }
+  const bag = kind==="f" ? (make?(r.fin=r.fin||{}):r.fin||{}) : (make?(r.prot=r.prot||{}):r.prot||{});
+  const c = make ? (bag[g]=bag[g]||{}) : bag[g]; if(!c) return null; if(make) c.st=c.st||{};
+  const st = c.st||{}; return make ? (st[id]=st[id]||{}) : st[id]||null; }
+function cxGet(kind,id,g){ const h=cxHost(kind,id,g,false); return h&&h.cx||null; }
+function cxSet(kind,id,g,v){ const h=cxHost(kind,id,g,true); if(!h) return; if(v) h.cx=v; else delete h.cx; }
+function cxBase(kind,id,g){   // the line as it's priced now from your price book (before this room's changes)
+  const it=JOB.items.find(i=>i.id===id); if(!it) return null; const S=JOB.settings, r=JOB.rooms[ROOM_IX];
+  if(kind==="f"){ const G=FIN_GROUPS[g]; return {...finItem(it,finCfg(r,g),G,S)}; }
+  if(kind==="p"){ const cfg=protCfg(r,g); return {...it, d: cfg.method&&it.pm?`${it.d} (${FIN_METHODS[cfg.method].toLowerCase()})`:it.d}; }
+  return {...it};
+}
+function cxMat(it){ const m=usesRecipe(it)?recipeM(it,JOB.settings):null; return m!=null?m:(+it.m||0); }
+function cxChoose(kind,id,g){
+  const b=cxBase(kind,id,g); if(!b) return;
+  askModal(`Customize: ${esc(b.d)}`,`<p>Change it for <b>just this room</b> (your price book and other rooms stay the same), or <b>save it as your own custom item</b> to reuse in every estimate.</p>`,
+    `<button class="btn" type="button" data-act="resetcancel">Cancel</button><button class="btn" type="button" data-act="cxbook" data-kind="${kind}" data-item="${esc(id)}" data-g="${esc(g)}">Save as my own custom item</button><button class="btn primary" type="button" data-act="cxroom" data-kind="${kind}" data-item="${esc(id)}" data-g="${esc(g)}">Just this room</button>`);
+}
+function cxRoomOpen(kind,id,g){
+  const b=cxBase(kind,id,g); if(!b) return; const c=cxGet(kind,id,g)||{}, r=JOB.rooms[ROOM_IX], bm=cxMat(b);
+  askModal(`Just this room: ${esc(b.d)}`,`<p class="hint">${esc(r.name||"This room")} only. Price book: ${+(+b.h).toFixed(4)} hrs per ${esc(b.u)}${b.h>0?` (${+(1/b.h).toFixed(2)} ${esc(b.u)}/hr)`:""} · ${money(bm)} material per ${esc(b.u)}. Leave a box as it is to keep the price-book number.</p>
+    <label class="f">Description<input type="text" data-cxf="d" value="${esc(ovSet(c.d)?c.d:b.d)}"></label>
+    <div class="grid g3"><label class="f">Hours per ${esc(b.u)}<input type="number" step="any" min="0" data-cxf="h" value="${esc(ovSet(c.h)?c.h:b.h)}" oninput="const p=this.closest('.mbox').querySelector('[data-cxf=prod]'); if(p) p.value=+this.value>0?+(1/this.value).toFixed(2):''"></label>
+    <label class="f">or ${esc(b.u)} per hour<input type="number" step="any" min="0" data-cxf="prod" value="${(ovSet(c.h)?+c.h:+b.h)>0?+(1/(ovSet(c.h)?+c.h:+b.h)).toFixed(2):""}" oninput="const h=this.closest('.mbox').querySelector('[data-cxf=h]'); if(h&&+this.value>0) h.value=+(1/this.value).toFixed(5)"></label>
+    <label class="f">Material $ per ${esc(b.u)} (before waste)<input type="number" step="any" min="0" data-cxf="m" value="${esc(ovSet(c.m)?c.m:+bm.toFixed(4))}"></label></div>`,
+    `<button class="btn" type="button" data-act="resetcancel">Cancel</button>${cxGet(kind,id,g)?`<button class="btn" type="button" data-act="cxreset" data-kind="${kind}" data-item="${esc(id)}" data-g="${esc(g)}">Back to price book</button>`:""}<button class="btn primary" type="button" data-act="cxsave" data-kind="${kind}" data-item="${esc(id)}" data-g="${esc(g)}">Save for this room</button>`);
+}
+function cxSave(kind,id,g){
+  const M=document.getElementById("pbModal"); if(!M) return; const v=k=>{ const e=M.querySelector(`[data-cxf="${k}"]`); return e?e.value:""; };
+  const b=cxBase(kind,id,g), bm=cxMat(b), o={};
+  const d=v("d").trim(); if(d&&d!==b.d) o.d=d;
+  const h=v("h"); if(h!==""&&Math.abs(+h-(+b.h||0))>1e-7) o.h=+h;
+  const m=v("m"); if(m!==""&&Math.abs(+m-bm)>0.00005) o.m=+m;
+  cxSet(kind,id,g,Object.keys(o).length?o:null); M.remove(); touch(); render();
+  toast(Object.keys(o).length?"Customized for this room":"No changes - using your price book");
+}
+function cxBookOpen(kind,id,g){
+  const b=cxBase(kind,id,g); if(!b) return; const c=cxGet(kind,id,g)||{}; document.getElementById("pbModal")?.remove();
+  const h=ovSet(c.h)?+c.h:+b.h||0, m=ovSet(c.m)?+c.m:cxMat(b);
+  const r=JOB.rooms[ROOM_IX], sl=kind==="i"?r.sel[id]:null;
+  wzOpen({g:b.g||"CST", s:"Custom", q:sl&&sl.on&&+sl.q>0?sl.q:"", room:true, d:(ovSet(c.d)?c.d:b.d)+" (my version)", u:b.u});
+  if(kind==="i"&&sl&&sl.on) WZ.replaceId=id;
+  WZ.it.h=String(+h.toFixed(5)); if(b.r){ WZ.it.who=b.r; }
+  if(b.allow&&!ovSet(c.m)){ WZ.mat.mode="allow"; WZ.mat.lo=b.allow[0]; WZ.mat.hi=b.allow[1]; } else { WZ.mat.mode="none"; WZ.mat.m=String(+m.toFixed(4)); }
+  wzRender();
+}
+
 const ROUND_NOTE = "Every line is built from real store products; this list adds them up across the job and orders whole packages - and that rounding is already in the line prices, so this list matches the estimate. Material quantities are priced in whole purchasable units (full gallons, sheets, boxes). Finishes marked as a separate selection are ordered and rounded on their own.";
 function materialsHTML(job){
   const t=totals(job), mo=t.mo, s=job.settings;
@@ -3120,6 +3190,7 @@ function roomLines(r,job,ctx){
     const q0 = +sel.q>0 ? +sel.q : (it.fill ? fillQty(r,it.fill) : 0);
     if(!(q0>0)) continue;
     if(it.trig) continue;   // priced step by step under Finishes
+    if(sel.cx) it=applyCx(it,sel.cx);   // customized for this room only
     if(sel.pr) it={...it,_pr:sel.pr};
     const sp=splitAccents(sel,q0), af=!(+sel.q>0);
     if(sp.main>0) out.push({item:it, g:it.g, s:it.s, desc:it.d, u:it.u, v:selName(r,sel), autoFill:af, ...lineCalc(sp.main,it,s,d)});
@@ -3424,13 +3495,13 @@ function itemRow(r,it,dims,t,ix){
     return `<tr class="${s.on?"on":""}">
     <td class="cb"><input type="checkbox" id="cb_${r.id}_${it.id}" data-item="${it.id}" ${s.on?"checked":""} aria-label="${esc(it.d)}"></td>
     <td class="d"><label for="cb_${r.id}_${it.id}">${esc(it.d)}</label><small>Priced step by step under <b>Finishes - ${esc(FIN_GROUPS[g].label)}</b> below (prep, primer, coats, product &amp; method)</small>${netTxt}${ov}</td>
-    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}" value="${esc(s.q)}" placeholder="${it.fill&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
+    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(s.q)}" placeholder="${it.fill&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
     <td class="u">${unitCell(it.u)}</td><td colspan="4" class="hint" style="font-size:12px;text-align:right">${s.on&&gt?"all steps for this surface type →":""}</td>
     <td class="t num" data-tot="${it.id}">${s.on&&gt?money(gt):""}</td></tr>`; }
   return `<tr class="${s.on?"on":""}">
     <td class="cb"><input type="checkbox" id="cb_${r.id}_${it.id}" data-item="${it.id}" ${s.on?"checked":""} aria-label="${esc(it.d)}"></td>
-    <td class="d"><label for="cb_${r.id}_${it.id}">${esc(it.d)}</label>${it.n?`<small>${esc(it.n)}</small>`:""}${insTxt}${allowTxt}${fixTxt}${netTxt}${ov}${s.on&&TEX_ITEMS[it.id]?texSelect(it.id,s.tx):""}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products (hover to see)</small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
-    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}" value="${esc(isAuto&&s.auto?"":s.q)}" placeholder="${isAuto?"auto":it.ia&&insAuto(it,r)>0?Math.round(insAuto(it,r))+" auto":it.fill&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
+    <td class="d"><label for="cb_${r.id}_${it.id}">${esc(s.cx&&ovSet(s.cx.d)?s.cx.d:it.d)}</label>${it.ia?"":cxBtn("i",it.id,"")}${cxTag(s.cx,it)}${it.n?`<small>${esc(it.n)}</small>`:""}${insTxt}${allowTxt}${fixTxt}${netTxt}${ov}${s.on&&TEX_ITEMS[it.id]?texSelect(it.id,s.tx):""}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products (hover to see)</small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
+    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(isAuto&&s.auto?"":s.q)}" placeholder="${isAuto?"auto":it.ia&&insAuto(it,r)>0?Math.round(insAuto(it,r))+" auto":it.fill&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
     <td class="u">${unitCell(it.u)}</td>
     <td class="df">${diffSelect(`df_${r.id}_${it.id}`, d, `data-diff="${it.id}" aria-label="Difficulty"`)}</td>
     <td class="hr num" data-hrs="${it.id}" title="Estimated hours">${sumH?hfmt(sumH)+" h":""}</td>
@@ -3511,7 +3582,7 @@ function protBlock(r,t,ix){
         else if(k){ const kept=tr.lines.find(l=>l.prot&&PROT_SHARE[l.item.id]===k); if(kept) why=`Counted once - already in ${esc(PROT[kept.prot].label)} protection (${money(kept.rcv)})`; }
         if(!why && !(+(st.q!==undefined&&st.q!==""?st.q:auto)>0)) why="No quantity - type one to include it"; }
       return `<tr class="${on&&line?"on":""}"><td class="cb"><input type="checkbox" id="ps_${r.id}_${it.id}" data-pstep="${it.id}" data-g="${p}" ${on?"checked":""} ${cfg.off?"disabled":""} aria-label="${esc(it.d)}"></td>
-        <td class="d"><label for="ps_${r.id}_${it.id}">${esc(it.d)}</label><small>${it.s} · quantity from ${PQ_TEXT[it.pq]||it.pq}</small></td>
+        <td class="d"><label for="ps_${r.id}_${it.id}">${esc(st.cx&&ovSet(st.cx.d)?st.cx.d:it.d)}</label>${cxBtn("p",it.id,p)}${cxTag(st.cx,it)}<small>${it.s} · quantity from ${PQ_TEXT[it.pq]||it.pq}</small></td>
         <td class="q"><input type="number" step="any" min="0" id="pq_${r.id}_${it.id}" data-pq="${it.id}" data-g="${p}" value="${st.q!==undefined?esc(st.q):""}" placeholder="${+(+auto).toFixed(1)}" aria-label="Quantity (blank = automatic)"></td>
         <td class="u">${unitCell(it.u)}</td>
         <td class="hr num" data-phrs="${it.id}">${line&&line.hrs?hfmt(line.hrs)+" h":""}</td>
@@ -3548,7 +3619,7 @@ function finBlock(r,t,ix){
       const line=tr.lines.find(l=>l.fin===g&&l.item.id===it.id);
       const fi=finItem(it,cfg,G,S);
       return `<tr class="${on?"on":""}"><td class="cb"><input type="checkbox" id="fs_${r.id}_${it.id}" data-fstep="${it.id}" data-g="${g}" ${on?"checked":""} ${cfg.off?"disabled":""} aria-label="${esc(it.d)}"></td>
-        <td class="d"><label for="fs_${r.id}_${it.id}">${esc(fi.d)}</label>${it.n?`<small>${esc(it.n)}</small>`:""}</td>
+        <td class="d"><label for="fs_${r.id}_${it.id}">${esc(st.cx&&ovSet(st.cx.d)?st.cx.d:fi.d)}</label>${cxBtn("f",it.id,g)}${cxTag(st.cx,fi)}${it.n?`<small>${esc(it.n)}</small>`:""}</td>
         <td class="q"><input type="number" step="any" min="0" id="fq_${r.id}_${it.id}" data-fq="${it.id}" data-g="${g}" value="${st.q!==undefined?esc(st.q):""}" placeholder="${+(+auto).toFixed(1)}" aria-label="Quantity (blank = automatic)"></td>
         <td class="u">${unitCell(it.u)}</td>
         <td class="hr num" data-fhrs="${it.id}">${line&&line.hrs?hfmt(line.hrs)+" h":""}</td>
@@ -3618,6 +3689,7 @@ function viewRooms(){
           <label class="f" for="dop">Door &amp; window openings<input id="dop" type="number" step="1" min="0" data-dim="open" value="${esc(r.open)}" placeholder="${protMeasures(r,JOB,tr.lines.filter(l=>!l.prot)).open} (auto)"></label>
           <div class="dimout num" id="dimout">${dimText(d)}</div>
         </div>
+        ${JOB.rooms.length>1?`<div class="row copyrow"><label class="f" for="copyFrom" style="max-width:340px">Copy selections from another room<select id="copyFrom" data-copyfrom="1"><option value="">- pick a room to copy -</option>${JOB.rooms.map((x,i)=>i===ROOM_IX?"":`<option value="${i}">${esc(x.name||"Room "+(i+1))}</option>`).join("")}</select></label><span class="hint" style="align-self:end">Copies every checked item and option into this room. This room keeps its name and measurements.</span></div>`:""}
         <details ${d.over?"open":""}><summary class="hint" style="cursor:pointer">Room not a rectangle? Enter the actual measurements here (these replace length × width)</summary>
           <div class="dims" style="margin-top:8px">
             <label class="f" for="dfo">Floor (SF)<input id="dfo" type="number" step="any" min="0" data-dim="fo" value="${esc(r.fo)}" placeholder="${d.rect?qfmt(+r.l*+r.w):""}"></label>
@@ -3929,6 +4001,12 @@ document.addEventListener("click", async e=>{
   else if(a==="printcontract"){ printEstimate("contract"); }
   else if(a==="dlcontract"){ downloadDoc("contract"); }
   else if(a==="lnedit"){ lnEditOpen(b.dataset.lk); }
+  else if(a==="cx"){ cxChoose(b.dataset.kind,b.dataset.item,b.dataset.g||""); }
+  else if(a==="cxroom"){ cxRoomOpen(b.dataset.kind,b.dataset.item,b.dataset.g||""); }
+  else if(a==="cxbook"){ cxBookOpen(b.dataset.kind,b.dataset.item,b.dataset.g||""); }
+  else if(a==="cxsave"){ cxSave(b.dataset.kind,b.dataset.item,b.dataset.g||""); }
+  else if(a==="cxreset"){ cxSet(b.dataset.kind,b.dataset.item,b.dataset.g||"",null); document.getElementById("pbModal")?.remove(); touch(); render(); toast("Back to your price book for this room"); }
+  else if(a==="copyroom"){ document.getElementById("pbModal")?.remove(); copyRoom(+b.dataset.src); }
   else if(a==="viewclient"){ SHOW.client=!SHOW.client; render(); window.scrollTo(0,0); }
   else if(a==="lnsave"){ lnEditSave(b.dataset.lk); }
   else if(a==="lnreset"){ lnEditReset(b.dataset.lk); }
@@ -3986,7 +4064,7 @@ document.addEventListener("input", e=>{
   if(el.dataset.roomname){const r=JOB.rooms.find(x=>x.id===el.dataset.roomname); r.name=el.value; touch();
     if(VIEW==="rooms"){const btn=document.querySelector(`.roomnav button[data-ix="${ROOM_IX}"] span`); if(btn) btn.textContent=el.value||"Room "+(ROOM_IX+1);} return;}
   if(el.dataset.dim){JOB.rooms[ROOM_IX][el.dataset.dim]=el.value; touch(); softRefresh(); return;}
-  if(el.dataset.qty){const r=JOB.rooms[ROOM_IX]; const id=el.dataset.qty; const was=r.sel[id]||{};
+  if(el.dataset.qty){const r=JOB.rooms[ROOM_IX]; const id=el.dataset.qty; const was=r.sel[id]||{}; if(r.cpy&&r.cpy[id]){ delete r.cpy[id]; el.classList.remove("cpyq"); }
     if(AUTO[id]) r.sel[id] = el.value==="" ? {...was, on:!!was.on, q:"", auto:true} : {...was, on:+el.value>0, q:el.value, auto:false};
     else if(JOB.items.find(i=>i.id===id&&i.ia)){ r.sel[id]={...was, on: (el.value!==""&&+el.value>0) || !!was.on, q:el.value}; const w=document.getElementById("uc_"+id); if(w) w.style.display=+el.value>0?"none":""; }
     else if(itemFill(id)) r.sel[id]={...was, on: el.value!=="" ? +el.value>0 : !!was.on, q:el.value};
@@ -4090,6 +4168,11 @@ document.addEventListener("change", e=>{
   if(el.dataset.fstep){ const r=JOB.rooms[ROOM_IX]; r.fin=r.fin||{}; const c=r.fin[el.dataset.g]=r.fin[el.dataset.g]||{}; c.st=c.st||{}; const st=c.st[el.dataset.fstep]=c.st[el.dataset.fstep]||{};
     st.off=!el.checked; touch(); render(); return; }
   if(el.dataset.wz){ wzField(el,true); return; }
+  if(el.dataset.copyfrom){ const src=+el.value; el.value=""; if(!(src>=0)||src===ROOM_IX||!JOB.rooms[src]) return; const r=JOB.rooms[ROOM_IX], S=JOB.rooms[src];
+    const has=Object.values(r.sel||{}).some(x=>x&&x.on)||(r.custom||[]).length;
+    if(has) askModal(`Replace ${esc(r.name||"this room")}'s selections?`,`<p>${esc(r.name||"This room")} already has items checked. They'll be replaced with everything checked in <b>${esc(S.name||"the other room")}</b>. ${esc(r.name||"This room")} keeps its name and measurements.</p>`,
+      `<button class="btn" type="button" data-act="resetcancel">Cancel</button><button class="btn primary" type="button" data-act="copyroom" data-src="${src}">Replace</button>`);
+    else copyRoom(src); return; }
   if((el.dataset.alo||el.dataset.ahi) && VIEW==="rooms"){ const ae=document.activeElement, aid=ae&&ae.id; render(); if(aid&&aid!==el.id){ const x=document.getElementById(aid); if(x) x.focus(); } return; }
   if(el.dataset.pay){ const P=payData(); const [i,k]=el.dataset.pay.split(":"); if(k==="on") P.on=el.checked; else if(P.rows[+i]) P.rows[+i][k]=el.value; touch(); render(); return; }
   if(el.dataset.fs && el.dataset.fk==="nomk"){ JOB.fs=JOB.fs||{}; const e=JOB.fs[el.dataset.fs]=JOB.fs[el.dataset.fs]||{}; e.nomk=el.checked; touch(); render(); return; }
