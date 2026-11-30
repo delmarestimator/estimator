@@ -296,6 +296,10 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 .rp .kroom{margin:6px 0 8px;break-inside:avoid-page}.rp .kroom h3{font-size:12px;margin:8px 0 2px;color:#173a57}
 .rp .kcat{margin:2px 0 2px 8px}.rp .kcat b{font-size:10.5px}.rp .kcat ul,.rp .kexcl{margin:2px 0 4px 18px;padding:0}.rp .kcat li,.rp .kexcl li{margin:1px 0}
 .rp .cq{color:#5a6470;font-size:9px}
+.rp .crooms{font-size:9px;color:#5a6470;margin-top:1px}.rp .crooms span{margin-right:12px;white-space:nowrap}
+.rp .krooms{font-size:9px;color:#5a6470;margin:0 0 2px}
+.rp.contract .kcat{margin:6px 0 8px;break-inside:avoid-page}.rp.contract .kcat h3{font-size:11.5px;margin:8px 0 2px;color:#173a57}
+.rp.contract .kcat ul{margin:2px 0 4px 18px}.rp.contract .kcat li{margin:3px 0}
 .rp .kprice{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;border:2px solid #173a57;border-radius:6px;padding:10px 14px;margin:14px 0;background:#f3f6f9}
 .rp .kprice span{font-size:14px;font-weight:bold;color:#173a57}.rp .kprice b{font-size:20px;color:#173a57}.rp .kprice small{flex-basis:100%;color:#444;margin-top:4px}
 .initials{display:none}
@@ -397,7 +401,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261129-185558";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261129-192732";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -2923,29 +2927,68 @@ function docHead(job,title,sub){
 }
 const ALLOW_NOTE="Items marked as an allowance have not been selected yet. The ranges shown are historic price ranges for similar materials - they are not contract amounts and are not included in the price. When each material is selected, a written change order will set its contract amount.";
 // the estimate the client gets: work and prices only
+// lines grouped by task across all rooms (same work in several rooms = one task), for the client copy & contract
+function shortStep(d){ return String(d||"").split(" - ")[0].replace(/\s*\(.*?\)\s*/g," ").replace(/\s+/g," ").trim(); }
+function taskGroups(t){
+  const tasks=new Map(), order=[];
+  const add=(key,cat,label,l,room,kind)=>{ let T=tasks.get(key);
+    if(!T){ T={key,cat,label,kind,lines:[],rooms:new Map(),qty:0,u:l.u,sameU:true,total:0,lo:0,hi:0,steps:[]}; tasks.set(key,T); order.push(key); }
+    T.lines.push(l); T.total=r2(T.total+l.crcv); if(l.u!==T.u) T.sameU=false; T.qty=r2(T.qty+(+l.cq||0));
+    const rm=T.rooms.get(room.id)||{name:room.name||"Room",qty:0,crcv:0,lines:[]}; rm.qty=r2(rm.qty+(+l.cq||0)); rm.crcv=r2(rm.crcv+l.crcv); rm.lines.push(l); T.rooms.set(room.id,rm);
+    if(l.allow){ T.lo+=l.allow.lo; T.hi+=l.allow.hi; }
+    if(kind!=="line"){ const st=shortStep(l.cdesc); if(st&&!T.steps.includes(st)) T.steps.push(st); } };
+  for(const x of t.rooms) for(const l of x.lines){
+    const edited=!!(l.ovr&&ovSet(l.ovr.d));
+    if(!edited&&(l.prot||l.s==="Protection")){ add("prot","~GEN","Protection, dust control & cleanup throughout",l,x.room,"prot"); continue; }
+    if(!edited&&l.fin){ const G=FIN_GROUPS[l.fin]; add("fin:"+l.fin+"|"+(l.accent?l.v:""),"PNT",(G?G.label:l.s||"Finish")+(l.accent?` - accent: ${l.v}`:""),l,x.room,"fin"); continue; }
+    if(!edited&&l.s==="Prep"){ add("prep:"+l.g,l.g,"Prep",l,x.room,"prep"); continue; }
+    if(!edited&&(l.s==="Demo"||l.s==="Removal")){ add("demo:"+l.g,l.g,"Remove existing",l,x.room,"demo"); continue; }
+    add("ln:"+((l.item&&l.item.id)||"")+"|"+l.cdesc+"|"+(l.v||""),l.g,l.cdesc,l,x.room,"line");
+  }
+  const rank={demo:0,prep:1,line:2,fin:3,prot:4}, all=order.map(k=>tasks.get(k));
+  const codes=CATS.map(c=>c.c).concat(["SUB","CUS"]); for(const T of all) if(!codes.includes(T.cat)&&T.cat!=="~GEN") codes.push(T.cat); codes.push("~GEN");
+  return codes.map(c=>{ const ts=all.filter(T=>T.cat===c).sort((a,b)=>rank[a.kind]-rank[b.kind]); return ts.length?{c,label:c==="~GEN"?"General":catLabel(c),tasks:ts,total:r2(ts.reduce((a,T)=>a+T.total,0))}:null; }).filter(Boolean);
+}
+function taskLabel(T){ const x=taskLabel0(T); return x.charAt(0).toUpperCase()+x.slice(1); }
+function taskLabel0(T){
+  const list=T.steps.map((x,i)=>i?x.toLowerCase():x.toLowerCase()).join(", ");
+  if(T.kind==="prep") return `Prep - ${list}`;
+  if(T.kind==="demo") return `Remove existing ${list}`;
+  if(T.kind==="fin") return `${T.label.replace(/^Finish - /,"")} - ${list}`;
+  return T.label;
+}
+function taskSel(T,job){ const l=T.lines[0]; const fse=l&&l.fam&&(job.fs||{})[l.fam.key]; const p=[]; if(l&&l.v&&!l.accent) p.push(l.v); if(fse&&(fse.color||fse.product)) p.push([fse.color,fse.product,fse.sheen].filter(Boolean).join(" · ")); return p.join(" · "); }
+// unselected allowances: one line per item (a separate selection gets its own line), totals across rooms
+function allowGroups(t){ const m=new Map();
+  for(const x of t.rooms) for(const l of x.lines) if(l.allow){ const k=allowName(l.item)+"|"+(l.v||"");
+    const g=m.get(k)||{name:allowName(l.item),v:l.v||"",qty:0,u:l.u,lo:0,hi:0}; g.qty=r2(g.qty+l.qty); g.lo+=l.allow.lo; g.hi+=l.allow.hi; m.set(k,g); }
+  return [...m.values()]; }
+function allowTable(t,title){ const A=allowGroups(t); if(!A.length) return "";
+  return `<div class="recap"><h2>${title}</h2><table class="ktab"><tbody><tr><th class="l">Item</th><th>Qty</th><th>Historic range</th></tr>
+    ${A.map(g=>`<tr><td class="desc">${esc(g.name)}${g.v?` (${esc(g.v)})`:""}</td><td>${qfmt(g.qty)} ${esc(g.u)}</td><td>${money0(g.lo)} - ${money0(g.hi)}</td></tr>`).join("")}</tbody></table><p class="cnote">${ALLOW_NOTE}</p></div>`; }
+// the estimate the client gets: work and prices only, by task
 function clientReportHTML(job,opts={}){
-  const t=totals(job), s=job.settings;
-  const eb=lk=>opts.edit?` <button class="lnedit" type="button" data-act="lnedit" data-lk="${esc(lk)}" title="Edit this line">✎</button>`:"";
-  const lineRow=l=>{ const fse=l.fam&&(job.fs||{})[l.fam.key]; const sel=fse&&(fse.color||fse.product)?` <span class="csel">${esc([fse.color,fse.product,fse.sheen].filter(Boolean).join(" · "))}</span>`:"";
-    const alw=l.allow?`<div class="callow">Plus material allowance (not included): ${money0(l.allow.lo)} - ${money0(l.allow.hi)}</div>`:"";
-    return `<tr class="line${l.ovr?" ced":""}"><td class="desc">${esc(l.cdesc)}${l.v?` <span class="csel">${esc(l.v)}</span>`:""}${sel}${eb(l.lk)}${alw}</td><td>${qfmt(l.cq)} ${esc(l.u)}</td><td>${l.cnc?"":qfmt(l.cunit)}</td><td>${l.cnc?"No charge":qfmt(l.crcv)}</td></tr>`; };
-  const rooms=t.rooms.filter(x=>x.lines.length).map(x=>{
-    const groups=groupLines(x.lines).map(G=>{ const ls=G.subs.flatMap(S=>S.lines); const gt=r2(ls.reduce((a,l)=>a+l.crcv,0));
-      return `<tr class="catrow"><td class="desc">${esc(G.label)}</td><td></td><td></td><td>${money(gt)}</td></tr>${G.subs.map(S=>`${S.s&&G.subs.length>1?`<tr class="subrow"><td class="desc" colspan="4">${esc(S.s)}</td></tr>`:""}${S.lines.map(lineRow).join("")}`).join("")}`; }).join("");
-    return `<div class="room"><div class="rhead"><b>${esc(x.room.name||"Room")}</b></div>
-      <table class="ctab"><colgroup><col><col style="width:13%"><col style="width:13%"><col style="width:14%"></colgroup><thead><tr><th class="l">Description</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead><tbody>${groups}
-      <tr class="rtot"><td class="desc">${esc(x.room.name||"Room")} total</td><td></td><td></td><td>${money(x.crcv)}</td></tr></tbody></table>${x.room.notes?`<div class="rnote">${esc(x.room.notes)}</div>`:""}</div>`; }).join("");
+  const t=totals(job);
+  const eb=lk=>opts.edit?` <button class="lnedit" type="button" data-act="lnedit" data-lk="${esc(lk)}" title="Edit this room's line">✎</button>`:"";
+  const cats=taskGroups(t);
+  const body=cats.map(C=>{ const rows=C.tasks.map(T=>{
+      const one=T.kind==="line", nc=T.lines.every(l=>l.cnc), sel=taskSel(T,job);
+      const rooms=[...T.rooms.values()].map(rm=>{ const single=rm.lines.length===1?rm.lines[0]:null;
+        return `<span>${esc(rm.name)}${one&&T.sameU?` - ${qfmt(rm.qty)} ${esc(T.u)}`:""} · ${single&&single.cnc?"no charge":money(rm.crcv)}${single?eb(single.lk):""}</span>`; }).join("");
+      const ed=T.lines.some(l=>l.ovr);
+      return `<tr class="line${ed?" ced":""}"><td class="desc"><b>${esc(taskLabel(T))}</b>${sel?` <span class="csel">${esc(sel)}</span>`:""}<div class="crooms">${rooms}</div>${T.hi>0?`<div class="callow">Plus material allowance (not included): ${money0(T.lo)} - ${money0(T.hi)}</div>`:""}</td>
+        <td>${one&&T.sameU?`${qfmt(T.qty)} ${esc(T.u)}`:""}</td><td>${one&&T.sameU&&T.qty>0&&!nc?qfmt(r2(T.total/T.qty)):""}</td><td>${nc?"No charge":qfmt(T.total)}</td></tr>`; }).join("");
+    return `<tr class="catrow"><td class="desc">${esc(C.label)}</td><td></td><td></td><td>${money(C.total)}</td></tr>${rows}`; }).join("");
   const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
-  const site=t.site>0||t.siteBase>0||so?`<div class="room"><table class="ctab"><colgroup><col><col style="width:13%"><col style="width:13%"><col style="width:14%"></colgroup><tbody><tr class="line${so?" ced":""}"><td class="desc">${esc(siteD)}${eb("__site")}</td><td></td><td></td><td>${so&&so.nc?"No charge":money(t.site)}</td></tr></tbody></table></div>`:"";
-  const allowLines=t.rooms.flatMap(x=>x.lines.filter(l=>l.allow).map(l=>({room:x.room.name,l})));
+  const site=t.site>0||t.siteBase>0||so?`<tr class="line${so?" ced":""}"><td class="desc"><b>${esc(siteD)}</b>${eb("__site")}</td><td></td><td></td><td>${so&&so.nc?"No charge":qfmt(t.site)}</td></tr>`:"";
   const D=t.disc;
   return `<div class="rp client">${docHead(job,"ESTIMATE")}
-    ${rooms||`<p>No line items yet.</p>`}${site}
+    ${body||site?`<table class="ctab"><colgroup><col><col style="width:13%"><col style="width:13%"><col style="width:14%"></colgroup><thead><tr><th class="l">Work</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead><tbody>${body}${site}</tbody></table>`:`<p>No line items yet.</p>`}
     <div class="ctot"><table><tbody>
       ${D&&D.total?`<tr><td class="desc">Subtotal</td><td>${money(t.rcv+D.total)}</td></tr><tr><td class="desc" colspan="2"><b>${esc(D.note||"Special pricing")}</b></td></tr>${D.lab?`<tr><td class="desc">Labor discount (${dealDesc(D.labT,D.labV)})</td><td>−${money(D.lab)}</td></tr>`:""}${D.mat?`<tr><td class="desc">Material discount (${dealDesc(D.matT,D.matV)})</td><td>−${money(D.mat)}</td></tr>`:""}`:""}
       <tr class="tot"><td class="desc">Estimate total</td><td>${money(t.rcv)}</td></tr></tbody></table></div>
-    ${allowLines.length?`<div class="recap"><h2>Material allowances - not included in the total</h2><table><tbody><tr><th class="l">Item</th><th>Qty</th><th>Historic range</th></tr>
-      ${allowLines.map(({room,l})=>`<tr><td class="desc">${esc(room||"Room")} - ${esc(allowName(l.item))}${l.v?` (${esc(l.v)})`:""}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${money0(l.allow.lo)} - ${money0(l.allow.hi)}</td></tr>`).join("")}</tbody></table><p class="cnote">${ALLOW_NOTE}</p></div>`:""}
+    ${allowTable(t,"Material allowances - not included in the total")}
+    ${t.rooms.filter(x=>x.room.notes).map(x=>`<div class="rnote"><b>${esc(x.room.name||"Room")}:</b> ${esc(x.room.notes)}</div>`).join("")}
     ${job.job.notes?`<div class="rnote">${esc(job.job.notes)}</div>`:""}
   </div>`;
 }
@@ -2957,20 +3000,17 @@ function exclDefault(){ const v=exclText(); JOB.settings.excl=v; ensureDefs(); D
 function payData(){ JOB.job.pay=JOB.job.pay||{on:false,rows:[{d:"Deposit at signing",v:"30%"},{d:"Progress payment at rough-in / midpoint",v:"40%"},{d:"Final payment at completion",v:"30%"}]}; return JOB.job.pay; }
 function payAmt(v,total){ v=String(v||"").trim(); if(!v) return 0; if(/%$/.test(v)) return r2(total*(parseFloat(v)||0)/100); return r2(parseFloat(v.replace(/[$,]/g,""))||0); }
 function contractScope(t,job){
-  return t.rooms.filter(x=>x.lines.length).map(x=>{
-    const groups=groupLines(x.lines).map(G=>{ const items=[]; const seen=new Set();
-      for(const S of G.subs) for(const l of S.lines){
-        if((l.fin||l.prot) && !l.ovr){ const k="s:"+(S.s||""); if(seen.has(k)) continue; seen.add(k);
-          const steps=[...new Set(S.lines.filter(x=>(x.fin||x.prot)&&!x.ovr).map(x=>x.cdesc.split(" - ")[0].replace(/\s*\(.*?\)\s*/g," ").trim()))];
-          items.push(`${esc(S.s||"Prep")}: ${esc(steps.join("; ").toLowerCase().replace(/^./,c=>c))}`); continue; }
-        const fse=l.fam&&(job.fs||{})[l.fam.key]; const sel=fse&&(fse.color||fse.product)?` - ${esc([fse.color,fse.product].filter(Boolean).join(", "))}`:"";
-        items.push(`${esc(l.cdesc)}${l.v?` (${esc(l.v)})`:""}${sel} <span class="cq">(${qfmt(l.cq)} ${esc(l.u)})</span>${l.cnc?` <b>- no charge</b>`:""}${l.allow?` <i>- material by allowance, see below</i>`:""}`); }
-      return `<div class="kcat"><b>${esc(G.label)}</b><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`; }).join("");
-    return `<div class="kroom"><h3>${esc(x.room.name||"Room")}</h3>${groups}</div>`; }).join("");
+  const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
+  const cats=taskGroups(t);
+  if((t.site>0||so) && !cats.some(C=>C.c==="~GEN")) cats.push({c:"~GEN",label:"General",tasks:[]});
+  return cats.map(C=>{ const items=C.tasks.map(T=>{ const one=T.kind==="line", nc=T.lines.every(l=>l.cnc), sel=taskSel(T,job);
+      return `<li><b>${esc(taskLabel(T))}</b>${one&&T.sameU?` <span class="cq">(${qfmt(T.qty)} ${esc(T.u)})</span>`:""}${sel?` - ${esc(sel)}`:""}${T.hi>0?` <i>- material by allowance</i>`:""}${nc?` <b>- no charge</b>`:""}<div class="krooms">${[...T.rooms.values()].map(rm=>esc(rm.name)).join(", ")}</div></li>`; });
+    if(C.c==="~GEN"&&(t.site>0||so)) items.push(`<li><b>${esc(siteD)}</b>${so&&so.nc?" <b>- no charge</b>":""}</li>`);
+    return `<div class="kcat"><h3>${esc(C.label)}</h3><ul>${items.join("")}</ul></div>`; }).join("");
 }
 function contractHTML(job){
   const t=totals(job);
-  const allowLines=t.rooms.flatMap(x=>x.lines.filter(l=>l.allow).map(l=>({room:x.room.name,l})));
+  const allowLines=allowGroups(t);
   const P=job.job.pay&&job.job.pay.on?job.job.pay:null;
   const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
   const excl=exclText().split(/\n+/).map(x=>x.trim()).filter(Boolean);
@@ -2978,11 +3018,9 @@ function contractHTML(job){
   return `<div class="rp contract">${docHead(job,"PROPOSED CONTRACT","Exhibit A - Scope of Work &amp; Contract Price")}
     <h2 class="kh">Scope of work</h2>
     ${contractScope(t,job)||`<p>No work listed yet.</p>`}
-    ${t.site>0||so?`<div class="kroom"><h3>General</h3><div class="kcat"><ul><li>${esc(siteD)}${so&&so.nc?" <b>- no charge</b>":""}</li></ul></div></div>`:""}
     <div class="kprice"><span>Contract price</span><b>${money(t.rcv)}</b>
       <small>Includes all labor, materials, subcontractors, setup and cleanup listed above${t.disc&&t.disc.total?`, after ${esc(t.disc.note||"special pricing")} (${money(t.disc.total)} off)`:""}.${allowLines.length?` <strong>Does not include</strong> the material allowances below.`:""}</small></div>
-    ${allowLines.length?`<h2 class="kh">Material allowances - not yet selected</h2><table class="ktab"><tbody><tr><th class="l">Item</th><th>Qty</th><th>Historic range</th></tr>
-      ${allowLines.map(({room,l})=>`<tr><td class="desc">${esc(room||"Room")} - ${esc(allowName(l.item))}${l.v?` (${esc(l.v)})`:""}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${money0(l.allow.lo)} - ${money0(l.allow.hi)}</td></tr>`).join("")}</tbody></table><p class="cnote">${ALLOW_NOTE}</p>`:""}
+    ${allowLines.length?`<h2 class="kh">Material allowances - not yet selected</h2>${allowTable(t,"").replace(/<h2><\/h2>/,"")}`:""}
     ${P&&P.rows.length?`<h2 class="kh">Payment schedule</h2><table class="ktab"><tbody>${P.rows.map(r=>`<tr><td class="desc">${esc(r.d)}</td><td>${/%$/.test(String(r.v||"").trim())?esc(r.v):""}</td><td>${money(payAmt(r.v,t.rcv))}</td></tr>`).join("")}</tbody></table>`:""}
     ${excl.length?`<h2 class="kh">Not included</h2><ul class="kexcl">${excl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
     ${fsHas?finishScheduleReport(job,t):""}
