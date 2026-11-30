@@ -85,6 +85,15 @@ textarea{min-height:64px;resize:vertical}
 @media (max-width:600px){.dims{grid-template-columns:repeat(3,1fr)}}
 .dimout{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .dimout b{color:var(--ink)}
+.roomdesc{display:grid;grid-template-columns:minmax(430px,1.6fr) minmax(320px,1.2fr) minmax(220px,0.8fr);gap:10px}
+@media (max-width:1100px){.roomdesc{grid-template-columns:1fr 1fr}.roomdesc .opbox:first-child{grid-column:1/-1}}
+@media (max-width:700px){.roomdesc{grid-template-columns:1fr}}
+.opbox{border:1px solid var(--line,#dde3ea);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.oph{font-weight:600;font-size:13px}.oph small{font-weight:400;color:var(--muted)}
+.oprow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px}
+.oprow select{width:auto;font-size:12.5px;padding:3px 6px}.oprow input.opn{width:52px}.opc input{width:58px}
+.opco{display:inline-flex;gap:3px;align-items:center;font-size:12px;color:var(--muted)}
+.elgrid{display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:8px;width:100%}.elgrid input{width:100%}
 .group{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 .group > h3{display:flex;justify-content:space-between;color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
 .items{width:100%;border-collapse:collapse}
@@ -109,7 +118,7 @@ textarea{min-height:64px;resize:vertical}
 .pb td{border-bottom:1px solid var(--line);padding:4px 6px}
 .pb input{padding:4px 6px;text-align:right;font-family:var(--font-num);width:74px}
 .pb.matcat input,.pb.ins input{width:96px}
-.pb:not(.matcat):not(.ins) input{width:56px;padding:4px 3px}
+.pb:not(.matcat):not(.ins) input{width:86px;min-width:86px;padding:4px 5px}
 .pb:not(.matcat):not(.ins) td:first-child{min-width:150px}
 .pb:not(.matcat):not(.ins) thead th{white-space:normal}
 .pb:not(.matcat):not(.ins) td{padding:4px 4px}
@@ -159,6 +168,9 @@ tr.cgh{cursor:pointer}
 .mbg{position:fixed;inset:0;background:rgba(10,25,40,.45);display:flex;align-items:center;justify-content:center;z-index:999;padding:16px}
 .mbox{background:#fff;border-radius:12px;max-width:520px;width:100%;padding:20px 22px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
 .btn.danger{background:#b3261e;border-color:#b3261e;color:#fff}
+tr.subhr.phase td{background:#f1f5f9;font-weight:600;color:#33475b}
+tr.subhr.phase td>span{display:inline-block;min-width:60px;margin-right:10px}
+.phc{display:inline-flex!important;gap:6px;font-size:12.5px;font-weight:400;margin-right:12px;align-items:center;text-transform:none;letter-spacing:0}.phc .vz{display:inline-flex;gap:6px;align-items:center}.phc .vz span{color:#64748b}.phc .vz select{max-width:none;width:auto}.phc select{width:auto;font-size:12.5px;padding:2px 6px}
 .cxtag{display:block;color:#2a6fb0;font-size:11.5px}
 input.cpyq{background:#fff1cc!important;border-color:#e0a84a!important}
 .copyrow{gap:10px;flex-wrap:wrap;align-items:end}
@@ -191,7 +203,7 @@ tr.oldrow td{background:#fff8ea}.oldtxt{color:#a3560c}
 .tgrp{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:6px 10px}
 .tgh{margin:4px 0;font-size:16px}.tsh{margin:4px 0 4px 10px;font-size:14px;color:#33475b}
 .tsub{margin:4px 0}
-.custtbl input[type=number]{width:72px}
+.custtbl input[type=number]{width:90px}
 .custtbl td.cdet{min-width:330px}
 .custtbl td.cdet input,.custtbl td.cdet select{text-align:left;font-family:inherit;width:auto}
 .custtbl td.cdet .cdesc{width:300px!important;max-width:100%}
@@ -405,7 +417,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261129-195239";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261129-205922";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -716,7 +728,7 @@ function newJob(defs){
   if(d && typeof bookUpgrade==="function" && bookUpgrade(d.items) && d===DEFS && typeof pbQueue==="function") pbQueue();
   if(d && d.settings && typeof fixExcl==="function" && d.settings.excl && fixExcl(d.settings.excl)!==d.settings.excl){ d.settings.excl=fixExcl(d.settings.excl); if(d===DEFS&&typeof pbQueue==="function") pbQueue(); }
   return {
-    id:newId("job"), created:Date.now(), updated:Date.now(), priceVer:PRICE_VER,
+    id:newId("job"), created:Date.now(), updated:Date.now(), priceVer:PRICE_VER, trim2:true,
     job:{type:"remodel",cond:"occ",client:"",address:"",city:"Beaverton, OR",claim:"",carrier:"",adjuster:"",loss:"",dateLoss:"",dateEst:today(),estName:""},
     company:clone(defs?.company||DEFAULT_COMPANY),
     settings:clone(d?.settings||DEFAULT_SETTINGS),
@@ -776,13 +788,67 @@ function roomDims(r){
   const floor = +r.fo>0 ? r2(+r.fo) : (rect ? r2(L*W) : 0);
   const ow = Math.max(0,+r.ow||0);   // open / missing wall in an open plan: no wall, no base - the floor is still there
   const perim = +r.po>0 ? r2(+r.po) : (rect ? r2(Math.max(0,2*(L+W)-ow)) : 0);
-  const wall  = +r.wo>0 ? r2(+r.wo) : r2(perim*H);
+  const op = roomOpen(r), gross = r2(perim*H);
+  const wall  = +r.wo>0 ? r2(+r.wo) : r2(Math.max(0, gross - (op.list ? op.dArea+op.wArea : 0)));   // door & window areas come off the walls
+  const base  = r2(Math.max(0, perim - (op.list ? op.dWidth : 0)));                                  // and door widths off the baseboard
   const over = +r.fo>0 || +r.po>0 || +r.wo>0;
-  return {floor, perim, wall, sy:r2(floor/9), rect, over, ow: !(+r.po>0)&&rect?ow:0, has: floor>0 || perim>0 || wall>0};
+  return {floor, perim, wall, gross, base, op, sy:r2(floor/9), rect, over, ow: !(+r.po>0)&&rect?ow:0, has: floor>0 || perim>0 || wall>0};
 }
+/* ---- doors & windows in the room: count, type and size ----
+   Door casing is counted on THIS room's side of each door. A door that is priced in the room on the other side
+   (a hall door, say) is marked "casing only" here, so the door itself isn't charged twice. */
+const DOOR_TYPES = {hinge:"Interior hinged", bifold:"Bifold / closet", slide:"Bypass slider", pocket:"Pocket", ext:"Exterior", patio:"Patio / French"};
+const DOOR_SIZES = [[24,80],[28,80],[30,80],[32,80],[36,80],[48,80],[60,80],[72,80],[96,80]];
+const WIN_SIZES  = [[24,24],[24,36],[36,36],[36,48],[36,60],[48,36],[48,48],[48,60],[60,48],[72,48],[96,48]];
+const ftin = i => { i=Math.round(+i||0); const f=Math.floor(i/12), n=i%12; return `${f}'${n?n+'"':''}`; };
+const sizeLab = (w,h) => `${ftin(w)} × ${ftin(h)}`;
+const ELE_FIELDS = [["elo","Outlets"],["els","Switches"],["elc","Ceiling lights"],["elw","Wall lights"]];
+function roomOpen(r){
+  const D=(Array.isArray(r.dr)?r.dr:[]).filter(x=>x&&+x.n>0), W=(Array.isArray(r.wn)?r.wn:[]).filter(x=>x&&+x.n>0);
+  const o={list:D.length+W.length>0, doors:0, own:0, byType:{}, wins:0, dArea:0, wArea:0, dWidth:0, trimLF:0, casingOnly:0};
+  for(const x of D){ const n=+x.n, w=+x.w||32, h=+x.h||80, t=DOOR_TYPES[x.t]?x.t:"hinge";
+    o.doors+=n; if(x.co) o.casingOnly+=n; else { o.own+=n; o.byType[t]=(o.byType[t]||0)+n; }
+    o.dArea+=n*w*h/144; o.dWidth+=n*w/12; o.trimLF+=n*(2*h+w)/12; }
+  for(const x of W){ const n=+x.n, w=+x.w||36, h=+x.h||48; o.wins+=n; o.wArea+=n*w*h/144; o.trimLF+=n*2*(w+h)/12; }
+  for(const k of ["dArea","wArea","dWidth","trimLF"]) o[k]=r2(o[k]);
+  return o;
+}
+function eleCounts(r){ const v=k=>Math.max(0,Math.round(+r[k]||0)); const o={out:v("elo"), sw:v("els"), ceil:v("elc"), wall:v("elw")}; o.any=ELE_FIELDS.some(([k])=>r[k]!==undefined&&r[k]!==""); o.dev=o.out+o.sw; o.lights=o.ceil+o.wall; return o; }
+// quantities that come straight from the room description (doors, windows, outlets...)
+const OPEN_FILL = {
+  base:{lab:"base", q:d=>d.base},
+  dcase:{lab:"doors", q:(d)=>d.op.doors}, downs:{lab:"doors", q:d=>d.op.own},
+  d_hinge:{lab:"doors", q:d=>d.op.byType.hinge||0}, d_bifold:{lab:"bifolds", q:d=>d.op.byType.bifold||0}, d_slide:{lab:"sliders", q:d=>d.op.byType.slide||0},
+  d_pocket:{lab:"pockets", q:d=>d.op.byType.pocket||0}, d_ext:{lab:"ext. doors", q:d=>d.op.byType.ext||0}, d_patio:{lab:"patio", q:d=>d.op.byType.patio||0},
+  d_paint:{lab:"doors", q:d=>d.op.own-(d.op.byType.patio||0)-(d.op.byType.slide||0)}, d_hw:{lab:"doors", q:d=>(d.op.byType.hinge||0)+(d.op.byType.ext||0)},
+  win:{lab:"windows", q:d=>d.op.wins},
+  dev:{lab:"outlets+sw.", q:(d,e)=>e.dev}, sw:{lab:"switches", q:(d,e)=>e.sw}, lights:{lab:"lights", q:(d,e)=>e.lights}
+};
 function dimText(d){
-  return d.has?`<span><b>${qfmt(d.floor)}</b> SF floor</span><span><b>${qfmt(d.perim)}</b> LF perimeter${d.ow?` (${qfmt(d.ow)} LF open)`:""}</span><span><b>${qfmt(d.wall)}</b> SF walls</span>${d.over?`<span>(using your entered measurements)</span>`:""}`:`<span>Optional: enter length and width to use the quick-fill buttons.</span>`;
+  const o=d.op&&d.op.list?d.op:null, net=o&&d.gross>d.wall;
+  return d.has?`<span><b>${qfmt(d.floor)}</b> SF floor</span><span><b>${qfmt(d.perim)}</b> LF perimeter${d.ow?` (${qfmt(d.ow)} LF open)`:""}</span><span><b>${qfmt(d.wall)}</b> SF walls${net?` (${qfmt(d.gross)} less ${qfmt(r2(d.gross-d.wall))} SF of doors &amp; windows)`:""}</span>${o&&d.base<d.perim?`<span><b>${qfmt(d.base)}</b> LF baseboard (less door widths)</span>`:""}${d.over?`<span>(using your entered measurements)</span>`:""}`:`<span>Optional: enter length and width to use the quick-fill buttons.</span>`;
 }
+// one line for the estimate: what the room's doors, windows & devices are
+function openText(r){ const o=roomOpen(r), E=eleCounts(r), p=[];
+  if(o.doors){ const t=Object.entries(o.byType).map(([k,n])=>`${n} ${DOOR_TYPES[k].toLowerCase()}`); p.push(`${plural(o.doors,"door")}${t.length?` (${t.join(", ")}${o.casingOnly?`, ${o.casingOnly} casing only - door priced in the next room`:""})`:o.casingOnly?" (casing only)":""} - door casing counted on this room's side`); }
+  if(o.wins) p.push(plural(o.wins,"window"));
+  if(o.list) p.push(`walls less ${qfmt(r2(o.dArea+o.wArea))} SF of openings, baseboard less ${qfmt(o.dWidth)} LF of door widths, cut-in & masking include ${qfmt(o.trimLF)} LF around door & window trim`);
+  if(E.any) p.push([E.out&&plural(E.out,"outlet"),E.sw&&`${E.sw} switch${E.sw>1?"es":""}`,E.ceil&&plural(E.ceil,"ceiling light"),E.wall&&plural(E.wall,"wall light")].filter(Boolean).join(", ")||"no outlets / switches / lights");
+  return p.join(" · "); }
+function roomDescHTML(r){
+  const row=(kind,x,i)=>{ const S=kind==="dr"?DOOR_SIZES:WIN_SIZES, v=`${+x.w}x${+x.h}`, pre=!x.cus&&S.some(([w,h])=>`${w}x${h}`===v);
+    return `<div class="oprow"><input type="number" min="0" step="1" data-opn="${kind}:${i}:n" value="${esc(x.n)}" aria-label="How many" class="opn">
+      ${kind==="dr"?`<select data-opn="dr:${i}:t" aria-label="Door type">${Object.entries(DOOR_TYPES).map(([k,l])=>`<option value="${k}" ${k===(x.t||"hinge")?"selected":""}>${esc(l)}</option>`).join("")}</select>`:""}
+      <select data-opn="${kind}:${i}:sz" aria-label="Size">${S.map(([w,h])=>`<option value="${w}x${h}" ${pre&&`${w}x${h}`===v?"selected":""}>${sizeLab(w,h)}${kind==="dr"&&w>=48&&h===80?" (double / wide)":""}</option>`).join("")}<option value="c" ${pre?"":"selected"}>Custom size…</option></select>
+      ${pre?"":`<span class="opc"><input type="number" min="0" step="any" data-opn="${kind}:${i}:w" value="${esc(x.w)}" aria-label="Width in inches"> × <input type="number" min="0" step="any" data-opn="${kind}:${i}:h" value="${esc(x.h)}" aria-label="Height in inches"> in</span>`}
+      ${kind==="dr"?`<label class="opco" title="The door itself is priced in the room on the other side - this room only gets its casing (and paint on this side)"><input type="checkbox" data-opn="dr:${i}:co" ${x.co?"checked":""}> casing only</label>`:""}
+      <button class="btn small" type="button" data-act="opndel" data-k="${kind}" data-i="${i}" aria-label="Remove">×</button></div>`; };
+  const dr=r.dr||[], wn=r.wn||[];
+  return `<div class="roomdesc">
+    <div class="opbox"><div class="oph">Doors <small>· casing is counted on this room's side</small></div>${dr.map((x,i)=>row("dr",x,i)).join("")||`<div class="hint" style="font-size:12px">None entered</div>`}<button class="btn small" type="button" data-act="opnadd" data-k="dr">+ Add door</button></div>
+    <div class="opbox"><div class="oph">Windows</div>${wn.map((x,i)=>row("wn",x,i)).join("")||`<div class="hint" style="font-size:12px">None entered</div>`}<button class="btn small" type="button" data-act="opnadd" data-k="wn">+ Add window</button></div>
+    <div class="opbox"><div class="oph">Electrical <small>· in this room</small></div><div class="elgrid">${ELE_FIELDS.map(([k,l])=>`<label class="f">${l}<input type="number" min="0" step="1" data-dim="${k}" value="${esc(r[k]??"")}" placeholder="0"></label>`).join("")}</div></div>
+  </div>`; }
 /* ---- automatic quantities for job-wide items ----
    Haul-off loads = debris volume (cubic feet per unit of work below, + 2 CF per room) / pickup load size, rounded up
    Final cleaning = floor SF of every room that has work (room measurements, else the largest flooring quantity)
@@ -1027,7 +1093,8 @@ function finCfg(r,g){
   const G=FIN_GROUPS[g], c=(r.fin&&r.fin[g])||{};
   const prods=finProdList(G);
   return {method:G.methods.includes(c.method)?c.method:G.methods[0], product:c.product||(prods[0]&&prods[0][0]), sheen:c.sheen||(G.sheens?G.sheens[G.sheenDef||0]:""),
-    coats: +c.coats>0?+c.coats:2, primer:c.primer||"", off:!!c.off, st:c.st||{}, vsep:!!c.vsep, v:c.v||"", acc:Array.isArray(c.acc)?c.acc:[]};
+    coats: +c.coats>0?+c.coats:2, primer:c.primer||"", off:!!c.off, st:c.st||{}, vsep:!!c.vsep, v:c.v||"", acc:Array.isArray(c.acc)?c.acc:[],
+    pmode: PRIME_PAINT.includes(g) ? (["none","spot","full"].includes(c.pmode)?c.pmode:primeDefault(g,null,c.st)) : ""};
 }
 function finSource(r,g){
   const G=FIN_GROUPS[g]; let q=0; const parts=[];
@@ -1037,11 +1104,13 @@ function finSource(r,g){
 function finAutoQty(step,src,r){
   if(step.fq==="src") return src;
   const d=roomDims(r);
-  if(step.fq==="cut")  return r2(d.perim>0 ? (d.wall>0 ? 2*d.perim*Math.min(1,src/d.wall) : Math.min(2*d.perim, src/2)) : src/4);   // share of the room's wall lines
+  if(step.fq==="cut")  return r2((d.perim>0 ? (d.wall>0 ? 2*d.perim*Math.min(1,src/d.wall) : Math.min(2*d.perim, src/2)) : src/4)
+    + (d.op&&d.op.list&&d.wall>0 ? d.op.trimLF*Math.min(1,src/d.wall) : 0));   // share of the room's wall lines, plus around door & window trim
   if(step.fq==="perim") return r2(d.perim>0 ? Math.min(d.perim, src/2) : Math.sqrt(src)*4);
   if(step.fq==="mask") return r2(d.perim>0 ? Math.min(1.25*d.perim, src/3) : src/6);
   return src;
 }
+function shortMat(k){ const M=MATS[k]; return M?M[0].split(/[(,]/)[0].trim():k; }
 function finItem(it,cfg,G,s){
   const mf=(FIN_MF[cfg.method]||FIN_MF.brush)[it.fk] ?? 1;
   let h=it.h*mf, m=it.m, d=it.d;
@@ -1050,12 +1119,14 @@ function finItem(it,cfg,G,s){
   const os = FIN_OVERSPRAY[cfg.method]||1;
   if(it.fk==="coat"){ h*=cfg.coats; m=m*cfg.coats*pf*os; d=`${it.d} - ${cfg.coats} coat${cfg.coats>1?"s":""} ${prod?prod[1]:""}${cfg.sheen?`, ${cfg.sheen.toLowerCase()}`:""} (${finMethodLabel(G,cfg.method).toLowerCase()})`; }
   else if(it.fk==="cut"){ const n=cfg.coats+(cfg._primeOn===false?0:1); h*=n; d=`${it.d} - ${n} coat${n>1?"s":""}${cfg._primeOn===false?"":" incl. primer"}`; }
-  else if(it.fk==="prime"||it.fk==="stain"){ m*=os; d=`${it.d} (${finMethodLabel(G,cfg.method).toLowerCase()})`; }
+  else if(it.fk==="prime"||it.fk==="stain"){ m*=os; d=`${it.fk==="prime"&&cfg.pmode?(it.fpart?TRIM_PARTS[it.fpart].label+" - ":"")+(cfg.pmode==="spot"?"Spot prime fills & bare spots":"Prime - full coat"):it.d}${it.fk==="prime"&&cfg.primer&&MATS[cfg.primer]?` (${shortMat(cfg.primer)})`:""} (${finMethodLabel(G,cfg.method).toLowerCase()})`; }
   else if(it.fk==="mask"){ d=`${it.d} (for ${finMethodLabel(G,cfg.method).toLowerCase()})`; }
   return {...it, h:+h.toFixed(5), m:r2(m), d, _pr:cfg.primer||undefined, _mul:(it.fk==="prime"||it.fk==="stain")?os:1};
 }
 function stepOn(cfg,it,src){   // a step can start off (e.g. full priming on a repaint); stain steps are off when only clear-coat surfaces are checked
-  const st=cfg.st[it.id]||{}; if(st.off!==undefined) return !st.off;
+  const st=cfg.st[it.id]||{};
+  if(it.fk==="prime"&&cfg.pmode) return cfg.pmode!=="none" && !st.off;   // prime is set by the None / Spot / Full choice
+  if(st.off!==undefined) return !st.off;
   if(it.def==="off") return false;
   if((it.fk==="stain"||/_cond$/.test(it.id)) && src && src.parts.length && src.parts.every(p=>/^rc_/.test(p.id))) return false;
   return true;
@@ -1065,14 +1136,17 @@ function finLines(r,job){
   for(const g in FIN_GROUPS){
     const cfg=finCfg(r,g); if(cfg.off) continue;
     const src=finSource(r,g); if(!(src.q>0)) continue;
-    const G=FIN_GROUPS[g], steps=job.items.filter(i=>i.fin===g);
+    const G=FIN_GROUPS[g], steps=finSteps(job,g);
     cfg._primeOn = steps.some(i=>i.fk==="prime"&&stepOn(cfg,i,src));
     for(const it of steps){
-      if(it.fk==="mask") continue;          // masking now lives in Prep & protection
       const st=cfg.st[it.id]||{}; if(!stepOn(cfg,it,src)) continue;
-      const q = st.q!==undefined && st.q!=="" ? +st.q : finAutoQty(it,src.q,r);
+      const sq = it.fpart ? partQty(r,g,it.fpart) : src.q; if(!(sq>0)) continue;
+      const pf = it.fk==="prime"&&cfg.pmode ? primeFactor(g,cfg.pmode) : 1;
+      const q = st.q!==undefined && st.q!=="" ? +st.q : r2(finAutoQty(it,sq,r));
       if(!(q>0)) continue;
-      const fi=applyCx(finItem(it,cfg,G,s),st.cx);
+      let fi=finItem(it,cfg,G,s);   // spot vs full prime: same footage, more or less time & primer per foot
+      if(pf!==1) fi={...fi, h:+(fi.h*pf).toFixed(5), m:r2(fi.m*pf), _mul:(fi._mul||1)*pf};
+      fi=applyCx(fi,st.cx);
       const vary=(it.fk==="coat"||it.fk==="stain")&&FIN_VARIETY[g];
       if(!vary){ out.push({item:fi, g:"PNT", s:G.label, desc:fi.d, u:it.u, fin:g, v:"", ...lineCalc(q,fi,s,lineDiff(r,{}))}); continue; }
       const sp=splitAccents(cfg,q);
@@ -1131,7 +1205,7 @@ DEFAULT_ITEMS.push(
   {id:"pr_w_trim",prot:"pwall",g:"PNT",s:"Protection",pq:"trimLF",pm:SPR,d:"Mask all trim - tape & paper / plastic",u:"LF",h:0.015,m:0.12},
   {id:"pr_w_bag",prot:"pwall",g:"PNT",s:"Protection",pq:"open",pm:SPR,d:"Bag doors & windows in plastic",u:"EA",h:0.35,m:3},
   {id:"pr_w_cab",prot:"pwall",g:"PNT",s:"Protection",pq:"cab",pm:SPR,d:"Mask cabinets & countertops in plastic",u:"LF",h:0.10,m:0.80},
-  {id:"pr_w_fix",prot:"pwall",g:"PNT",s:"Protection",pq:"dev",pm:SPR,d:"Mask fixtures, outlets & registers",u:"EA",h:0.08,m:0.30},
+  {id:"pr_w_fix",prot:"pwall",g:"PNT",s:"Protection",pq:"fix",pm:SPR,d:"Mask fixtures, outlets & registers",u:"EA",h:0.08,m:0.30},
   {id:"pr_w_plas",prot:"pwall",g:"PNT",s:"Protection",pq:"floor",pm:["spray"],pc:["occ","vac"],d:"Plastic surfaces not being painted (ceiling or walls)",u:"SF",h:0.004,m:0.06},
   /* trim, doors & wood finishing */
   {id:"pr_t_drop",prot:"ptrim",px:"pwall",g:"PNT",s:"Protection",pq:"floor",pm:["brush"],d:"Drop cloths at work areas",u:"SF",h:0.0015,m:0.01},
@@ -1192,8 +1266,11 @@ function protMeasures(r,job,L){
   const floor = d.floor>0 ? d.floor : Math.max(0,...L.filter(l=>l.item&&l.item.fill==="floor").map(l=>l.qty));
   const perim = d.perim>0 ? d.perim : (floor>0 ? r2(4*Math.sqrt(floor)) : 0);
   const derivedOpen = Math.round(L.reduce((a,l)=>a+(l.item&&OPEN_IDS[l.item.id]?l.qty*OPEN_IDS[l.item.id]:0),0));
-  const open = +r.open>0 ? +r.open : (derivedOpen || (perim>0 ? Math.max(1,Math.round(perim/15)) : 1));
-  return {floor:r2(floor), perim:r2(perim), open, openAuto:!(+r.open>0), trimLF:r2(perim+open*17), dev:Math.max(2,Math.round(perim/12)),
+  const E=eleCounts(r), opl=d.op&&d.op.list;
+  const open = opl ? d.op.doors+d.op.wins : +r.open>0 ? +r.open : (derivedOpen || (perim>0 ? Math.max(1,Math.round(perim/15)) : 1));
+  const dev = E.any ? E.dev : Math.max(2,Math.round(perim/12));
+  return {floor:r2(floor), perim:r2(perim), open, openAuto:!opl&&!(+r.open>0), trimLF:opl?r2(perim+d.op.trimLF):r2(perim+open*17), dev,
+    fix: E.any ? E.dev+E.lights+Math.max(1,Math.round(floor/120)) : dev,
     reg:Math.max(1,Math.round(floor/120)), cab:r2(sumIds(L,CAB_IDS)), wall:d.wall>0?d.wall:r2(perim*(+r.h||8)), walk:15, one:1};
 }
 function protCfg(r,p){ const P=PROT[p], c=(r.prot&&r.prot[p])||{}; return {method:P.methods&&P.methods.includes(c.method)?c.method:(P.methods?P.methods[0]:null), off:!!c.off, st:c.st||{}}; }
@@ -1223,7 +1300,7 @@ function protLines(r,job,L){
   }
   return out;
 }
-const PQ_TEXT={floor:"room floor area",perim:"room perimeter",open:"door & window openings",trimLF:"perimeter + 17 LF per opening",dev:"about 1 per 12 LF of wall",
+const PQ_TEXT={floor:"room floor area",perim:"room perimeter",open:"door & window openings",trimLF:"perimeter + trim around each door & window",dev:"outlets + switches in the room description (else about 1 per 12 LF of wall)",fix:"outlets, switches, lights & registers in the room",
   reg:"about 1 per 120 SF of floor",cab:"cabinet linear feet",wall:"wall area",walk:"entry to work area",one:"per room",src:"amount of this work",extLF:"length of wall being painted"};
 
 
@@ -2165,9 +2242,11 @@ DEFAULT_ITEMS.push(
   FS("dryc","Finish - new ceiling drywall","cut","perim","fin_dc_cut","Cut-in - ceiling edge","LF",0.007,0),
   FS("dryc","Finish - new ceiling drywall","prime","src","fin_dc_prime","Prime - PVA drywall primer","SF",0.0032,0.1),
   FS("dryc","Finish - new ceiling drywall","coat","src","fin_dc_coat","Finish coats","SF",0.0040,0.19,{n:"Hours & material are per coat"}),
+  FS("rwall","Repaint existing walls","prep","perim","fin_rw_caulk","Caulk open seams at trim & corners","LF",0.012,0.03,{v2:true,def:"off"}),
   FS("rwall","Repaint existing walls","cut","cut","fin_rw_cut","Cut-in - ceiling line, corners & trim","LF",0.007,0),
   FS("rwall","Repaint existing walls","prime","src","fin_rw_prime","Prime - full coat (color change, stains, many patches)","SF",0.0028,0.1,{def:"off"}),
   FS("rwall","Repaint existing walls","coat","src","fin_rw_coat","Finish coats","SF",0.0030,0.194,{n:"Hours & material are per coat"}),
+  FS("rceil","Repaint existing ceilings","prep","src","fin_rc_prep","Fill & spot-sand, wipe down","SF",0.001,0.006,{v2:true}),
   FS("rceil","Repaint existing ceilings","cut","perim","fin_rc_cut","Cut-in - ceiling edge","LF",0.007,0),
   FS("rceil","Repaint existing ceilings","prime","src","fin_rc_prime","Prime - full coat (stains or color change)","SF",0.0032,0.1,{def:"off"}),
   FS("rceil","Repaint existing ceilings","coat","src","fin_rc_coat","Finish coats","SF",0.0040,0.19,{n:"Hours & material are per coat"}),
@@ -2195,7 +2274,7 @@ DEFAULT_ITEMS.push(
 );
 Object.assign(PACK,{fin_dc_coat:{n:"gallon",prod:true,sk:"wall"}, fin_rw_coat:{n:"gallon",prod:true,sk:"wall"}, fin_rc_coat:{n:"gallon",prod:true,sk:"wall"}, fin_rt_coat:{n:"gallon",prod:true,sk:"trim"}, fin_rd_coat:{n:"gallon",prod:true,sk:"trim"},
   fin_rk_coat:{n:"gallon",prod:true,sk:"trim"}, fin_wd_coat:{n:"gallon",prod:true}, fin_ws_coat:{n:"gallon",prod:true}, fin_wd_stain:{n:"gallon",price:60,k:"stain",sk:"stain"}, fin_ws_stain:{n:"gallon",price:60,k:"stain",sk:"stain"}});
-Object.assign(RECIPES,{fin_dc_prep:R_("sandp:0.0007"), fin_dc_prime:R_("#pva:1"), fin_rw_prime:R_("#latexpr:1"), fin_rc_prime:R_("#latexpr:1"), fin_rt_prep:R_("sandp:0.0015,filler:0.0017"), fin_rt_caulk:R_("caulk:0.5"), fin_rt_prime:R_("#enund:0.2"),
+Object.assign(RECIPES,{fin_dc_prep:R_("sandp:0.0007"), fin_dc_prime:R_("#pva:1"), fin_rw_prime:R_("#latexpr:1"), fin_rc_prime:R_("#latexpr:1"), fin_rt_prep:R_("sandp:0.0015,filler:0.0017"), fin_rt_caulk:R_("caulk:0.5"), fin_rw_caulk:R_("caulk:0.5"), fin_rc_prep:R_("sandp:0.0005,filler:0.0004"), fin_rt_prime:R_("#enund:0.2"),
   fin_rd_prep:R_("sandp:0.1,filler:0.02"), fin_rd_prime:R_("#enund:30"), fin_rk_prep:R_("degloss:12,sandp:0.1,tack:0.05"), fin_rk_prime:R_("#bondpr:12"),
   fin_wd_prep:R_("sandp:0.1,tack:0.05"), fin_wd_cond:R_("cond:48"), fin_wd_seal:R_("sealer:48"), fin_ws_prep:R_("sandp:0.001,tack:0.0005"), fin_ws_cond:R_("cond:1"), fin_ws_seal:R_("sealer:1")});
 // what you check in the room: the surface and how much of it - the steps and price are in Finishes below
@@ -2222,7 +2301,7 @@ for(let i=DEFAULT_ITEMS.length-1;i>=0;i--) if(OLD_PAINT.includes(DEFAULT_ITEMS[i
 const NET_FILL = {
   wallnet:{base:"wall", minus:["dry_new","dry_hang","til_wall","til_bs","fnc_wains","fnc_panels","wfn_ship","pla_veneer"], lab:"walls"},
   ceilnet:{base:"floor", minus:["dry_ceil","wfn_shipc","fnc_coffer","dry_drop"], lab:"ceiling"},
-  basenet:{base:"perim", minus:["fnc_p314","fnc_fj4","fnc_p514","fnc_cove2","fnc_s314","fnc_s514"], lab:"perim."}};
+  basenet:{base:"base", minus:["fnc_p314","fnc_fj4","fnc_p514","fnc_cove2","fnc_s314","fnc_s514"], lab:"perim."}};
 function netFill(r,key){ const N=NET_FILL[key], d=roomDims(r); let less=0; const parts=[];
   for(const id of N.minus){ const sl=r.sel[id]; if(sl&&sl.on){ const q=selQty(r,id,sl); if(q>0){ less+=q; parts.push({id,q}); } } }
   return {total:d[N.base], less:r2(less), net:r2(Math.max(0,d[N.base]-less)), parts}; }
@@ -2397,7 +2476,7 @@ function flatS(o,p="",out={}){ for(const k in o){ const v=o[k], q=p?p+"."+k:k; i
 function setPath(o,path,v){ const ks=path.split("."); for(let i=0;i<ks.length-1;i++){ if(o[ks[i]]==null||typeof o[ks[i]]!=="object") o[ks[i]]={}; o=o[ks[i]]; } o[ks.at(-1)]=v; }
 function delPath(o,path){ const ks=path.split("."); for(let i=0;i<ks.length-1&&o;i++) o=o[ks[i]]; if(o&&typeof o==="object") delete o[ks.at(-1)]; }
 let _DJ=null; function defJob(){ if(!_DJ){ _DJ=newJob(null); migrate(_DJ); syncRecipePrices(_DJ); _DJ.map=new Map(_DJ.items.map(i=>[i.id,i])); } return _DJ; }
-function ensureDefs(){ if(!DEFS||!DEFS.items||!DEFS.settings||(DEFS.priceVer||0)<PRICE_VER){ DEFS={company:clone(JOB.company),settings:bookSettings(JOB.settings),items:clone(JOB.items),priceVer:PRICE_VER}; return true; } return false; }
+function ensureDefs(){ if(!DEFS||!DEFS.items||!DEFS.settings||(DEFS.priceVer||0)<PRICE_VER){ const sets=DEFS&&DEFS.sets; DEFS={company:clone(JOB.company),settings:bookSettings(JOB.settings),items:clone(JOB.items),priceVer:PRICE_VER,sets:sets||[]}; return true; } return false; }
 function pbRebase(){ PB_BASE=pbSnap(JOB); PB_AT={v:VIEW,id:JOB.id}; }
 // copy only what was just changed into the price book, so an older estimate's other prices never overwrite it
 function pbCapture(){
@@ -2807,7 +2886,8 @@ function viewCustom(){
     <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn primary" type="button" data-act="wzopen" data-g="CST">+ New custom line</button><button class="btn" type="button" data-act="newcmat">+ New custom material</button></div></div></section>
   <section class="card cuscard"><h2>Labor - your crew's work lines</h2>${tbl(crew)}${wzBtn("CST","")}</section>
   <section class="card cuscard"><h2>Materials</h2>${mats}<div style="padding:6px 12px"><button class="btn small" type="button" data-act="newcmat">+ New custom material</button></div></section>
-  <section class="card cuscard"><h2>Subcontractor lines</h2>${byTrade(subs)}<p class="hint" style="padding:0 12px">To add one, choose a subcontractor under "Who does the work" in the new-line window.</p>${wzBtn("SKL","")}</section>`;
+  <section class="card cuscard"><h2>Subcontractor lines</h2>${byTrade(subs)}<p class="hint" style="padding:0 12px">To add one, choose a subcontractor under "Who does the work" in the new-line window.</p>${wzBtn("SKL","")}</section>
+  ${setsCard()}`;
 }
 
 /* ---------------- major items: split into separate pieces, allowances (no waste), appliances ----------------
@@ -2945,11 +3025,11 @@ function taskGroups(t){
     T.lines.push(l); T.total=r2(T.total+l.crcv); if(l.u!==T.u) T.sameU=false; T.qty=r2(T.qty+(+l.cq||0));
     const rm=T.rooms.get(room.id)||{name:room.name||"Room",qty:0,crcv:0,lines:[]}; rm.qty=r2(rm.qty+(+l.cq||0)); rm.crcv=r2(rm.crcv+l.crcv); rm.lines.push(l); T.rooms.set(room.id,rm);
     if(l.allow){ T.lo+=l.allow.lo; T.hi+=l.allow.hi; }
-    if(kind!=="line"){ const st=shortStep(l.cdesc); if(st&&!T.steps.includes(st)) T.steps.push(st); } };
+    if(kind!=="line"){ const st=shortStep(l.item&&l.item.fpart?String(l.cdesc).replace(/^[^-]+ - /,""):l.cdesc); if(st&&!T.steps.includes(st)) T.steps.push(st); } };
   for(const x of t.rooms) for(const l of x.lines){
     const edited=!!(l.ovr&&ovSet(l.ovr.d));
     if(!edited&&(l.prot||l.s==="Protection")){ add("prot","~GEN","Protection, dust control & cleanup throughout",l,x.room,"prot"); continue; }
-    if(!edited&&l.fin){ const G=FIN_GROUPS[l.fin]; add("fin:"+l.fin+"|"+(l.accent?l.v:""),"PNT",(G?G.label:l.s||"Finish")+(l.accent?` - accent: ${l.v}`:""),l,x.room,"fin"); continue; }
+    if(!edited&&l.fin){ const G=FIN_GROUPS[l.fin], P=l.item.fpart&&TRIM_PARTS[l.item.fpart]; add("fin:"+l.fin+"|"+(l.item.fpart||"")+"|"+(l.accent?l.v:""),"PNT",(G?G.label:l.s||"Finish")+(P?` - ${P.label.toLowerCase()}`:"")+(l.accent?` - accent: ${l.v}`:""),l,x.room,"fin"); continue; }
     if(!edited&&l.s==="Prep"){ add("prep:"+l.g,l.g,"Prep",l,x.room,"prep"); continue; }
     if(!edited&&(l.s==="Demo"||l.s==="Removal")){ add("demo:"+l.g,l.g,"Remove existing",l,x.room,"demo"); continue; }
     add("ln:"+((l.item&&l.item.id)||"")+"|"+l.cdesc+"|"+(l.v||""),l.g,l.cdesc,l,x.room,"line");
@@ -3064,7 +3144,7 @@ function viewContract(){
 }
 
 /* ---------------- copy another room's selections into this room ---------------- */
-const ROOM_OWN=["id","name","l","w","h","fo","po","wo","ow","open","notes","cpy"];   // what the room keeps as its own
+const ROOM_OWN=["id","name","l","w","h","fo","po","wo","ow","open","notes","cpy","dr","wn","elo","els","elc","elw"];   // what the room keeps as its own
 function copyRoom(src){
   const r=JOB.rooms[ROOM_IX], S=JOB.rooms[src]; if(!r||!S||r===S) return;
   for(const k of Object.keys(r)) if(!ROOM_OWN.includes(k)) delete r[k];
@@ -3075,6 +3155,70 @@ function copyRoom(src){
   const n=Object.keys(r.cpy).length;
   toast(`Copied ${S.name||"the room"}'s selections${n?` - check the ${n} highlighted quantit${n===1?"y":"ies"}`:""}`);
 }
+
+/* ---------------- custom scope sets: a saved room setup you can drop into any room ----------------
+   Saved permanently with your price book. A set keeps the checked items, finishes (method, product, sheen,
+   prime, coats, prep steps), protection, difficulty, custom & sub lines and line customizations - not the
+   room's name, size, doors, windows or electrical. Quantities fill in from the room the set is applied to;
+   a number you typed on an item that has no room-based quantity comes along and is highlighted to check. */
+const getSets = () => (DEFS && Array.isArray(DEFS.sets)) ? DEFS.sets : [];
+function putSets(list){ ensureDefs(); DEFS.sets=list; pbQueue(); }
+function roomHasScope(r){ return Object.values(r.sel||{}).some(x=>x&&x.on) || (r.custom||[]).length>0 || (r.subs||[]).length>0; }
+function setFromRoom(r,name,id){
+  const room={}; for(const [k,v] of Object.entries(r)) if(!ROOM_OWN.includes(k)) room[k]=clone(v);
+  room.sel=room.sel||{};
+  for(const [iid,x] of Object.entries(room.sel)){ if(!x||!x.on){ delete room.sel[iid]; continue; }
+    const it=JOB.items.find(i=>i.id===iid)||{};
+    if(AUTO[iid]){ x.q=""; x.auto=true; } else if(itemFill(iid)||it.fill||it.ia||it.trig) x.q=""; }
+  for(const k of ["fin","prot"]) for(const c of Object.values(room[k]||{})) for(const st of Object.values((c&&c.st)||{})) if(st) delete st.q;
+  return {id:id||newId("set"), name, upd:today(), room};
+}
+function applySet(r,S,mode){
+  const src=clone(S.room||{});
+  if(mode==="replace"){ for(const k of Object.keys(r)) if(!ROOM_OWN.includes(k)) delete r[k]; Object.assign(r,src); }
+  else {
+    r.sel=r.sel||{}; for(const [id,x] of Object.entries(src.sel||{})) if(!(r.sel[id]&&r.sel[id].on)) r.sel[id]=x;
+    r.scope=Object.assign(r.scope||{},src.scope||{});
+    for(const k of ["fin","prot"]){ r[k]=r[k]||{}; for(const [g,c] of Object.entries(src[k]||{})) if(!r[k][g]) r[k][g]=c; }
+    r.custom=(r.custom||[]).concat(src.custom||[]); r.subs=(r.subs||[]).concat(src.subs||[]);
+    for(const [k,v] of Object.entries(src)) if(!["sel","scope","fin","prot","custom","subs","diff"].includes(k) && r[k]===undefined) r[k]=v;
+  }
+  r.sel=r.sel||{}; r.scope=r.scope||{}; r.custom=r.custom||[]; r.subs=r.subs||[];
+  r.cpy={}; for(const [id,x] of Object.entries(src.sel||{})) if(x&&x.on&&x.q!==""&&x.q!=null&&!x.auto) r.cpy[id]=true;
+}
+function setSummary(S){ const R=S.room||{}, out=[];
+  const its=Object.entries(R.sel||{}).filter(([,x])=>x&&x.on).map(([id])=>{ const it=JOB.items.find(i=>i.id===id); return it?shortName(it):null; }).filter(Boolean);
+  if(its.length) out.push(its.join(", "));
+  const fin=Object.entries(R.fin||{}).filter(([g,c])=>FIN_GROUPS[g]&&c&&!c.off&&(c.method||c.product||c.coats||c.pmode||c.st)).map(([g,c])=>`${FIN_GROUPS[g].label.replace("Finish - ","")}${c.coats?` ${c.coats} coat${c.coats>1?"s":""}`:""}${c.pmode?`, ${c.pmode==="none"?"no":c.pmode} prime`:""}`);
+  if(fin.length) out.push("Finishes: "+fin.join("; "));
+  if((R.custom||[]).length) out.push(plural(R.custom.length,"custom line")); if((R.subs||[]).length) out.push(plural(R.subs.length,"sub line"));
+  if(R.diff&&R.diff!=="std") out.push(`difficulty: ${R.diff==="cmp"?"complicated":"custom"}`);
+  return out.join(" · ")||"nothing checked"; }
+function setRowHTML(){ const L=getSets();
+  return `<div class="row copyrow"><label class="f" for="setApply" style="max-width:340px">Custom scope set<select id="setApply" data-setapply="1"><option value="">${L.length?"- apply one of your sets -":"- no sets saved yet -"}</option>${L.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select></label>
+    <button class="btn small" type="button" data-act="setsave" style="align-self:end">Save this room as a set…</button>
+    <span class="hint" style="align-self:end">A set fills in this room's whole scope. Quantities come from this room's size, doors, windows &amp; electrical.</span></div>`; }
+function askSetSave(){ const r=JOB.rooms[ROOM_IX]; if(!roomHasScope(r)){ toast("Check the items for this room first, then save it as a set"); return; }
+  const L=getSets();
+  askModal("Save this room as a scope set",`<p class="hint">Saves what's checked in <b>${esc(r.name||"this room")}</b> - items, finishes, prep &amp; prime choices, protection, difficulty and your custom lines - so you can apply it to any room in any estimate. Size, doors, windows and electrical stay with each room.</p>
+    <label class="f">Name of the set<input id="setName" type="text" list="setNames" placeholder="e.g. Repaint walls" autocomplete="off"></label><datalist id="setNames">${L.map(x=>`<option value="${esc(x.name)}">`).join("")}</datalist>
+    <p class="hint" style="font-size:12px">Using a name you already have replaces that set.</p>`,
+    `<button class="btn" type="button" data-act="resetcancel">Cancel</button><button class="btn primary" type="button" data-act="setsavego">Save set</button>`);
+  setTimeout(()=>document.getElementById("setName")?.focus(),30); }
+function setSaveGo(){ const nm=(document.getElementById("setName")?.value||"").trim(); if(!nm){ toast("Give the set a name"); return; }
+  const L=getSets().slice(), i=L.findIndex(x=>x.name.toLowerCase()===nm.toLowerCase()), S=setFromRoom(JOB.rooms[ROOM_IX],nm,i>=0?L[i].id:null);
+  if(i>=0) L[i]=S; else L.push(S); putSets(L); document.getElementById("pbModal")?.remove(); render(); toast(`${i>=0?"Updated":"Saved"} scope set "${nm}"`); }
+function askSetApply(id,ixs){ const S=getSets().find(x=>x.id===id); if(!S) return; const rooms=ixs.map(i=>JOB.rooms[i]).filter(Boolean); if(!rooms.length) return;
+  const who=rooms.length===1?(rooms[0].name||"this room"):`all ${rooms.length} rooms`;
+  if(!rooms.some(roomHasScope)){ setApplyGo(id,ixs,"replace"); return; }
+  askModal(`Apply "${esc(S.name)}" to ${esc(who)}?`,`<p class="hint">${rooms.length===1?"This room already has":"Some of these rooms already have"} items checked. Add the set to what's there, or replace the room's scope with the set? The room keeps its name, size, doors, windows &amp; electrical either way.</p><p style="font-size:12.5px"><b>The set:</b> ${esc(setSummary(S))}</p>`,
+    `<button class="btn" type="button" data-act="resetcancel">Cancel</button><button class="btn" type="button" data-act="setgo" data-set="${esc(id)}" data-rooms="${ixs.join(",")}" data-mode="add">Add to the scope</button><button class="btn primary" type="button" data-act="setgo" data-set="${esc(id)}" data-rooms="${ixs.join(",")}" data-mode="replace">Replace the scope</button>`); }
+function setApplyGo(id,ixs,mode){ const S=getSets().find(x=>x.id===id); if(!S) return; document.getElementById("pbModal")?.remove();
+  let n=0; for(const i of ixs){ const r=JOB.rooms[i]; if(!r) continue; applySet(r,S,mode); n+=Object.keys(r.cpy||{}).length; }
+  touch(); render(); toast(`"${S.name}" ${mode==="add"?"added to":"applied to"} ${ixs.length===1?(JOB.rooms[ixs[0]].name||"the room"):ixs.length+" rooms"}${n?` - check the ${n} highlighted quantit${n===1?"y":"ies"}`:""}`); }
+function setsCard(){ const L=getSets();
+  return `<section class="card cuscard"><h2>Scope sets</h2><p class="hint" style="padding:0 12px">Saved room setups. Make one on the Rooms tab with "Save this room as a set…", then apply it to any room there or on General scope → Room by room.</p>
+    ${L.length?`<div class="tablewrap"><table class="pb custtbl"><thead><tr><th class="l">Set</th><th class="l">What it includes</th><th class="l">Saved</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td><input type="text" data-setname="${esc(x.id)}" value="${esc(x.name)}" class="cdesc" aria-label="Set name"></td><td style="font-size:12px;text-align:left">${esc(setSummary(x))}</td><td class="hint" style="font-size:12px;white-space:nowrap">${esc(updTxt(x.upd))}</td><td><button class="btn small danger" type="button" data-act="setdel" data-id="${esc(x.id)}">Delete</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="hint" style="padding:0 12px">None yet.</p>`}</section>`; }
 
 /* ---------------- customize any line: just this room, or save as your own custom item ---------------- */
 function applyCx(it,c){ if(!c) return it; const o={...it, _cx:true};
@@ -3130,6 +3274,53 @@ function cxBookOpen(kind,id,g){
   wzRender();
 }
 
+/* ---------------- painting: each trim piece priced on its own; prep / prime / finish ----------------
+   New estimates (job.trim2) paint baseboard, crown, door casing, window casing ... as separate lines with their own
+   production rates. Saved estimates keep the old combined trim lines. */
+const TRIM_GROUPS=["trimP","trimS","rtrim"];
+const TRIM_PARTS={ base:{label:"Baseboard",diff:1}, crown:{label:"Crown",diff:1}, chair:{label:"Chair rail",diff:1}, dcase:{label:"Door casing",diff:1.15},
+  wcase:{label:"Window casing",diff:1.2}, stool:{label:"Window stool & apron",diff:1.1}, jamb:{label:"Window jamb extensions",diff:1.1},
+  wains:{label:"Wainscot & panels",diff:1}, builtin:{label:"Built-ins",diff:1}, stair:{label:"Stair treads & risers",diff:1.1}, rail:{label:"Stair rail & balusters",diff:1.2}, other:{label:"Trim",diff:1} };
+const PART_OF={fnc_p314:"base",fnc_fj4:"base",fnc_p514:"base",fnc_shoe:"base",fnc_cove2:"base",fnc_s314:"base",fnc_s514:"base",rp_base:"base",
+  fnc_crownp:"crown",fnc_crowns:"crown",rp_crown:"crown",fnc_chair:"chair",fnc_pcase:"dcase",fnc_casenew:"dcase",rp_case:"dcase",
+  fnc_pwin:"wcase",fnc_swin:"wcase",rp_win:"wcase",fnc_pwinsa:"stool",fnc_swinsa:"stool",fnc_extjamb:"jamb",fnc_wains:"wains",fnc_panels:"wains",
+  fnc_builtin:"builtin",str_tread:"stair",str_rail:"rail",rf_trim:"other",rc_trim:"other"};
+const TRIM_PART_INFO={};
+for(const g of TRIM_GROUPS){ const G=FIN_GROUPS[g]; if(!G) continue; TRIM_PART_INFO[g]={};
+  for(const [id,f] of Object.entries(G.src)){ const p=PART_OF[id]||"other", src=DEFAULT_ITEMS.find(i=>i.id===id);
+    const I=TRIM_PART_INFO[g][p]=TRIM_PART_INFO[g][p]||{eq:f,u:(src&&src.u)||G.u,ids:{}}; I.ids[id]=f/I.eq; } }
+(function(){ for(const g of TRIM_GROUPS){ const G=FIN_GROUPS[g]; if(!G) continue;
+  const bases=DEFAULT_ITEMS.filter(i=>i.fin===g&&i.fk!=="mask"&&!i.fpart);
+  for(const [p,I] of Object.entries(TRIM_PART_INFO[g])) for(const b of bases){
+    const id=b.id+"__"+p, k=I.eq*(TRIM_PARTS[p]||TRIM_PARTS.other).diff;
+    const it={...b, id, fpart:p, u:I.u, h:+(b.h*k).toFixed(5), m:+((+b.m||0)*I.eq).toFixed(4), stepD:b.d, d:`${(TRIM_PARTS[p]||TRIM_PARTS.other).label} - ${b.d}`};
+    if(RECIPES[b.id]) RECIPES[id]=RECIPES[b.id].map(([key,use])=>[key,+(use*I.eq).toFixed(6)]);
+    if(PACK[b.id]) PACK[id]=PACK[b.id];
+    DEFAULT_ITEMS.push(it); } } })();
+function partQty(r,g,p){ const I=TRIM_PART_INFO[g]&&TRIM_PART_INFO[g][p]; if(!I) return 0; let q=0;
+  for(const [id,f] of Object.entries(I.ids)){ const sl=r.sel[id]; const sq=sl&&sl.on?selQty(r,id,sl):0; if(sq>0) q+=sq*f; } return r2(q); }
+function finSteps(job,g){ const useP=TRIM_GROUPS.includes(g)&&job.trim2; return job.items.filter(i=>i.fin===g&&i.fk!=="mask"&&(!i.v2||job.trim2)&&i.id!=="fin_rw_prep"&&(useP?!!i.fpart:!i.fpart)); }
+// prime: none / spot / full (paint finishes); a sealer on stain work stays a simple step
+const PRIME_PAINT=["trimP","doors","dry","dryc","rwall","rceil","rtrim","rdoor","rcab"];
+const PRIME_BASE={trimP:"spot",rtrim:"spot",doors:"spot"};
+const SPOT_SHARE=0.3;
+function primeDefault(g,job,st){   // saved estimates keep the prime on/off they had
+  const base=PRIME_BASE[g]||"full", p=DEFAULT_ITEMS.find(i=>i.fin===g&&i.fk==="prime"&&!i.fpart);
+  if(st&&p){ const ids=Object.keys(st).filter(k=>k===p.id||k.startsWith(p.id+"__")); if(ids.some(k=>st[k]&&st[k].off===false)) return base; if(ids.length&&ids.every(k=>st[k]&&st[k].off===true)) return "none"; }
+  return p&&p.def==="off"?"none":base; }
+function primeFactor(g,mode){ const base=PRIME_BASE[g]||"full"; return (mode==="spot"?SPOT_SHARE:1)/(base==="spot"?SPOT_SHARE:1); }
+const PHASES=[["prep","Prep"],["stain","Stain"],["prime","Prime"],["finish","Finish"]];
+function phaseOf(it){ return it.fk==="prime"?"prime":it.fk==="stain"?"stain":(it.fk==="coat"||it.fk==="cut")?"finish":"prep"; }
+
+/* quantities from the room description: doors, windows, outlets, switches, lights */
+(function(){ const F={
+  base:["fnc_p314","fnc_fj4","fnc_p514","fnc_shoe","fnc_cove2","fnc_s314","fnc_s514","dem_base","dem_shoe","fnc_reset","fnc_chair"],
+  dcase:["fnc_pcase","fnc_casenew","fnc_casereset","rp_case","dem_case","fnc_undercut"], downs:["dor_rm"],
+  d_hinge:["dor_ph","dor_slab","dor_int_hang","dor_int_rem"], d_bifold:["dor_binew","dor_bi_hang","dor_bi_rem"], d_slide:["dor_slide"], d_pocket:["dor_pocket"],
+  d_ext:["dor_extnew","dor_ext_hang","dor_ext_rem"], d_patio:["dor_patio"], d_paint:["rp_door"], d_hw:["dor_hw"],
+  win:["win_retro","win_new","win_rm","fnc_pwin","fnc_swin","fnc_pwinsa","fnc_swinsa","fnc_extjamb","rp_win","win_exttrim"],
+  dev:["ele_dev"], sw:["ele_dimmer","ele_smartsw"], lights:["ele_fix","ele_rm"] };
+  for(const [f,ids] of Object.entries(F)) for(const id of ids){ const it=DEFAULT_ITEMS.find(i=>i.id===id); if(it) it.fill=f; } })();
 const ROUND_NOTE = "Every line is built from real store products; this list adds them up across the job and orders whole packages - and that rounding is already in the line prices, so this list matches the estimate. Material quantities are priced in whole purchasable units (full gallons, sheets, boxes). Finishes marked as a separate selection are ordered and rounded on their own.";
 function materialsHTML(job){
   const t=totals(job), mo=t.mo, s=job.settings;
@@ -3202,7 +3393,10 @@ function autoExplain(id,a){
 }
 const lineDiff = (r,sel) => sel.d || r.diff || "std";
 /* ---- room measurements fill quantities; accents split a line into extra finishes ---- */
-function fillQty(r,fill){ if(typeof NET_FILL!=="undefined"&&NET_FILL[fill]) return netFill(r,fill).net; const d=roomDims(r); return fill==="floor"?d.floor:fill==="perim"?d.perim:fill==="wall"?d.wall:0; }
+function fillQty(r,fill){ if(typeof NET_FILL!=="undefined"&&NET_FILL[fill]) return netFill(r,fill).net; const d=roomDims(r);
+  if(OPEN_FILL[fill]) return Math.max(0,OPEN_FILL[fill].q(d,eleCounts(r))||0);
+  return fill==="floor"?d.floor:fill==="perim"?d.perim:fill==="wall"?d.wall:0; }
+const fillLab = f => NET_FILL[f]?NET_FILL[f].lab : OPEN_FILL[f]?OPEN_FILL[f].lab : f==="floor"?"floor":f==="perim"?"perim.":"walls";
 let FILL_MAP=null;
 function itemFill(id){ if(!FILL_MAP){ FILL_MAP={}; for(const it of DEFAULT_ITEMS) FILL_MAP[it.id]=it.fill||null; } return FILL_MAP[id]||null; }
 function selQty(r,id,sl){ if(+sl.q>0) return +sl.q; const f=itemFill(id); return f?fillQty(r,f):0; }
@@ -3527,9 +3721,10 @@ function itemRow(r,it,dims,t,ix){
   const isAuto = !!AUTO[it.id];
   const autoNote = isAuto ? autoNoteHTML(it.id,s,t,ix) : "";
   let fillBtn="";
-  const fv = !it.fill ? 0 : fillQty(r,it.fill);
-  if(it.fill && fv>0){
-    const lab = NET_FILL[it.fill]?NET_FILL[it.fill].lab : it.fill==="floor"?"floor":it.fill==="perim"?"perim.":"walls";
+  const ifl = itemFill(it.id)||it.fill;
+  const fv = !ifl ? 0 : fillQty(r,ifl);
+  if(ifl && fv>0){
+    const lab = fillLab(ifl);
     fillBtn=`<button class="fill" type="button" data-act="fill" data-item="${it.id}" data-v="${fv}" title="Use room ${lab}: ${fv}">${lab}</button>`;
   }
   const allowTxt = line && line.allowFix ? `<span class="allow" style="color:var(--accent)">Fixed price: ${money(line.fsPrice)} per ${esc(it.u)} (in the total)</span>`
@@ -3538,18 +3733,18 @@ function itemRow(r,it,dims,t,ix){
   const fixTxt = s.on && line && line.fam && !line.fam.gal && pit.allow && !line.allowFix ? `<span class="fixp"><label>Fixed price $<input type="number" step="0.01" min="0" data-fs="${esc(line.fam.key)}" data-fk="price" value="${esc(((JOB.fs||{})[line.fam.key]||{}).price??"")}" placeholder="-" aria-label="Fixed price per ${esc(it.u)}"></label> per ${esc(it.u)} <small>- replaces the allowance${line.fam.sel?` for "${esc(line.fam.sel)}"`:""} in every room (also on the Finish schedule)</small></span>` : "";
   const insTxt = it.ia ? `${INS_AREAS[it.id]?insRowControls(r,it,s):""}${INS_AREAS[it.id]&&INS_AREAS[it.id].note?`<small>${esc(INS_AREAS[it.id].note)}</small>`:""}${line&&line.unconf?`<div class="unconf" id="uc_${it.id}">⚠ Unconfirmed - auto-filled with the full room ${it.ia==="wall"?"wall area":it.ia==="floor"?"floor area":"perimeter"} (${qfmt(line.qty)} ${it.u}). Type the real amount or <button class="btn small" type="button" data-act="inscf" data-item="${it.id}">Confirm ${qfmt(line.qty)} ${it.u}</button></div>`:""}${s.on&&!(+s.q>0)&&!(insAuto(it,r)>0)?`<div class="unconf">Enter the room size or type the ${it.u} to price this line.</div>`:""}` : "";
   const ov = s.on ? overlapNote(r,it.id) : "";
-  const netTxt = NET_FILL[it.fill] ? (()=>{ const nf=netFill(r,it.fill); return nf.less>0?`<small>Auto: ${qfmt(nf.total)} ${NET_FILL[it.fill].lab} − ${qfmt(nf.less)} new work finished under Finishes = ${qfmt(nf.net)}</small>`:""; })() : "";
+  const netTxt = NET_FILL[ifl] ? (()=>{ const nf=netFill(r,ifl); return nf.less>0?`<small>Auto: ${qfmt(nf.total)} ${NET_FILL[ifl].lab} − ${qfmt(nf.less)} new work finished under Finishes = ${qfmt(nf.net)}</small>`:""; })() : "";
   if(it.trig){ const g=TRIG_GROUP[it.id], gt=t.rooms[ix].lines.filter(l=>l.fin===g).reduce((a,l)=>a+l.rcv,0);
     return `<tr class="${s.on?"on":""}">
     <td class="cb"><input type="checkbox" id="cb_${r.id}_${it.id}" data-item="${it.id}" ${s.on?"checked":""} aria-label="${esc(it.d)}"></td>
     <td class="d"><label for="cb_${r.id}_${it.id}">${esc(it.d)}</label><small>Priced step by step under <b>Finishes - ${esc(FIN_GROUPS[g].label)}</b> below (prep, primer, coats, product &amp; method)</small>${netTxt}${ov}</td>
-    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(s.q)}" placeholder="${it.fill&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
+    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(s.q)}" placeholder="${ifl&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
     <td class="u">${unitCell(it.u)}</td><td colspan="4" class="hint" style="font-size:12px;text-align:right">${s.on&&gt?"all steps for this surface type →":""}</td>
     <td class="t num" data-tot="${it.id}">${s.on&&gt?money(gt):""}</td></tr>`; }
   return `<tr class="${s.on?"on":""}">
     <td class="cb"><input type="checkbox" id="cb_${r.id}_${it.id}" data-item="${it.id}" ${s.on?"checked":""} aria-label="${esc(it.d)}"></td>
     <td class="d"><label for="cb_${r.id}_${it.id}">${esc(s.cx&&ovSet(s.cx.d)?s.cx.d:it.d)}</label>${it.ia?"":cxBtn("i",it.id,"")}${cxTag(s.cx,it)}${it.n?`<small>${esc(it.n)}</small>`:""}${insTxt}${allowTxt}${fixTxt}${netTxt}${ov}${s.on&&TEX_ITEMS[it.id]?texSelect(it.id,s.tx):""}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products (hover to see)</small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
-    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(isAuto&&s.auto?"":s.q)}" placeholder="${isAuto?"auto":it.ia&&insAuto(it,r)>0?Math.round(insAuto(it,r))+" auto":it.fill&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
+    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(isAuto&&s.auto?"":s.q)}" placeholder="${isAuto?"auto":it.ia&&insAuto(it,r)>0?Math.round(insAuto(it,r))+" auto":ifl&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
     <td class="u">${unitCell(it.u)}</td>
     <td class="df">${diffSelect(`df_${r.id}_${it.id}`, d, `data-diff="${it.id}" aria-label="Difficulty"`)}</td>
     <td class="hr num" data-hrs="${it.id}" title="Estimated hours">${sumH?hfmt(sumH)+" h":""}</td>
@@ -3596,7 +3791,8 @@ function itemVisible(it,r,sc){ if(it.fin||it.prot) return false; if(it.tk) retur
   if(it.id==="pnt_lead" && testOn("lead")) return true; const sl=r.sel[it.id]; if(sl&&sl.on) return true; if(it.cst) return true; if(SHOW.all||scopeEmpty()) return true; return inScope(it,sc); }
 function viewScope(){
   const all=JOB.scopeAll||{};
-  const presetSel=(attr)=>`<select ${attr} style="width:auto;font-size:12px"><option value="">Apply a preset…</option>${Object.keys(PRESETS).map(k=>`<option>${esc(k)}</option>`).join("")}</select>`;
+  const SL=getSets();
+  const presetSel=(attr)=>`<select ${attr} style="width:auto;font-size:12px"><option value="">Apply a preset…</option><optgroup label="Categories to show">${Object.keys(PRESETS).map(k=>`<option>${esc(k)}</option>`).join("")}</optgroup>${SL.length?`<optgroup label="Your scope sets (fills in the room)">${SL.map(x=>`<option value="set:${esc(x.id)}">${esc(x.name)}</option>`).join("")}</optgroup>`:""}</select>`;
   const everyRoom=SCOPE.map(G=>`<fieldset class="scg"><legend>${esc(catLabel(G.g))}</legend><div class="chips">${G.opts.map(([k,l])=>`<label class="chip ${all[k]?"on":""}" for="sa_${k}"><input type="checkbox" id="sa_${k}" data-scall="${k}" ${all[k]?"checked":""}>${esc(l)}</label>`).join("")}</div></fieldset>`).join("");
   const head=JOB.rooms.map((r,i)=>`<th class="rc"><div>${esc(r.name||"Room "+(i+1))}</div>${presetSel(`data-preset="${r.id}" aria-label="Preset for ${esc(r.name||"room "+(i+1))}"`)}</th>`).join("");
   const body=SCOPE.map(G=>`<tr class="scg"><td colspan="${JOB.rooms.length+1}">${esc(catLabel(G.g))}</td></tr>`+G.opts.map(([k,l])=>`<tr><td>${esc(l)}</td>${JOB.rooms.map(r=>{const on=all[k]||(r.scope||{})[k];
@@ -3657,22 +3853,38 @@ function finBlock(r,t,ix){
       sel("method",G.methods.map(m=>[m,finMethodLabel(G,m)]),cfg.method,"Application"),
       G.prod?sel("product",finProdList(G).map(p=>[p[0],`${p[1]} ($${finProdPrice(S,G,p[0])}/gal)`]),cfg.product,"Product"):"",
       G.sheens?sel("sheen",G.sheens.map(x=>[x,x]),cfg.sheen,"Sheen"):"",
-      G.prod?`<label class="row" style="gap:4px;font-size:12.5px">Coats<input type="number" min="1" max="5" step="1" data-fing="${g}" data-fk="coats" value="${cfg.coats}" style="width:54px;padding:3px 6px"></label>`:"",
-      (()=>{ const ps=JOB.items.find(i=>i.fin===g&&i.fk==="prime"&&primerSlot(i.id)); return ps?primerSelect(primerSlot(ps.id),cfg.primer,`data-fing="${g}" data-fk="primer" aria-label="Primer or undercoat"`):""; })(),
+
       FIN_VARIETY[g]?varietyHTML(`fv_${r.id}_${g}`,`data-fing="${g}" data-fk="vsep"`,`data-fing="${g}" data-fk="v"`,cfg,FIN_VARIETY[g],{kind:"f",key:g,paint:true,u:G.u}):""
     ].join("");
-    const rows=JOB.items.filter(i=>i.fin===g && i.fk!=="mask").map(it=>{
+    const ps=JOB.items.find(i=>i.fin===g&&i.fk==="prime"&&primerSlot(i.id));
+    const phaseCtl={
+      prime: cfg.pmode ? `<label class="row phc"><select aria-label="Prime" data-fing="${g}" data-fk="pmode">${[["none","None"],["spot","Spot prime (fills & bare spots)"],["full","Full prime coat"]].map(([v,l])=>`<option value="${v}" ${cfg.pmode===v?"selected":""}>${l}</option>`).join("")}</select></label>${cfg.pmode!=="none"&&ps?`<span class="phc">Primer ${primerSelect(primerSlot(ps.id),cfg.primer,`data-fing="${g}" data-fk="primer" aria-label="Primer type"`).replace("<label>Primer / undercoat</label>","")}</span>`:""}`
+        : ps?`<span class="phc">Sealer / primer ${primerSelect(primerSlot(ps.id),cfg.primer,`data-fing="${g}" data-fk="primer" aria-label="Primer type"`).replace("<label>Primer / undercoat</label>","")}</span>`:"",
+      finish: G.prod?`<label class="row phc"><select aria-label="Finish coats" data-fing="${g}" data-fk="coats">${[1,2,3].map(n=>`<option value="${n}" ${cfg.coats===n?"selected":""}>${n} coat${n>1?"s":""}</option>`).join("")}${cfg.coats>3?`<option selected>${cfg.coats} coats</option>`:""}</select></label>`:"" };
+    cfg._primeOn = finSteps(JOB,g).some(i=>i.fk==="prime"&&stepOn(cfg,i,src));
+    const stepsAll=finSteps(JOB,g).filter(it=>(!it.fpart||partQty(r,g,it.fpart)>0)&&!(it.fk==="prime"&&cfg.pmode==="none"));
+    const partOrder=Object.keys(TRIM_PART_INFO[g]||{});
+    const ordered=PHASES.flatMap(([ph])=>stepsAll.filter(it=>phaseOf(it)===ph).sort((a,b)=>partOrder.indexOf(a.fpart)-partOrder.indexOf(b.fpart)));
+    let lastPh="";
+    const noneRow = cfg.pmode==="none" ? `<tr class="subhr phase"><td colspan="7"><span>Prime</span>${phaseCtl.prime}<span class="hint" style="font-weight:400;text-transform:none">no primer on this job - pick Spot or Full to add it</span></td></tr>` : "";
+    let noneDone=!noneRow;
+    const rows=ordered.map(it=>{
+      if(!noneDone && phaseOf(it)!=="prep"){ noneDone=true; return noneRow+rowOf(it); }
+      return rowOf(it); }).join("")+(noneDone?"":noneRow);
+    function rowOf(it){
+      const ph=phaseOf(it), head = ph!==lastPh ? `<tr class="subhr phase"><td colspan="7"><span>${(PHASES.find(x=>x[0]===ph)||[,ph])[1]==="Prime"&&!cfg.pmode?"Sealer":(PHASES.find(x=>x[0]===ph)||[,ph])[1]}</span>${phaseCtl[ph]||""}</td></tr>` : ""; lastPh=ph;
       const st=cfg.st[it.id]||{}, on=!cfg.off&&stepOn(cfg,it,src);
-      const auto=finAutoQty(it,src.q,r);
+      const sq=it.fpart?partQty(r,g,it.fpart):src.q, auto=finAutoQty(it,sq,r);
       const line=tr.lines.find(l=>l.fin===g&&l.item.id===it.id);
-      const fi=finItem(it,cfg,G,S);
-      return `<tr class="${on?"on":""}"><td class="cb"><input type="checkbox" id="fs_${r.id}_${it.id}" data-fstep="${it.id}" data-g="${g}" ${on?"checked":""} ${cfg.off?"disabled":""} aria-label="${esc(it.d)}"></td>
+      let fi=finItem(it,cfg,G,S); const pf=it.fk==="prime"&&cfg.pmode?primeFactor(g,cfg.pmode):1;
+      if(pf!==1) fi={...fi, h:+(fi.h*pf).toFixed(5), m:r2(fi.m*pf), _mul:(fi._mul||1)*pf};
+      return `${head}<tr class="${on?"on":""}"><td class="cb"><input type="checkbox" id="fs_${r.id}_${it.id}" data-fstep="${it.id}" data-g="${g}" ${on?"checked":""} ${cfg.off||(it.fk==="prime"&&cfg.pmode==="none")?"disabled":""} aria-label="${esc(it.d)}"></td>
         <td class="d"><label for="fs_${r.id}_${it.id}">${esc(st.cx&&ovSet(st.cx.d)?st.cx.d:fi.d)}</label>${cxBtn("f",it.id,g)}${cxTag(st.cx,fi)}${it.n?`<small>${esc(it.n)}</small>`:""}</td>
         <td class="q"><input type="number" step="any" min="0" id="fq_${r.id}_${it.id}" data-fq="${it.id}" data-g="${g}" value="${st.q!==undefined?esc(st.q):""}" placeholder="${+(+auto).toFixed(1)}" aria-label="Quantity (blank = automatic)"></td>
         <td class="u">${unitCell(it.u)}</td>
         <td class="hr num" data-fhrs="${it.id}">${line&&line.hrs?hfmt(line.hrs)+" h":""}</td>
         <td class="p num" data-fpu="${it.id}">${money(unitParts(fi,S,lineDiff(r,{})).full)}</td>
-        <td class="t num" data-ftot="${it.id}">${line?money(line.rcv):""}</td></tr>`;}).join("");
+        <td class="t num" data-ftot="${it.id}">${line?money(line.rcv):""}</td></tr>`;}
     const gt=tr.lines.filter(l=>l.fin===g).reduce((a,l)=>a+l.rcv,0);
     return `<div class="fing"><div class="finh"><div><b>${esc(G.label.replace("Finish - ",""))}</b> <label class="row" style="display:inline-flex;gap:4px;font-size:12.5px;margin-left:8px"><input type="checkbox" data-fing="${g}" data-fk="on" ${cfg.off?"":"checked"}> include</label>
         <div class="hint" style="font-size:12px">Auto-filled from: ${from} = <b>${qfmt(src.q)} ${G.u}</b></div></div><b class="num" data-fgt="${g}">${gt?money(gt):""}</b></div>
@@ -3729,14 +3941,16 @@ function viewRooms(){
     <section class="card">
       <div class="grid" style="gap:10px">
         <label class="f" for="roomName">Room name<input id="roomName" type="text" data-roomname="${r.id}" list="roomnames" autocomplete="off" placeholder="Pick or type a room name" value="${esc(r.name)}" style="font-size:18px;font-weight:600">${roomNameList()}</label>
+        ${setRowHTML()}
         <div class="dims">
           <label class="f" for="dl">Length (ft)<input id="dl" type="number" step="any" min="0" data-dim="l" value="${esc(r.l)}"></label>
           <label class="f" for="dw">Width (ft)<input id="dw" type="number" step="any" min="0" data-dim="w" value="${esc(r.w)}"></label>
           <label class="f" for="dh">Ceiling (ft)<input id="dh" type="number" step="any" min="0" data-dim="h" value="${esc(r.h)}"></label>
           <label class="f" for="dow" title="Open plan: length of wall that isn't there (add sides together). Taken off the perimeter and wall area - floor and ceiling stay the same.">Open / missing wall (LF)<input id="dow" type="number" step="any" min="0" data-dim="ow" value="${esc(r.ow)}" placeholder="0"></label>
-          <label class="f" for="dop">Door &amp; window openings<input id="dop" type="number" step="1" min="0" data-dim="open" value="${esc(r.open)}" placeholder="${protMeasures(r,JOB,tr.lines.filter(l=>!l.prot)).open} (auto)"></label>
+          ${+r.open>0&&!d.op.list?`<label class="f" for="dop">Door &amp; window openings<input id="dop" type="number" step="1" min="0" data-dim="open" value="${esc(r.open)}" placeholder="${protMeasures(r,JOB,tr.lines.filter(l=>!l.prot)).open} (auto)"></label>`:""}
           <div class="dimout num" id="dimout">${dimText(d)}</div>
         </div>
+        ${roomDescHTML(r)}
         ${JOB.rooms.length>1?`<div class="row copyrow"><label class="f" for="copyFrom" style="max-width:340px">Copy selections from another room<select id="copyFrom" data-copyfrom="1"><option value="">- pick a room to copy -</option>${JOB.rooms.map((x,i)=>i===ROOM_IX?"":`<option value="${i}">${esc(x.name||"Room "+(i+1))}</option>`).join("")}</select></label><span class="hint" style="align-self:end">Copies every checked item and option into this room. This room keeps its name and measurements.</span></div>`:""}
         <details ${d.over?"open":""}><summary class="hint" style="cursor:pointer">Room not a rectangle? Enter the actual measurements here (these replace length × width)</summary>
           <div class="dims" style="margin-top:8px">
@@ -3803,7 +4017,8 @@ function reportHTML(job, opts={}){
         return `${S.s?`<tr class="subrow"><td class="desc">${esc(S.s)}</td><td></td><td>${st.hrs+st.plmHrs?hfmt(st.hrs+st.plmHrs):""}</td><td colspan="${cols-4}"></td><td>${qfmt(st.rcv)}</td></tr>`:""}${S.lines.map(lineRow).join("")}`; }).join("");
       return `<tr class="catrow"><td class="desc">${esc(G.label)}</td><td></td><td>${G.hrs+G.plmHrs?hfmt(G.hrs+G.plmHrs)+" h":""}</td><td colspan="${cols-4}"></td><td>${money(G.rcv)}</td></tr>${subRows}`;
     }).join("");
-    const dims = (d.has ? `<div class="rdims"><span>${qfmt(d.floor)} SF floor</span><span>${qfmt(d.sy)} SY</span><span>${qfmt(d.perim)} LF perimeter</span><span>${qfmt(d.wall)} SF walls</span></div>` : "");
+    const ot=openText(r);
+    const dims = (d.has ? `<div class="rdims"><span>${qfmt(d.floor)} SF floor</span><span>${qfmt(d.sy)} SY</span><span>${qfmt(d.perim)} LF perimeter</span><span>${qfmt(d.wall)} SF walls${d.op.list&&d.gross>d.wall?" (net of openings)":""}</span></div>` : "")+(ot?`<div class="rdims"><span>${esc(ot)}</span></div>`:"");
     return `<div class="room"><div class="rhead"><b>${esc(r.name||"Room")}</b><span>${d.rect && !d.over?`${+r.l}' × ${+r.w}'${r.h?` × ${+r.h}' ceiling`:""}`:(r.h?`${+r.h}' ceiling`:"")}</span></div>${dims}
       <table>${colg}${head}<tbody>${groups}
       <tr class="rtot"><td class="desc">Column totals</td><td></td><td>${hfmt(x.hrs+x.plmHrs)}</td><td></td><td>${qfmt(x.lab)}</td><td>${qfmt(x.mat)}</td><td>${qfmt(x.sub+x.cus)}</td>${hasTax?`<td>${qfmt(x.tax)}</td>`:""}<td>${qfmt(x.op)}</td><td>${qfmt(x.rcv)}</td></tr></tbody></table>
@@ -3964,7 +4179,7 @@ function customBuilder(){
 function viewPrices(){
   const s=JOB.settings;
   const cards=CATS.map(cat=>{
-    const its=JOB.items.filter(i=>i.g===cat.c && !INS_AREAS[i.id] && !i.trig); if(!its.length) return "";
+    const its=JOB.items.filter(i=>i.g===cat.c && !INS_AREAS[i.id] && !i.trig && !(TRIM_GROUPS.includes(i.fin)&&(!!i.fpart!==!!JOB.trim2)) && !(i.v2&&!JOB.trim2) && i.id!=="fin_rw_prep"); if(!its.length) return "";
     if(cat.c==="SKL") return sklCard(cat,its,s);
     const subs=cat.subs.concat([...new Set(its.map(i=>i.s).filter(x=>!cat.subs.includes(x)))]);
     const rows=subs.map(sn=>{const si=its.filter(i=>i.s===sn); return si.length?`<tr><td colspan="12" class="sub">${esc(sn)}</td></tr>`+si.map(it=>pbRow(it,s)).join(""):"";}).join("");
@@ -4055,6 +4270,13 @@ document.addEventListener("click", async e=>{
   else if(a==="cxsave"){ cxSave(b.dataset.kind,b.dataset.item,b.dataset.g||""); }
   else if(a==="cxreset"){ cxSet(b.dataset.kind,b.dataset.item,b.dataset.g||"",null); document.getElementById("pbModal")?.remove(); touch(); render(); toast("Back to your price book for this room"); }
   else if(a==="copyroom"){ document.getElementById("pbModal")?.remove(); copyRoom(+b.dataset.src); }
+  else if(a==="opnadd"){ const r=JOB.rooms[ROOM_IX], k=b.dataset.k; r[k]=r[k]||[]; r[k].push(k==="dr"?{n:1,t:"hinge",w:32,h:80}:{n:1,w:36,h:48}); touch(); render(); }
+  else if(a==="opndel"){ const r=JOB.rooms[ROOM_IX]; (r[b.dataset.k]||[]).splice(+b.dataset.i,1); touch(); render(); }
+  else if(a==="setsave"){ askSetSave(); }
+  else if(a==="setsavego"){ setSaveGo(); }
+  else if(a==="setgo"){ setApplyGo(b.dataset.set, b.dataset.rooms.split(",").map(Number), b.dataset.mode); }
+  else if(a==="setdel"){ const S=getSets().find(x=>x.id===b.dataset.id); if(S) askModal(`Delete the set "${esc(S.name)}"?`,`<p class="hint">Rooms it was already applied to keep their items. This only removes the saved set.</p>`,`<button class="btn" type="button" data-act="resetcancel">Cancel</button><button class="btn primary danger" type="button" data-act="setdelgo" data-id="${esc(S.id)}">Delete set</button>`); }
+  else if(a==="setdelgo"){ putSets(getSets().filter(x=>x.id!==b.dataset.id)); document.getElementById("pbModal")?.remove(); render(); toast("Set deleted"); }
   else if(a==="viewclient"){ SHOW.client=!SHOW.client; render(); window.scrollTo(0,0); }
   else if(a==="lnsave"){ lnEditSave(b.dataset.lk); }
   else if(a==="lnreset"){ lnEditReset(b.dataset.lk); }
@@ -4177,7 +4399,7 @@ document.addEventListener("change", e=>{
   if(el.id==="glDollar"){ const rt=+JOB.settings.rate||0, v=+el.value; if(rt>0&&v>=0){ JOB.settings.glPct=r2(v/rt*100*10000)/10000; touch(); } render(); return; }
   if(el.dataset.path==="settings.glPct"||el.dataset.path==="settings.rate"){ render(); return; }
   if(el.dataset.fprod){ render(); return; }
-  if(el.dataset.qty){ const it=JOB.items.find(i=>i.id===el.dataset.qty); if(it&&(it.trig||FIN_SRC_IDS.has(it.id)||NET_FILL[it.fill])){ render(); return; } }
+  if(el.dataset.qty){ const it=JOB.items.find(i=>i.id===el.dataset.qty); if(it&&(it.trig||FIN_SRC_IDS.has(it.id)||NET_FILL[itemFill(it.id)||it.fill])){ render(); return; } }
   if((el.dataset.mat&&RECIPES[el.dataset.mat])||(el.dataset.pb&&el.dataset.k==="m"&&RECIPES[el.dataset.pb])){ render(); return; }
   if(el.id==="roomCount" || el.dataset.dim){ render(); return; }
   if(el.dataset.roomname){ const r=JOB.rooms.find(x=>x.id===el.dataset.roomname); if(r){ const before=JOB.rooms.map(x=>x.name).join("|"); numberRoomName(JOB,r); if(JOB.rooms.map(x=>x.name).join("|")!==before){ touch(); render(); } } return; }
@@ -4238,6 +4460,14 @@ document.addEventListener("change", e=>{
     touch(); render(); return; }
   if(el.dataset.scall){ JOB.scopeAll[el.dataset.scall]=el.checked; if(!el.checked) delete JOB.scopeAll[el.dataset.scall]; touch(); render(); return; }
   if(el.dataset.scroom){ const r=JOB.rooms.find(x=>x.id===el.dataset.scroom); r.scope=r.scope||{}; if(el.checked) r.scope[el.dataset.k]=true; else delete r.scope[el.dataset.k]; touch(); render(); return; }
+  if((el.dataset.preset!==undefined||el.dataset.presetall) && el.value.startsWith("set:")){ const id=el.value.slice(4); el.value="";
+    askSetApply(id, el.dataset.presetall ? JOB.rooms.map((_,i)=>i) : [JOB.rooms.findIndex(x=>x.id===el.dataset.preset)]); return; }
+  if(el.dataset.setapply){ const id=el.value; el.value=""; if(id) askSetApply(id,[ROOM_IX]); return; }
+  if(el.dataset.setname){ const L=getSets().slice(), x=L.find(y=>y.id===el.dataset.setname), v=el.value.trim(); if(x&&v){ x.name=v; putSets(L); toast("Set renamed"); } else if(x) el.value=x.name; return; }
+  if(el.dataset.opn){ const [k,i,f]=el.dataset.opn.split(":"), r=JOB.rooms[ROOM_IX]; const x=(r[k]||[])[+i]; if(!x) return;
+    if(f==="sz"){ if(el.value==="c") x.cus=true; else { const [w,h]=el.value.split("x").map(Number); x.w=w; x.h=h; delete x.cus; } }
+    else if(f==="co") x.co=el.checked; else if(f==="t") x.t=el.value; else x[f]=el.value;
+    touch(); render(); return; }
   if(el.dataset.preset!==undefined && el.value){ const r=JOB.rooms.find(x=>x.id===el.dataset.preset); r.scope=r.scope||{}; for(const k of PRESETS[el.value]) r.scope[k]=true; touch(); render(); toast(`${el.value} scope added to ${r.name||"room"}`); return; }
   if(el.dataset.presetall && el.value){ for(const k of PRESETS[el.value]) JOB.scopeAll[k]=true; touch(); render(); toast(`${el.value} scope added to every room`); return; }
   if(el.id==="showAll"){SHOW.all=el.checked; render(); return;}
