@@ -120,7 +120,8 @@ textarea{min-height:64px;resize:vertical}
 .pb.matcat input,.pb.ins input{width:96px}
 .pb.matcat input.mname,.pb.matcat input.msold,.pb.matcat .mdgrid input{text-align:left;font-family:inherit;font-size:13px}
 .pb.matcat{table-layout:fixed;width:100%}.pb.matcat th:nth-child(1){width:auto}.pb.matcat th:nth-child(2){width:150px}.pb.matcat th:nth-child(3){width:90px}.pb.matcat th:nth-child(4){width:125px}.pb.matcat th:nth-child(5){width:105px}.pb.matcat input.msold{width:100%!important}.pb.matcat td:not(:first-child){white-space:nowrap}.pb.matcat td.r input[data-matp],.pb.matcat td.r input[data-fprod]{width:90px}
-.pb.matcat input.mname{width:100%}.pb.matcat input.msold{width:130px}.pb.matcat input.mper{width:70px}
+.pb.matcat input.mname{width:100%}.cmname{display:flex;gap:6px;align-items:center}.cmname input{flex:1}
+.pb.matcat tr.cmrow td:first-child{box-shadow:inset 3px 0 0 #b7791f}.pb.matcat td.r input[data-cmat][data-k="p"]{width:90px}.pb.matcat tr.maddrow td{border-top:0;padding:4px 6px 10px}.pb.matcat input.msold{width:130px}.pb.matcat input.mper{width:70px}
 .pb.matcat tr.mdet td{background:#f7f9fb;border-top:0}.mdgrid{display:grid;grid-template-columns:minmax(160px,1fr) minmax(120px,.8fr) minmax(200px,2fr);gap:8px}
 .mdgrid label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:2px}.pb.matcat .mdgrid input{width:100%;text-align:left}
 .mdbtn{white-space:nowrap}.mddot{color:#1d6fb8;font-weight:700}
@@ -424,7 +425,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261130-224441";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261130-225258";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -1448,11 +1449,17 @@ function matCatalogCard(){
   const groups=MAT_GROUPS.concat(extra.length?[{t:"Other products",c:"#555",subs:[["",extra]]}]:[]);
   const head=`<thead><tr><th class="l">Product</th><th class="l">Sold as</th><th title="How many of the line's units one package covers">Per package</th><th>Your price</th><th></th></tr></thead>`;
   const body=groups.map((g,i)=>{
-    const inner = g.ins ? insPricesTable() : `<div class="tablewrap"><table class="pb matcat">${head}<tbody>${g.subs.map(([sn,l])=>{ const rows=matRowsHTML(l); return rows?(sn?`<tr><td colspan="5" class="msub">${esc(sn)}</td></tr>`:"")+rows:""; }).join("")}</tbody></table></div>`;
+    // your custom materials sit in the subcategory you put them in; each subcategory has its own "+ Add" button
+    const cms=Object.entries(JOB.settings.cmat||{}).filter(([,c])=>c.ban===g.t), names=(g.subs||[]).map(([sn])=>sn).filter(Boolean);
+    const loose=cms.filter(([,c])=>!c.sub||!names.includes(c.sub)), hasBlank=(g.subs||[]).some(([sn])=>!sn);
+    const addRow=sn=>`<tr class="maddrow"><td colspan="5"><button class="btn small" type="button" data-act="newcmat" data-ban="${esc(g.t)}" data-sub="${esc(sn)}">+ Add custom material${sn?` to ${esc(sn)}`:""}</button></td></tr>`;
+    const inner = g.ins ? insPricesTable() : `<div class="tablewrap"><table class="pb matcat">${head}<tbody>${(g.subs||[]).map(([sn,l])=>{
+        const mine=sn?cms.filter(([,c])=>c.sub===sn):loose, rows=matRowsHTML(l)+cmRowsHTML(mine); if(!rows&&!sn) return "";
+        return (sn?`<tr><td colspan="5" class="msub">${esc(sn)}</td></tr>`:"")+rows+addRow(sn); }).join("")}${!hasBlank&&loose.length?`<tr><td colspan="5" class="msub">Your custom materials</td></tr>${cmRowsHTML(loose)}`:""}</tbody></table></div>`;
     const note = i===0 ? `<p class="hint" style="margin:8px 0">Paint lines in the rooms use the product marked "used by the paint lines"; the automatic finish steps use whichever product you pick in the room. Spraying uses ${Math.round((FIN_OVERSPRAY.spray-1)*100)}% more material (overspray). <b>Application method - labor time compared with brush &amp; roll:</b> Spray &amp; back-roll: coats ×0.75, cut-in ×0.5, masking ×2.5 · Spray: coats ×0.5, cut-in ×0.3, masking ×3.75.</p>`
       : g.ins ? `<p class="hint" style="margin:8px 0">Batts and board are your crew's labor plus Home Depot material. Spray foam, blown-in, dense-pack and attic vacuuming are installed by an insulation sub - an installed allowance range per unit until you have their quote.</p>` : "";
-    const cm=cmatRowsHTML(g.t);
-    return `<details class="matgrp" id="mg_${i}"><summary class="matban" style="background:${g.c}">${esc(g.t)}</summary>${note}${inner}${cm}<div style="padding:8px 0"><button class="btn small" type="button" data-act="newcmat" data-ban="${esc(g.t)}">+ Add a custom material to ${esc(g.t)}</button></div></details>`;
+    const cm=g.ins?cmatRowsHTML(g.t)+`<div style="padding:8px 0"><button class="btn small" type="button" data-act="newcmat" data-ban="${esc(g.t)}">+ Add custom material to ${esc(g.t)}</button></div>`:"";
+    return `<details class="matgrp" id="mg_${i}"><summary class="matban" style="background:${g.c}">${esc(g.t)}</summary>${note}${inner}${cm}</details>`;
   }).join("");
   return `<section class="card pbcard" id="matcard"><h2>Materials &amp; products <small class="hint">· every product the lines are built from - change a price and every line that uses it updates</small></h2>
     <p class="hint" style="margin-bottom:8px">Home Depot (Beaverton) for general materials, Miller Paint / Sherwin-Williams for paint. Edit any product's name, what it's sold as, how much one package covers and its price right on the row; "▸ details" opens its store, SKU and notes. Changes are highlighted and saved in your price book. Typing your own material price on a single item (Production rates) overrides these for that item.</p>
@@ -2737,14 +2744,15 @@ function wzOpen(o){
     mat:{mode:o.matk?"custom":"none", k:o.matk||"", use:1, m:"", lo:"", hi:"", n:{n:"",pkg:"sheet",p:"",cov:"",cu:"SF",ban:catBanner(g)}}};
   wzRender();
 }
-function wzOpenMat(o){ WZ={kind:"mat", linkTo:o.linkTo||"", n:{n:"",pkg:"each",p:"",cov:1,cu:"EA",ban:o.ban||bannerTitles()[0]}}; wzRender(); }
+function wzOpenMat(o){ WZ={kind:"mat", linkTo:o.linkTo||"", n:{n:"",pkg:"each",p:"",cov:1,cu:"EA",ban:o.ban||bannerTitles()[0],sub:o.sub||""}}; wzRender(); }
 const WZ_STEPS=["The work","Labor","Material","Review"];
 function wzSet(path,v){ const ks=path.split("."); let o=WZ; for(let i=0;i<ks.length-1;i++) o=o[ks[i]]; o[ks.at(-1)]=v; }
 function wzField(el,changed){
   const v=el.type==="checkbox"?el.checked:el.value; wzSet(el.dataset.wz,v);
   if(el.dataset.wz==="it.prod"){ const x=document.querySelector('[data-wz="it.h"]'); if(x&&+v>0){ x.value=+(1/+v).toFixed(5); WZ.it.h=x.value; } }
   if(el.dataset.wz==="it.h"){ const x=document.querySelector('[data-wz="it.prod"]'); if(x) x.value=+v>0?+(1/+v).toFixed(2):""; }
-  if(el.dataset.wz==="it.g"){ WZ.it.s="Custom"; if(WZ.mat) WZ.mat.n.ban=catBanner(v); }
+  if(el.dataset.wz==="it.g"){ WZ.it.s="Custom"; if(WZ.mat){ WZ.mat.n.ban=catBanner(v); WZ.mat.n.sub=""; } }
+  if(el.dataset.wz==="n.ban"||el.dataset.wz==="mat.n.ban"){ const N=el.dataset.wz==="n.ban"?WZ.n:WZ.mat.n; N.sub=""; wzRender(); return; }
   if(changed && (el.tagName==="SELECT"||el.type==="radio")) wzRender();
 }
 function wzItem(){ // the work line as it will be saved
@@ -2824,10 +2832,11 @@ function matFields(pre,N){
     <label class="f">Your price ($ per package)<input type="number" step="0.01" min="0" data-wz="${pre}.p" value="${esc(N.p)}"></label>
     <label class="f">One package covers<input type="number" step="any" min="0" data-wz="${pre}.cov" value="${esc(N.cov)}"></label>
     <label class="f">Covers unit<select data-wz="${pre}.cu">${["SF","LF","EA","SY","gallon","each"].map(u=>`<option ${u===N.cu?"selected":""}>${u}</option>`).join("")}</select></label></div>
-    <label class="f">Material pricing category<select data-wz="${pre}.ban">${bannerTitles().map(t=>`<option ${t===N.ban?"selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+    <div class="row" style="gap:10px;flex-wrap:wrap"><label class="f">Material pricing category<select data-wz="${pre}.ban">${bannerTitles().map(t=>`<option ${t===N.ban?"selected":""}>${esc(t)}</option>`).join("")}</select></label>
+    ${(()=>{ const G=MAT_GROUPS.find(g=>g.t===N.ban), subs=((G&&G.subs)||[]).map(([sn])=>sn).filter(Boolean); return subs.length?`<label class="f">Subcategory<select data-wz="${pre}.sub"><option value="">Your custom materials (end of the section)</option>${subs.map(t=>`<option ${t===N.sub?"selected":""}>${esc(t)}</option>`).join("")}</select></label>`:""; })()}</div>`;
 }
 function newCmat(N){
-  const k=newId("cm"); const c={n:N.n.trim(),pkg:(N.pkg||"each").trim(),p:+N.p||0,cov:+N.cov||1,cu:N.cu||"EA",ban:N.ban||bannerTitles()[0],upd:today()};
+  const k=newId("cm"); const c={n:N.n.trim(),pkg:(N.pkg||"each").trim(),p:+N.p||0,cov:+N.cov||1,cu:N.cu||"EA",ban:N.ban||bannerTitles()[0],sub:N.sub||"",upd:today()};
   JOB.settings.cmat=JOB.settings.cmat||{}; JOB.settings.cmat[k]=c; bookPutMat(k,c); regCustom(JOB); return k;
 }
 function wzSave(){
@@ -2866,6 +2875,12 @@ function delCst(id){ document.getElementById("pbModal")?.remove(); JOB.items=JOB
   if(DEFS&&DEFS.items){ DEFS.items=DEFS.items.filter(i=>i.id!==id); pbQueue(); } if(PB_VIEWS.includes(VIEW)) pbRebase(); touch(); render(); toast("Custom line deleted"); }
 
 /* ----- Material pricing: custom rows under their banner ----- */
+function cmRowsHTML(list){ return list.map(([k,c])=>`<tr class="cmrow" data-cmrowmp="${k}">
+    <td><div class="cmname"><input type="text" class="mname" data-cmat="${k}" data-k="n" value="${esc(c.n)}" aria-label="Custom material name"><span class="tag ctag${isOld(c.upd)?" old":""}" title="Your custom material">Custom${isOld(c.upd)?" · check price":""}</span></div></td>
+    <td><input type="text" class="msold" data-cmat="${k}" data-k="pkg" value="${esc(c.pkg)}" aria-label="Sold as"></td>
+    <td class="r"><input type="number" step="any" min="0" class="mper" data-cmat="${k}" data-k="cov" value="${esc(c.cov)}" aria-label="How much one ${esc(c.pkg)} covers" title="How many ${esc(c.cu||"units")} one ${esc(c.pkg)} covers"></td>
+    <td class="r">$ <input type="number" step="0.01" min="0" data-cmat="${k}" data-k="p" value="${esc(c.p)}" aria-label="${esc(c.n)} price"></td><td>${mdBtn(k)}</td></tr>`+
+    matDetRow(k,c.n,5,`One ${esc(c.pkg)} covers ${qfmt(c.cov)} ${esc(c.cu||"")}. Updated ${esc(updTxt(c.upd))} · <a href="#" data-act="go" data-view="custom">more on Custom Items</a> `)).join(""); }
 function cmatRowsHTML(ban){
   const rows=Object.entries(JOB.settings.cmat||{}).filter(([,c])=>c.ban===ban); if(!rows.length) return "";
   return `<div class="tablewrap"><table class="pb matcat"><thead><tr><th class="l">Your custom materials</th><th class="l">Sold as</th><th>Your price</th><th></th></tr></thead><tbody>${rows.map(([k,c])=>`<tr>
@@ -4358,7 +4373,7 @@ document.addEventListener("click", async e=>{
   else if(a==="addsub"){const r=JOB.rooms[ROOM_IX]; (r.subs=r.subs||[]).push({on:true,trade:"Plumber",d:"",q:1,u:"EA",p:""}); touch(); render();}
   else if(a==="delsub"){JOB.rooms[ROOM_IX].subs.splice(+b.dataset.i,1); touch(); render();}
   else if(a==="wzopen"){ wzOpen({g:b.dataset.g, s:b.dataset.s||"", q:b.dataset.q||"", room:VIEW==="rooms"}); }
-  else if(a==="newcmat"){ wzOpenMat({ban:b.dataset.ban||""}); }
+  else if(a==="newcmat"){ wzOpenMat({ban:b.dataset.ban||"",sub:b.dataset.sub||""}); }
   else if(a==="wznext"){ wzStep(1); }
   else if(a==="wzback"){ wzStep(-1); }
   else if(a==="wzsave"){ wzSave(); }
