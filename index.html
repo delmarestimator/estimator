@@ -118,6 +118,12 @@ textarea{min-height:64px;resize:vertical}
 .pb td{border-bottom:1px solid var(--line);padding:4px 6px}
 .pb input{padding:4px 6px;text-align:right;font-family:var(--font-num);width:74px}
 .pb.matcat input,.pb.ins input{width:96px}
+.pb.matcat input.mname,.pb.matcat input.msold,.pb.matcat .mdgrid input{text-align:left;font-family:inherit;font-size:13px}
+.pb.matcat{table-layout:fixed;width:100%}.pb.matcat th:nth-child(1){width:auto}.pb.matcat th:nth-child(2){width:150px}.pb.matcat th:nth-child(3){width:90px}.pb.matcat th:nth-child(4){width:125px}.pb.matcat th:nth-child(5){width:105px}.pb.matcat input.msold{width:100%!important}.pb.matcat td:not(:first-child){white-space:nowrap}.pb.matcat td.r input[data-matp],.pb.matcat td.r input[data-fprod]{width:90px}
+.pb.matcat input.mname{width:100%}.pb.matcat input.msold{width:130px}.pb.matcat input.mper{width:70px}
+.pb.matcat tr.mdet td{background:#f7f9fb;border-top:0}.mdgrid{display:grid;grid-template-columns:minmax(160px,1fr) minmax(120px,.8fr) minmax(200px,2fr);gap:8px}
+.mdgrid label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:2px}.pb.matcat .mdgrid input{width:100%;text-align:left}
+.mdbtn{white-space:nowrap}.mddot{color:#1d6fb8;font-weight:700}
 .pb:not(.matcat):not(.ins) input{width:86px;min-width:86px;padding:4px 5px}
 .pb:not(.matcat):not(.ins) td:first-child{min-width:150px}
 .pb:not(.matcat):not(.ins) thead th{white-space:normal}
@@ -342,6 +348,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 .rp td.desc{text-align:left;white-space:normal}
 .rp td.no{color:#8a94a0;width:22px;text-align:right}
 .rp tr{break-inside:avoid}
+.rp .storehd{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding:6px 8px;background:#173a57;color:#fff;font-size:12.5px;border-radius:3px}.rp .storehd span{font-size:11px;opacity:.9}
 .rp tr.catrow td{background:#e7eef5;font-weight:bold;color:#173a57;font-size:11.5px;padding:6px 6px 5px;border-top:2px solid #173a57;text-transform:uppercase;letter-spacing:.05em}
 .rp tr.subrow td{font-size:9.5px;color:#173a57;font-weight:bold;padding:6px 4px 3px;border-bottom:1px solid #c9d5e1}
 .rp tr.subrow td.desc{padding-left:10px;border-left:3px solid #4f7ca3}
@@ -417,7 +424,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261129-205922";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261130-224441";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -1409,32 +1416,46 @@ const MAT_GROUPS = [
   {t:"Exterior", c:"#3d5a80", subs:[["",["housewrap","sidnail","x_ext_siding","x_ext_trim","deckfast","dryvent"]]]},
   {t:"Insulation", c:"#9b2f3f", ins:true}
 ];
+const MD_OPEN=new Set();   // product rows with their details open (until you leave the page)
+function matDetRow(k,name,cols,extra){ const I=matInfo(k), D=((JOB.settings.matD||{})[k])||{}, open=MD_OPEN.has(k), dflt=matDefStore(k);
+  return `<tr class="mdet" data-mdet="${esc(k)}"${open?"":" hidden"}><td colspan="${cols}"><div class="mdgrid">
+    <label>Store<input type="text" data-matd="${esc(k)}" data-f="store" value="${esc(I.store)}"${D.store!=null&&D.store!==dflt?' class="chg"':""} aria-label="Store for ${esc(name)}"></label>
+    <label>SKU / item #<input type="text" data-matd="${esc(k)}" data-f="sku" value="${esc(I.sku)}"${D.sku!=null&&D.sku!==(MAT_SKU[k]||"")?' class="chg"':""} aria-label="SKU for ${esc(name)}"></label>
+    <label class="mdnote">Notes<input type="text" data-matd="${esc(k)}" data-f="note" value="${esc(I.note)}"${D.note!=null&&D.note!==(MAT_NOTE[k]||"")?' class="chg"':""} aria-label="Notes for ${esc(name)}"></label></div>
+    <div class="hint" style="font-size:12px;margin-top:4px">${extra||""}${Object.keys(D).length?` <button class="btn small" type="button" data-act="matdreset" data-k="${esc(k)}">Back to the built-in details</button>`:""}</div></td></tr>`; }
+function mdBtn(k){ const I=matInfo(k), D=((JOB.settings.matD||{})[k])||{}, has=I.sku||I.note||D.store!=null, open=MD_OPEN.has(k);
+  return `<button class="btn small mdbtn" type="button" data-act="mdet" data-k="${esc(k)}" aria-expanded="${open}">${open?"▾":"▸"} details${has?' <span class="mddot" title="Has store, SKU or notes filled in">•</span>':""}</button>`; }
 function matRowsHTML(list){
-  const S=JOB.settings;
+  const S=JOB.settings, MD=S.matD||{};
   return list.map(x=>{
-    if(x&&x.fp){ const G={prod:x.fp}, link=Object.entries(PROD_LINK).find(([,v])=>v[0]===x.fp);
-      return FIN_PRODUCTS[x.fp].map(p=>{ const v=(S.finProd||{})[p[0]]??p[2], ch=+v!==p[2];
-        return `<tr><td>${esc(p[1])}${link&&link[1][1]===p[0]?` <span class="tag">used by the paint lines</span>`:""}</td><td>gallon</td>
-          <td class="r">$ <input type="number" step="0.01" min="0" data-fprod="${p[0]}" value="${esc(v)}" aria-label="${esc(p[1])} price per gallon"${ch?' class="chg"':""}></td><td class="hint" style="font-size:12px">${ch?`default ${money(p[2])}`:""}</td></tr>`; }).join(""); }
-    const M=MATS[x]; if(!M) return ""; const v=matP(S,x), ch=v!==M[2];
-    return `<tr><td>${esc(M[0])}${M[4]!=="PNT"?` <a class="hd" href="https://www.homedepot.com/s/${encodeURIComponent(M[0].replace(/\(.*?\)/g,""))}" target="_blank" rel="noopener">check price ↗</a>`:""}</td><td>${esc(M[1])}</td>
-      <td class="r">$ <input type="number" step="0.01" min="0" data-matp="${x}" value="${v}" aria-label="${esc(M[0])} price per ${esc(M[1])}"${ch?' class="chg"':""}></td><td class="hint" style="font-size:12px">${ch?`default ${money(M[2])}`:""}</td></tr>`;
+    if(x&&x.fp){ const link=Object.entries(PROD_LINK).find(([,v])=>v[0]===x.fp);
+      return FIN_PRODUCTS[x.fp].map(p=>{ const v=(S.finProd||{})[p[0]]??p[2], ch=+v!==p[2], k="fp:"+p[0], nch=MD[k]&&MD[k].n;
+        return `<tr><td><input type="text" class="mname${nch?" chg":""}" data-matd="${esc(k)}" data-f="n" value="${esc(p[1])}" aria-label="Product name">${link&&link[1][1]===p[0]?` <span class="tag">used by the paint lines</span>`:""}</td><td>gallon</td><td class="r hint">1</td>
+          <td class="r">$ <input type="number" step="0.01" min="0" data-fprod="${p[0]}" value="${esc(v)}" aria-label="${esc(p[1])} price per gallon"${ch?' class="chg"':""}></td><td>${mdBtn(k)}</td></tr>`+matDetRow(k,p[1],5,`${ch?`Built-in price ${money(p[2])}. `:""}${nch?`Built-in name: ${esc(FP_DEF[k]||"")}. `:""}`); }).join(""); }
+    const M=MATS[x]; if(!M) return ""; const v=matP(S,x), ch=v!==M[2], d=MD[x]||{}, f=MAT_DEF[x]||[M[0],M[1],M[3]];
+    const link=M[4]!=="PNT"?`<a class="hd" href="https://www.homedepot.com/s/${encodeURIComponent((matInfo(x).sku||M[0]).replace(/\(.*?\)/g,""))}" target="_blank" rel="noopener">check price at Home Depot ↗</a> `:"";
+    const lined=x.startsWith("x_")?JOB.items.find(i=>i.id===x.slice(2)):null;
+    return `<tr><td><input type="text" class="mname${d.n?" chg":""}" data-matd="${x}" data-f="n" value="${esc(M[0])}" aria-label="Product name"></td>
+      <td><input type="text" class="msold${d.s?" chg":""}" data-matd="${x}" data-f="s" value="${esc(M[1])}" aria-label="Sold as"></td>
+      <td class="r"><input type="number" step="any" min="0" class="mper${+d.per>0?" chg":""}" data-matd="${x}" data-f="per" value="${esc(M[3])}" aria-label="How many of the line's units one ${esc(M[1])} covers" title="How many of the line's units one ${esc(M[1])} covers - e.g. 8 for an 8 ft piece used by the foot. Most products: 1"></td>
+      <td class="r">$ <input type="number" step="0.01" min="0" data-matp="${x}" value="${v}" aria-label="${esc(M[0])} price per ${esc(M[1])}"${ch?' class="chg"':""}></td><td>${mdBtn(x)}</td></tr>`+
+      matDetRow(x,M[0],5,`${link}${ch?`Built-in price ${money(M[2])}. `:""}${d.n||d.s||+d.per>0?`Built-in: ${esc(f[0])} · ${esc(f[1])} · ${qfmt(f[2])} per package. `:""}${lined?`Room line: <i>${esc(lined.d)}</i> - renaming this product renames that line. `:""}`);
   }).join("");
 }
 function matCatalogCard(){
   const placed=new Set(MAT_GROUPS.flatMap(g=>(g.subs||[]).flatMap(([,l])=>l.filter(x=>typeof x==="string"))));
   const extra=Object.keys(MATS).filter(k=>!placed.has(k)&&!PROD_LINK[k]);
   const groups=MAT_GROUPS.concat(extra.length?[{t:"Other products",c:"#555",subs:[["",extra]]}]:[]);
-  const head=`<thead><tr><th class="l">Product</th><th class="l">Sold as</th><th>Your price</th><th></th></tr></thead>`;
+  const head=`<thead><tr><th class="l">Product</th><th class="l">Sold as</th><th title="How many of the line's units one package covers">Per package</th><th>Your price</th><th></th></tr></thead>`;
   const body=groups.map((g,i)=>{
-    const inner = g.ins ? insPricesTable() : `<div class="tablewrap"><table class="pb matcat">${head}<tbody>${g.subs.map(([sn,l])=>{ const rows=matRowsHTML(l); return rows?(sn?`<tr><td colspan="4" class="msub">${esc(sn)}</td></tr>`:"")+rows:""; }).join("")}</tbody></table></div>`;
+    const inner = g.ins ? insPricesTable() : `<div class="tablewrap"><table class="pb matcat">${head}<tbody>${g.subs.map(([sn,l])=>{ const rows=matRowsHTML(l); return rows?(sn?`<tr><td colspan="5" class="msub">${esc(sn)}</td></tr>`:"")+rows:""; }).join("")}</tbody></table></div>`;
     const note = i===0 ? `<p class="hint" style="margin:8px 0">Paint lines in the rooms use the product marked "used by the paint lines"; the automatic finish steps use whichever product you pick in the room. Spraying uses ${Math.round((FIN_OVERSPRAY.spray-1)*100)}% more material (overspray). <b>Application method - labor time compared with brush &amp; roll:</b> Spray &amp; back-roll: coats ×0.75, cut-in ×0.5, masking ×2.5 · Spray: coats ×0.5, cut-in ×0.3, masking ×3.75.</p>`
       : g.ins ? `<p class="hint" style="margin:8px 0">Batts and board are your crew's labor plus Home Depot material. Spray foam, blown-in, dense-pack and attic vacuuming are installed by an insulation sub - an installed allowance range per unit until you have their quote.</p>` : "";
     const cm=cmatRowsHTML(g.t);
     return `<details class="matgrp" id="mg_${i}"><summary class="matban" style="background:${g.c}">${esc(g.t)}</summary>${note}${inner}${cm}<div style="padding:8px 0"><button class="btn small" type="button" data-act="newcmat" data-ban="${esc(g.t)}">+ Add a custom material to ${esc(g.t)}</button></div></details>`;
   }).join("");
   return `<section class="card pbcard" id="matcard"><h2>Materials &amp; products <small class="hint">· every product the lines are built from - change a price and every line that uses it updates</small></h2>
-    <p class="hint" style="margin-bottom:8px">Home Depot (Beaverton) for general materials, Miller Paint / Sherwin-Williams for paint. Typing your own material price on a single item (below) overrides these for that item; switch it back with "use store-product price". Changed prices are highlighted.</p>
+    <p class="hint" style="margin-bottom:8px">Home Depot (Beaverton) for general materials, Miller Paint / Sherwin-Williams for paint. Edit any product's name, what it's sold as, how much one package covers and its price right on the row; "▸ details" opens its store, SKU and notes. Changes are highlighted and saved in your price book. Typing your own material price on a single item (Production rates) overrides these for that item.</p>
     <div class="matjump">${groups.map((g,i)=>`<button class="btn small" type="button" data-act="matjump" data-i="${i}" style="border-color:${g.c};color:${g.c}">${esc(g.t)}</button>`).join("")}</div>
     ${body}</section>`;
 }
@@ -2006,7 +2027,7 @@ function materialOrders(job,roomLineSets,apply){
         for(const c of l.rc){ const M=MATS[c.k], fam=M[5], sk=fam?String(l.v||""):"";
           const key=fam ? "K:"+fam+"|"+sk.toLowerCase()+"|$"+r2(c.price) : "M:"+c.k+(c.price!==matP(s,c.k)?"|$"+c.price:""), need=l.qty*c.use/c.cov*(it.nw?1:w); if(!(need>0)) continue;
           let g=groups.get(key);
-          if(!g){ g={key,name:fam&&PACK_NAMES[fam]?PACK_NAMES[fam]:M[0],unit:M[1],sel:sk,allow:false,cat:M[4],per:1,price:c.price,need:0,needUnits:0,rooms:[],lines:[],parts:[],u:M[1],comp:true}; groups.set(key,g); }
+          if(!g){ g={key,mk:c.k,name:fam&&PACK_NAMES[fam]?PACK_NAMES[fam]:M[0],unit:M[1],sel:sk,allow:false,cat:M[4],per:1,price:c.price,need:0,needUnits:0,rooms:[],lines:[],parts:[],u:M[1],comp:true}; groups.set(key,g); }
           g.need+=need; g.needUnits+=need; g.parts.push({l,need}); if(!g.lines.includes(l)) g.lines.push(l);
           const rr=g.rooms.find(q=>q.name===(r.name||"Room")); if(rr) rr.qty+=need; else g.rooms.push({name:r.name||"Room",qty:need,u:M[1]}); }
         if(!P||!P.allow) continue;
@@ -2018,7 +2039,7 @@ function materialOrders(job,roomLineSets,apply){
         const rr=g.rooms.find(q=>q.name===(r.name||"Room")); if(rr) rr.qty+=l.qty; else g.rooms.push({name:r.name||"Room",qty:l.qty,u:it.u}); }
       if(!P){ if(it.r||l.custom||l.sub||!(+it.m>0)) continue; P={n:UNIT_NAMES[it.u]||it.u,per:1,lot:true}; }
       const sel=l.v||"";
-      let key,name,price,per,needUnits;
+      let key,name,price,per,needUnits,mk="";
       if(P.allow && !l.allow && l.fsFirm){   // allowance turned into a firm price on the finish schedule
         needUnits=l.qty*(it.nw?1:w); per=P.per; price=r2((l.rc?l.fsPrice:it.m)*per); name=allowName(it); key="F:"+it.id+"|"+sel.toLowerCase();
       } else if(P.allow){
@@ -2029,13 +2050,13 @@ function materialOrders(job,roomLineSets,apply){
         needUnits=l.qty*(it.nw?1:w);
         if(P.prod){ const G=FIN_GROUPS[it.fin], cfg=finCfg(r,it.fin); price=l.fsGal||finProdPrice(s,G,cfg.product); per=price/it.m;
           const pr=finProdList(G).find(p=>p[0]===cfg.product);
-          if(G.prod==="wall"){ name=PACK_NAMES.wallpaint; key="K:wallpaint|"+sel.toLowerCase()+"|$"+r2(price); }
-          else { name=(pr?pr[1]:"Coating")+(cfg.sheen?`, ${cfg.sheen.toLowerCase()}`:""); key="P:"+G.prod+":"+cfg.product+":"+(cfg.sheen||"")+"|"+sel.toLowerCase(); } }
-        else if(P.price){ price=l.fsGal||P.price; per=price/it.m; name=PACK_NAMES[P.k]||shortName(it); key="K:"+(P.k||it.id)+"|"+sel.toLowerCase()+"|$"+r2(price); }
+          if(G.prod==="wall"){ name=PACK_NAMES.wallpaint; mk="wallpaint"; key="K:wallpaint|"+sel.toLowerCase()+"|$"+r2(price); }
+          else { mk="fp:"+cfg.product; name=(pr?pr[1]:"Coating")+(cfg.sheen?`, ${cfg.sheen.toLowerCase()}`:""); key="P:"+G.prod+":"+cfg.product+":"+(cfg.sheen||"")+"|"+sel.toLowerCase(); } }
+        else if(P.price){ price=l.fsGal||P.price; per=price/it.m; mk=P.k||""; name=PACK_NAMES[P.k]||shortName(it); key="K:"+(P.k||it.id)+"|"+sel.toLowerCase()+"|$"+r2(price); }
         else { per=P.per; price=r2(it.m*per); name=it.pk?it.d.replace(/^Insulation - |^Sound insulation - /,"Insulation: "):P.lot?shortName(it)+(/permit|fee|haul|dump|rental|month|engineer|clean/i.test(it.d)?"":" - materials"):shortName(it); key="I:"+(it.pkKey||it.id)+"|"+sel.toLowerCase(); }
       }
       let g=groups.get(key);
-      if(!g){ g={key,name,unit:P.n,sel,allow:!!P.allow&&!!l.allow,cat:P.lot&&it.g==="GEN"&&!/^pr_/.test(it.id)?"SVC":it.g,per,price:price||0,need:0,needUnits:0,rooms:[],lines:[],plo:l.allow?l.allow.plo:0,phi:l.allow?l.allow.phi:0,u:it.u}; groups.set(key,g); }
+      if(!g){ g={key,mk,name,unit:P.n,sel,allow:!!P.allow&&!!l.allow,cat:P.lot&&it.g==="GEN"&&!/^pr_/.test(it.id)?"SVC":it.g,per,price:price||0,need:0,needUnits:0,rooms:[],lines:[],plo:l.allow?l.allow.plo:0,phi:l.allow?l.allow.phi:0,u:it.u}; groups.set(key,g); }
       g.need+=needUnits/per; g.needUnits+=needUnits; g.lines.push(l); g.parts=g.parts||[]; g.parts.push({l,need:needUnits/per});
       const rr=g.rooms.find(q=>q.name===(r.name||"Room")); if(rr) rr.qty+=l.qty; else g.rooms.push({name:r.name||"Room",qty:l.qty,u:it.u});
     }
@@ -2184,6 +2205,32 @@ for(const [id,P] of Object.entries(PACK)){ if(P.per && !P.allow && !P.k && !RECI
   MATS["x_"+id]=[shortName(it), P.n, r2(it.m*P.per), P.per, /^ext/.test(id)?"EXT":/^str/.test(id)?"CAB":"FNC"];
   RECIPES[id] = /^ext_siding/.test(id) ? [["x_"+id,1],["sidnail",1]] : /^ext/.test(id) ? [["x_"+id,1],["extcaulk",0.5]] : /handrail/.test(id) ? [["x_"+id,1],["railbr",0.25],["screws",1]] : [["x_"+id,1],["brad",1],["glue",0.5]];
 } }
+/* A line's own product (baseboard stock, crown, siding...) carries the line's full description, minus the labor words.
+   splitLabor('Baseboard - 4" flat, primed finger-jointed, install') -> ['Baseboard - 4" flat, primed finger-jointed', ', install'] */
+function splitLabor(d){ const m=String(d||"").match(/(,? - install.*|, install.*|, coped.*| with brackets)$/); return m?[d.slice(0,m.index),m[0]]:[String(d||""),""]; }
+for(const k of Object.keys(MATS)) if(k.startsWith("x_")){ const it=DEFAULT_ITEMS.find(i=>i.id===k.slice(2)); if(it) MATS[k][0]=splitLabor(it.d)[0]; }
+// store prices checked Nov 2026 (Home Depot online, Ace for joint compound) - see the notes on each product
+Object.entries({stud:3.26, stud10:5.82, dw12:15.58, mudap:25, pcase7:6.98, shellac:74.98, oilsb:40,
+  x_fnc_p314:12.88, x_fnc_fj4:15.48, x_fnc_shoe:4.68, x_fnc_crownp:16.98, x_fnc_chair:15.28}).forEach(([k,v])=>{ if(MATS[k]) MATS[k][2]=v; });
+if(MATS.x_fnc_p514){ MATS.x_fnc_p514[1]="8 ft piece"; MATS.x_fnc_p514[2]=19.68; MATS.x_fnc_p514[3]=8; if(PACK.fnc_p514) PACK.fnc_p514={...PACK.fnc_p514,n:"8 ft piece",per:8}; }
+const PAINT_STORE_KEYS=new Set(["wallpaint","ceilpaint","trimpaint","extpaint","extstain","pva","latexpr","shellac","oilsb","bondpr","enund","oilund","extpr","stain","cond","sealer","clear","stripper","degloss","wpsize","hwfin"]);
+const MILLWORK_KEYS=new Set(["x_fnc_cove2","x_fnc_s314","x_fnc_s514","x_fnc_crowns","scase7","sstool"]);
+const MAT_SKU={pcase7:"375351", mudap:"258725"};
+const MAT_NOTE={
+  stud:"2x4 x 8' Prime Stud", stud10:"2x4 x 10' #2 & better SPF", dw12:"USG Sheetrock UltraLight 1/2\" x 4 x 8", mudap:"USG Sheetrock All Purpose, green lid",
+  pcase7:"Woodgrain WM 356, 11/16\" x 2-1/4\" x 84\"", shellac:"Zinsser B-I-N, model 320991", latexpr:"Zinsser Bulls Eye 1-2-3, model 2001", oilsb:"Zinsser Cover Stain",
+  x_fnc_p314:"Woodgrain WM 623, 9/16\" x 3-1/4\" x 8'", x_fnc_fj4:"Alexandria WM 662, 9/16\" x 3-1/2\" x 8' - HD Internet #205958757", x_fnc_p514:"Woodgrain 1866, 9/16\" x 5-1/4\" x 8' - HD Internet #203209462",
+  x_fnc_shoe:"Woodgrain WM 126, 1/2\" x 3/4\" x 8' - HD Internet #206178777", x_fnc_crownp:"Woodgrain WM 49, 9/16\" x 3-5/8\" x 8' - HD Internet #203209442", x_fnc_chair:"Woodgrain WG 1001, 11/16\" x 2-3/4\" x 8' - HD Internet #203209385",
+  x_fnc_cove2:"Millwork yard, by the foot", x_fnc_s314:"Millwork yard, by the foot", x_fnc_s514:"Millwork yard, by the foot", x_fnc_crowns:"Millwork yard, by the foot", scase7:"Millwork yard", sstool:"Millwork yard" };
+const matDefStore = k => PAINT_STORE_KEYS.has(k)||String(k).startsWith("fp:") ? "Miller Paint / Sherwin-Williams" : MILLWORK_KEYS.has(k) ? "Millwork yard" : "Home Depot (Beaverton)";
+function matInfo(k,s){ const d=(((s||(typeof JOB!=="undefined"&&JOB?JOB.settings:{}))||{}).matD||{})[k]||{};
+  return {store:d.store??matDefStore(k), sku:d.sku??(MAT_SKU[k]||""), note:d.note??(MAT_NOTE[k]||"")}; }
+// your edits to a product's name, "sold as" and amount per package (Material pricing) - applied over the built-in catalog
+const MAT_DEF={}, FP_DEF={};
+function applyMatD(job){ const D=(job&&job.settings&&job.settings.matD)||{};
+  for(const k of Object.keys(MATS)){ if(k.startsWith("cm-")) continue; if(!MAT_DEF[k]) MAT_DEF[k]=[MATS[k][0],MATS[k][1],MATS[k][3]];
+    const d=D[k]||{}, f=MAT_DEF[k]; MATS[k][0]=d.n||f[0]; MATS[k][1]=d.s||f[1]; MATS[k][3]=+d.per>0?+d.per:f[2]; }
+  if(typeof FIN_PRODUCTS!=="undefined") for(const rows of Object.values(FIN_PRODUCTS)) for(const p of rows){ const key="fp:"+p[0]; if(!(key in FP_DEF)) FP_DEF[key]=p[1]; p[1]=(D[key]&&D[key].n)||FP_DEF[key]; } }
 DEFAULT_ITEMS.push(
   {id:"pnt_sblock",g:"PNT",s:"Prep",o:["pnt_walls","pnt_ceil","pnt_trim"],d:"Spot stain-block - water stains, smoke, marker, knots",u:"SF",h:0.02,m:0,fill:null},
   {id:"pnt_degloss",g:"PNT",s:"Prep",o:["pnt_trim","pnt_cab","pnt_walls"],d:"Degloss / TSP wash before painting glossy surfaces",u:"SF",h:0.01,m:0,fill:"wall"},
@@ -2212,7 +2259,7 @@ function primerSelect(def,cur,attrs){
   const set=primerSet(def); const v=cur||def;
   return `<div class="vz"><label>Primer / undercoat</label><select ${attrs}>${set.map(k=>`<option value="${k}" ${v===k?"selected":""} title="${esc(PRIMER_NOTE[k]||"")}">${esc(MATS[k][0].split(" (")[0])}${k===def?" (default)":""}</option>`).join("")}<option value="none" ${v==="none"?"selected":""}>None</option></select><span style="font-size:11px">${esc(v==="none"?"no primer":PRIMER_NOTE[v]||"")}</span></div>`;
 }
-function syncRecipePrices(job){ const s=job.settings; regCustom(job);
+function syncRecipePrices(job){ const s=job.settings; regCustom(job); applyMatD(job);
   for(const it of job.items){ if(!usesRecipe(it)) continue; const m=recipeM(it,s); if(m!=null) it.m=m; } }
 // default item prices come from the recipes (old built-in prices kept to spot prices you typed yourself)
 const OLD_M = {}; for(const it of DEFAULT_ITEMS){ OLD_M[it.id]=it.m; if(RECIPES[it.id]){ const m=recipeM(it,DEFAULT_SETTINGS); if(m!=null) it.m=m; } }
@@ -2393,6 +2440,11 @@ function cRows(rows,isHead,prefix,sumFn){
   rows.forEach(r=>{ if(isHead(r)){ flush(); cur=r; grp=[]; } else if(cur) grp.push(r); }); flush();
 }
 const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+// an item's note: built from its own product when the price lives on Material pricing (so it can't go stale)
+function itemNote(it){ if(!it||!it.n) return ""; const rc=RECIPES[it.id];
+  if(rc&&rc.length&&usesRecipe(it)&&/\$|~/.test(it.n)){ const k=rc[0][0], M=MATS[k]; if(!M) return it.n; const I=matInfo(k);
+    return `${M[0]} - ${money(matP(JOB.settings,k))} per ${M[1]}${I.store?` - ${I.store}`:""}`; }
+  return it.n; }
 function enhanceCollapse(root){
   const V=VIEW; let any=false;
   const cnt=(el,sel)=>el.querySelectorAll(sel).length;
@@ -2433,12 +2485,11 @@ function enhanceCollapse(root){
   if(V==="matprice"){
     root.querySelectorAll("details.matgrp").forEach(d=>{ const sm=d.querySelector("summary"); if(!sm) return;
       const key="mg:"+cLabel(sm); d.dataset.ck=key; d.open=!!COLL_OPEN[key];
-      const ch=cnt(d,"input.chg"), n=cnt(d,"tbody tr input");
-      cDeco(sm,ch?plural(ch,"changed price"):plural(n,"product"),true); any=true; });
+      const ch=cnt(d,"input.chg"), n=cnt(d,"tbody tr input[data-matp],tbody tr input[data-fprod],tbody tr input[data-insp][data-ipk='h']");
+      cDeco(sm,ch?plural(ch,"change"):plural(n,"product"),true); any=true; });
   }
   if(V==="materials"){
-    const tb=root.querySelector(".sheet table tbody");
-    if(tb&&tb.querySelector("tr.catrow")){ cRows([...tb.children],r=>r.classList.contains("catrow"),"mo",h=>h.dataset.csum||""); any=true; }
+    root.querySelectorAll(".sheet table.mostore tbody").forEach((tb,i)=>{ if(tb.querySelector("tr.catrow")){ cRows([...tb.children],r=>r.classList.contains("catrow"),"mo"+i,h=>h.dataset.csum||""); any=true; } });
   }
   if(!any) return;
   const bar=document.createElement("div"); bar.className="collbar";
@@ -3327,23 +3378,31 @@ function materialsHTML(job){
   const allMat=r2(t.rooms.reduce((a,x)=>a+x.mat,0));
   const packaged=r2(mo.rows.filter(g=>!g.allow&&g.lines.some(l=>!(l.item&&l.item.r))).reduce((a,g)=>a+g.cost,0));
   const subMat=r2(t.rooms.reduce((a,x)=>a+x.lines.filter(l=>l.item&&l.item.r).reduce((b,l)=>b+l.matT,0),0));
-  const body=CATS.map(c=>c.c).concat(["SUN","PRO","EXT","SVC"]).filter((c,i,a)=>a.indexOf(c)===i).map(gc=>{ const rs=mo.rows.filter(r=>r.cat===gc); if(!rs.length) return "";
+  const storeOf=g=>g.mk?(matInfo(g.mk,s).store||"Other / not set"):g.allow||/^[AF]:/.test(g.key)?"Finish selections - showroom / supplier":g.cat==="SVC"?"Fees & services":"Home Depot (Beaverton)";
+  const skuOf=g=>g.mk?matInfo(g.mk,s).sku:"";
+  const ST_ORDER=["Home Depot (Beaverton)","Miller Paint / Sherwin-Williams","Millwork yard"];
+  const stores=[...new Set(mo.rows.map(storeOf))].sort((a,b)=>{ const ia=ST_ORDER.indexOf(a), ib=ST_ORDER.indexOf(b), late=x=>/^Finish|^Fees/.test(x)?2:0;
+    return (late(a)-late(b)) || ((ia<0?99:ia)-(ib<0?99:ib)) || a.localeCompare(b); });
+  const catBody=(rows)=>CATS.map(c=>c.c).concat(["SUN","PRO","EXT","SVC"]).filter((c,i,a)=>a.indexOf(c)===i).map(gc=>{ const rs=rows.filter(r=>r.cat===gc); if(!rs.length) return "";
     const cs=r2(rs.filter(g=>!g.allow).reduce((a,g)=>a+g.cost,0)), ha=rs.some(g=>g.allow);
     return `<tr class="catrow" data-csum="${cs?money(cs):""}${cs&&ha?" + allowances":ha?"allowances":""}"><td class="desc" colspan="6">${esc(MAT_CATS[gc]&&!CATS.find(c=>c.c===gc)?MAT_CATS[gc]:catLabel(gc))}</td></tr>`+rs.map(g=>`<tr class="line">
-      <td class="desc">${esc(g.name)}${g.sel?`<div class="detail"><b>Separate selection:</b> ${esc(g.sel)}</div>`:""}</td>
+      <td class="desc">${esc(g.name)}${skuOf(g)?`<div class="detail">SKU ${esc(skuOf(g))}</div>`:""}${g.sel?`<div class="detail"><b>Separate selection:</b> ${esc(g.sel)}</div>`:""}</td>
       <td class="desc" style="font-size:9.5px">${g.rooms.map(q=>g.comp?esc(q.name):`${esc(q.name)} ${qfmt(q.qty)} ${esc(q.u)}`).join(g.comp?", ":"<br>")}</td>
       <td>${g.comp?`${qfmt(g.need)}`:`${qfmt(g.needUnits)} ${esc(g.u)}`}</td>
       <td><b>${g.order}</b> ${esc(g.unit)}</td>
       <td>${g.allow?`${money(g.plo*g.per)}-${money(g.phi*g.per)}`:money(g.price)}</td>
       <td>${g.allow?`allowance ${money0(g.order*g.per*g.plo)}-${money0(g.order*g.per*g.phi)}`:qfmt(g.cost)}</td></tr>`).join("");
   }).join("");
+  const colg=`<colgroup><col style="width:32%"><col style="width:22%"><col style="width:12%"><col style="width:14%"><col style="width:10%"><col style="width:10%"></colgroup>`;
+  const thead=`<thead><tr><th class="l">Material</th><th class="l">Rooms</th><th>Needed incl. waste</th><th>Order</th><th>Price per unit ordered</th><th>Order cost</th></tr></thead>`;
+  const tables=stores.map(st=>{ const rows=mo.rows.filter(g=>storeOf(g)===st), cost=r2(rows.filter(g=>!g.allow).reduce((a,g)=>a+g.cost,0)), ha=rows.some(g=>g.allow);
+    return `<div class="storehd"><b>${esc(st)}</b><span>${plural(rows.length,"item")}${cost?` · ${money(cost)}`:""}${ha?(cost?" + allowances":" · allowances"):""}</span></div>
+    <table class="mostore" style="margin-top:4px">${colg}${thead}<tbody>${catBody(rows)}</tbody></table>`; }).join("");
   return `<div class="rp">
     <div class="top"><div class="co"><h1>${esc(job.company.name)}</h1><div>${esc(job.company.line2)}</div></div>
       <div class="doc"><div class="t">MATERIAL ORDER</div><div><b>${esc(job.job.estName||job.job.client||"")}</b></div><div>${esc([job.job.address,job.job.city].filter(Boolean).join(", "))}</div><div>${fmtDate(job.job.dateEst)}</div></div></div>
     <div class="basis">${ROUND_NOTE} Quantities come from each room's line items plus ${s.waste}% waste. Paint is always ordered by the gallon. Flooring, tile and other finishes not yet chosen show what to order; their cost stays an allowance (before O&amp;P here).</div>
-    <table style="margin-top:8px"><colgroup><col style="width:32%"><col style="width:22%"><col style="width:12%"><col style="width:14%"><col style="width:10%"><col style="width:10%"></colgroup>
-      <thead><tr><th class="l">Material</th><th class="l">Rooms</th><th>Needed incl. waste</th><th>Order</th><th>Price per unit ordered</th><th>Order cost</th></tr></thead>
-      <tbody>${body||`<tr><td colspan="6">No packaged materials yet.</td></tr>`}</tbody></table>
+    ${tables||`<p>No packaged materials yet.</p>`}
     <div class="recap" style="margin-top:10px"><table><tbody>
       <tr><td class="desc">Material in the estimate (incl. waste, whole units)</td><td>${money(allMat)}</td></tr>
       <tr><td class="desc">- materials on this order list (whole packages)</td><td>${money(packaged)}</td></tr>
@@ -3743,7 +3802,7 @@ function itemRow(r,it,dims,t,ix){
     <td class="t num" data-tot="${it.id}">${s.on&&gt?money(gt):""}</td></tr>`; }
   return `<tr class="${s.on?"on":""}">
     <td class="cb"><input type="checkbox" id="cb_${r.id}_${it.id}" data-item="${it.id}" ${s.on?"checked":""} aria-label="${esc(it.d)}"></td>
-    <td class="d"><label for="cb_${r.id}_${it.id}">${esc(s.cx&&ovSet(s.cx.d)?s.cx.d:it.d)}</label>${it.ia?"":cxBtn("i",it.id,"")}${cxTag(s.cx,it)}${it.n?`<small>${esc(it.n)}</small>`:""}${insTxt}${allowTxt}${fixTxt}${netTxt}${ov}${s.on&&TEX_ITEMS[it.id]?texSelect(it.id,s.tx):""}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products (hover to see)</small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
+    <td class="d"><label for="cb_${r.id}_${it.id}">${esc(s.cx&&ovSet(s.cx.d)?s.cx.d:it.d)}</label>${it.ia?"":cxBtn("i",it.id,"")}${cxTag(s.cx,it)}${itemNote(it)?`<small>${esc(itemNote(it))}</small>`:""}${insTxt}${allowTxt}${fixTxt}${netTxt}${ov}${s.on&&TEX_ITEMS[it.id]?texSelect(it.id,s.tx):""}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products (hover to see)</small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
     <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(isAuto&&s.auto?"":s.q)}" placeholder="${isAuto?"auto":it.ia&&insAuto(it,r)>0?Math.round(insAuto(it,r))+" auto":ifl&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
     <td class="u">${unitCell(it.u)}</td>
     <td class="df">${diffSelect(`df_${r.id}_${it.id}`, d, `data-diff="${it.id}" aria-label="Difficulty"`)}</td>
@@ -3879,7 +3938,7 @@ function finBlock(r,t,ix){
       let fi=finItem(it,cfg,G,S); const pf=it.fk==="prime"&&cfg.pmode?primeFactor(g,cfg.pmode):1;
       if(pf!==1) fi={...fi, h:+(fi.h*pf).toFixed(5), m:r2(fi.m*pf), _mul:(fi._mul||1)*pf};
       return `${head}<tr class="${on?"on":""}"><td class="cb"><input type="checkbox" id="fs_${r.id}_${it.id}" data-fstep="${it.id}" data-g="${g}" ${on?"checked":""} ${cfg.off||(it.fk==="prime"&&cfg.pmode==="none")?"disabled":""} aria-label="${esc(it.d)}"></td>
-        <td class="d"><label for="fs_${r.id}_${it.id}">${esc(st.cx&&ovSet(st.cx.d)?st.cx.d:fi.d)}</label>${cxBtn("f",it.id,g)}${cxTag(st.cx,fi)}${it.n?`<small>${esc(it.n)}</small>`:""}</td>
+        <td class="d"><label for="fs_${r.id}_${it.id}">${esc(st.cx&&ovSet(st.cx.d)?st.cx.d:fi.d)}</label>${cxBtn("f",it.id,g)}${cxTag(st.cx,fi)}${itemNote(it)?`<small>${esc(itemNote(it))}</small>`:""}</td>
         <td class="q"><input type="number" step="any" min="0" id="fq_${r.id}_${it.id}" data-fq="${it.id}" data-g="${g}" value="${st.q!==undefined?esc(st.q):""}" placeholder="${+(+auto).toFixed(1)}" aria-label="Quantity (blank = automatic)"></td>
         <td class="u">${unitCell(it.u)}</td>
         <td class="hr num" data-fhrs="${it.id}">${line&&line.hrs?hfmt(line.hrs)+" h":""}</td>
@@ -4124,7 +4183,7 @@ function pbRow(it,s){
   const p=unitParts(it,s,"std"), pc=unitParts(it,s,"cmp"), pu=unitParts(it,s,"cus");
   const D=defJob().map.get(it.id), chH=D&&Math.abs((+it.h||0)-(+D.h||0))>1e-9, chM=D&&!usesRecipe(it)&&Math.abs((+it.m||0)-(+D.m||0))>0.0001;
   const dH=chH?` class="chg" title="Default ${+(+D.h).toFixed(4)} hrs per unit${D.h>0?` (${+(1/D.h).toFixed(2)} per hour)`:""}"`:"", dM=chM?` class="chg" title="Default $${+(+D.m).toFixed(2)}"`:"";
-  return `<tr data-pbrow="${it.id}"><td>${esc(it.d)}${it.cst?` ${customTag(it)}`:""}${it.tr?` <span class="tag">${tradeLabel(it.tr)} sub</span>`:""}${it.n?`<small class="un">${esc(it.n)}</small>`:""}${+it.m>0&&!it.r?`<a class="hd" href="${hdLink(it)}" target="_blank" rel="noopener">check price ↗</a>`:""}</td><td>${unitCell(it.u)}</td>
+  return `<tr data-pbrow="${it.id}"><td>${esc(it.d)}${it.cst?` ${customTag(it)}`:""}${it.tr?` <span class="tag">${tradeLabel(it.tr)} sub</span>`:""}${itemNote(it)?`<small class="un">${esc(itemNote(it))}</small>`:""}${+it.m>0&&!it.r?`<a class="hd" href="${hdLink(it)}" target="_blank" rel="noopener">check price ↗</a>`:""}</td><td>${unitCell(it.u)}</td>
     <td class="r"><input type="number" step="any" min="0" id="pb_${it.id}_prod" data-pb="${it.id}" data-k="prod" value="${it.h>0?+(1/it.h).toFixed(2):""}" aria-label="Standard production, units per hour"${dH}></td>
     <td class="r"><input type="number" step="any" min="0" id="pb_${it.id}_h" data-pb="${it.id}" data-k="h" value="${it.h}" aria-label="Standard hours per unit"${dH}></td>
     <td class="r num" data-c="pc">${pfmt(pc.prod)}</td><td class="r num" data-c="pu">${pfmt(pu.prod)}</td>
@@ -4248,7 +4307,7 @@ function viewJobs(){
 /* ---------------- events ---------------- */
 document.addEventListener("click", async e=>{
   const b=e.target.closest("[data-view].step,[data-act]"); if(!b) return;
-  if(b.classList.contains("step")){VIEW=b.dataset.view; render(); window.scrollTo(0,0); return;}
+  if(b.classList.contains("step")){VIEW=b.dataset.view; MD_OPEN.clear(); render(); window.scrollTo(0,0); return;}
   const a=b.dataset.act;
   if(a==="go"){VIEW=b.dataset.view; render(); window.scrollTo(0,0);}
   else if(a==="room"){ROOM_IX=+b.dataset.ix; VIEW="rooms"; render(); window.scrollTo(0,0);}
@@ -4259,6 +4318,11 @@ document.addEventListener("click", async e=>{
   else if(a==="fill"){const r=JOB.rooms[ROOM_IX]; const cur=r.sel[b.dataset.item]||{}; r.sel[b.dataset.item]={...cur,on:true,q:+b.dataset.v,auto:false}; touch(); render();}
   else if(a==="addcus"){const r=JOB.rooms[ROOM_IX]; (r.custom=r.custom||[]).push(Object.assign({on:true,d:"",q:"",u:"EA",p:""},b.dataset.g?{g:b.dataset.g}:{})); touch(); render(); setTimeout(()=>{ const ins=document.querySelectorAll('[data-cus][data-k="d"]'); const last=[...ins].find(i=>+i.dataset.cus===r.custom.length-1); if(last) last.focus(); },30);}
   else if(a==="delcus"){JOB.rooms[ROOM_IX].custom.splice(+b.dataset.i,1); touch(); render();}
+  else if(a==="mdet"){ const k=b.dataset.k, tr=document.querySelector(`tr[data-mdet="${CSS.escape(k)}"]`); if(!tr) return; const open=tr.hidden; tr.hidden=!open; if(open) MD_OPEN.add(k); else MD_OPEN.delete(k);
+    b.setAttribute("aria-expanded",String(open)); b.innerHTML=b.innerHTML.replace(open?"▸":"▾",open?"▾":"▸"); }
+  else if(a==="matdreset"){ const k=b.dataset.k; if(JOB.settings.matD) delete JOB.settings.matD[k];
+    if(k.startsWith("x_")){ const it=JOB.items.find(i=>i.id===k.slice(2)), D0=DEFAULT_ITEMS.find(i=>i.id===k.slice(2)); if(it&&D0){ it.d=D0.d; it.upd=today(); } }
+    syncRecipePrices(JOB); touch(); render(); toast("Back to the built-in details"); }
   else if(a==="matjump"){ const d=document.getElementById("mg_"+b.dataset.i); if(d){ d.open=true; COLL_OPEN[d.dataset.ck]=true; d.scrollIntoView({behavior:"smooth",block:"start"}); } }
   else if(a==="printest"){ printEstimate(b.dataset.kind||"client"); }
   else if(a==="printcontract"){ printEstimate("contract"); }
@@ -4416,6 +4480,13 @@ document.addEventListener("change", e=>{
   if(el.dataset.acc && el.dataset.k) return;
   if(el.dataset.txsel){ const r=JOB.rooms[ROOM_IX], id=el.dataset.txsel, cur=r.sel[id]||{on:false,q:""}; r.sel[id]={...cur, tx: el.value===TEX_ITEMS[id]?"":el.value}; touch(); render(); return; }
   if(el.dataset.prsel){ const r=JOB.rooms[ROOM_IX], id=el.dataset.prsel, cur=r.sel[id]||{on:false,q:""}; r.sel[id]={...cur, pr: el.value===primerSlot(id)?"":el.value}; touch(); render(); return; }
+  if(el.dataset.matd){ const k=el.dataset.matd, f=el.dataset.f, S=JOB.settings; S.matD=S.matD||{}; const d=S.matD[k]=S.matD[k]||{}, v=el.value.trim(), F=MAT_DEF[k]||[];
+    const def = f==="n" ? (k.startsWith("fp:")?FP_DEF[k]:F[0]) : f==="s" ? F[1] : f==="per" ? F[2] : f==="store" ? matDefStore(k) : f==="sku" ? (MAT_SKU[k]||"") : (MAT_NOTE[k]||"");
+    if(f==="per"){ if(!(+v>0)||+v===+def) delete d.per; else d.per=+v; }
+    else if(v===(def||"")||((f==="n"||f==="s")&&v==="")) delete d[f]; else d[f]=v;
+    if(!Object.keys(d).length) delete S.matD[k];
+    if(f==="n"&&k.startsWith("x_")){ const it=JOB.items.find(i=>i.id===k.slice(2)), D0=DEFAULT_ITEMS.find(i=>i.id===k.slice(2)); if(it&&D0){ it.d=(d.n||def)+splitLabor(D0.d)[1]; it.upd=today(); } }
+    syncRecipePrices(JOB); touch(); render(); return; }
   if(el.dataset.matp){ JOB.settings.matP=JOB.settings.matP||{}; const k=el.dataset.matp; if(el.value===""||+el.value===MATS[k][2]) delete JOB.settings.matP[k]; else JOB.settings.matP[k]=+el.value; syncRecipePrices(JOB); touch(); render(); return; }
   if(el.dataset.vsel){ const r=JOB.rooms[ROOM_IX]; const cur=r.sel[el.dataset.vsel]||{on:false,q:""}; r.sel[el.dataset.vsel]={...cur, vsep:el.value==="sep", acc: el.value==="acc" ? (cur.acc&&cur.acc.length?cur.acc:[{n:"",q:""}]) : []}; touch(); render(); return; }
   if(el.id==="jobYear"){ render(); return; }
