@@ -427,7 +427,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261201-205613";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261201-211729";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -865,7 +865,7 @@ function openWant(r){
   for(const x of (Array.isArray(r.wn)?r.wn:[])){ const n=+x.n||0; if(!(n>0)) continue;
     const w=+x.w||36, h=+x.h||48, op=WIN_OP[x.op]?x.op:"sh", tr=x.tr||"none", jx=x.jx||"none", sf=x.sf||"pre", wLF=r2(2*(w+h)/12+w/12+1);
     if(tr==="ex_p") add("rp_win",n); else if(tr==="ex_s") add("rf_trim",n*wLF);
-    else if(tr==="csa_p"){ add("fnc_pwin",n); add("fnc_pwinsa",n); } else if(tr==="csa_s"){ add("fnc_swin",n); add("fnc_swinsa",n); }
+    else if(tr==="csa_p"){ add("fnc_pwin3",n); add("fnc_pwinsa",n); } else if(tr==="csa_s"){ add("fnc_swin3",n); add("fnc_swinsa",n); }
     else if(tr==="pf_p") add("fnc_pwin",n); else if(tr==="pf_s") add("fnc_swin",n); else if(tr==="dw") add("fnc_wsill",n);
     if(jx==="p") add("fnc_extjamb",n); else if(jx==="s") add("fnc_extjambs",n);
     if(tr==="dw"||jx==="dw") add("dry_wret",n);
@@ -3433,17 +3433,21 @@ function cxBookOpen(kind,id,g){
   add({id:"pnt_sash_s",g:"PNT",s:"Doors & windows",o:["pnt_trim"],d:"Wood window sash - sand, stain & 2 clear coats, interior side (per sash)",u:"EA",h:1.1,m:4});
   add({id:"pnt_sash_c",g:"PNT",s:"Doors & windows",o:["pnt_trim"],d:"Wood window sash - scuff & clear coat, interior side (per sash)",u:"EA",h:0.6,m:2.5});
   add({id:"pnt_mask_pre",g:"PNT",s:"Doors & windows",o:["pnt_trim"],d:"Mask a prefinished window or door before finishing the trim around it",u:"EA",h:0.15,m:0.5},[["tape",3],["paper",0.5]]);
-  Object.assign(FIN_GROUPS.trimP.src,{fnc_wsill:4,fnc_djamb:6});
+  // casing + stool & apron: casing on 3 sides only (the stool & apron take the place of the bottom piece)
+  for(const [id3,id4,lab] of [["fnc_pwin3","fnc_pwin","primed finger-jointed"],["fnc_swin3","fnc_swin","stain-grade hemlock / fir"]]){ const b=DEFAULT_ITEMS.find(i=>i.id===id4); if(!b) continue;
+    add({...b, id:id3, d:`Window casing - ${lab}, 3 sides above a stool & apron (~14 LF)`, h:r2(b.h*14/18), m:r2(b.m*14/18), fill:"win"}, RECIPES[id4]?RECIPES[id4].map(([k,u])=>[k,+(u*14/18).toFixed(4)]):null); }
+  Object.assign(FIN_GROUPS.trimP.src,{fnc_wsill:4,fnc_djamb:6,fnc_pwin3:14});
+  FIN_GROUPS.trimS.src.fnc_swin3=14; if(typeof DESIGNER_IDS!=="undefined"){ DESIGNER_IDS.add("fnc_pwin3"); DESIGNER_IDS.add("fnc_swin3"); }
   Object.assign(FIN_GROUPS.trimS.src,{fnc_extjambs:5,fnc_djambs:6});
   for(const [f,ids] of Object.entries({d_paint:["rf_door","rc_door","pnt_strip_door"], win:["pnt_strip_win","dem_wincase"]})) for(const id of ids){ const it=DEFAULT_ITEMS.find(i=>i.id===id); if(it) it.fill=f; }
 })();
 const TRIM_GROUPS=["trimP","trimS","rtrim"];
 const TRIM_PARTS={ base:{label:"Baseboard",diff:1}, crown:{label:"Crown",diff:1}, chair:{label:"Chair rail",diff:1}, dcase:{label:"Door casing",diff:1.15},
-  wcase:{label:"Window casing",diff:1.2}, stool:{label:"Window stool & apron",diff:1.1}, jamb:{label:"Jamb extensions",diff:1.1},
+  wcase:{label:"Window casing",diff:1.2}, wcase3:{label:"Window casing, 3 sides",diff:1.2}, stool:{label:"Window stool & apron",diff:1.1}, jamb:{label:"Jamb extensions",diff:1.1},
   wains:{label:"Wainscot & panels",diff:1}, builtin:{label:"Built-ins",diff:1}, stair:{label:"Stair treads & risers",diff:1.1}, rail:{label:"Stair rail & balusters",diff:1.2}, other:{label:"Trim",diff:1} };
 const PART_OF={fnc_p314:"base",fnc_fj4:"base",fnc_p514:"base",fnc_shoe:"base",fnc_cove2:"base",fnc_s314:"base",fnc_s514:"base",rp_base:"base",
   fnc_crownp:"crown",fnc_crowns:"crown",rp_crown:"crown",fnc_chair:"chair",fnc_pcase:"dcase",fnc_casenew:"dcase",rp_case:"dcase",
-  fnc_pwin:"wcase",fnc_swin:"wcase",rp_win:"wcase",fnc_pwinsa:"stool",fnc_swinsa:"stool",fnc_wsill:"stool",fnc_extjamb:"jamb",fnc_extjambs:"jamb",fnc_djamb:"jamb",fnc_djambs:"jamb",fnc_wains:"wains",fnc_panels:"wains",
+  fnc_pwin:"wcase",fnc_swin:"wcase",rp_win:"wcase",fnc_pwin3:"wcase3",fnc_swin3:"wcase3",fnc_pwinsa:"stool",fnc_swinsa:"stool",fnc_wsill:"stool",fnc_extjamb:"jamb",fnc_extjambs:"jamb",fnc_djamb:"jamb",fnc_djambs:"jamb",fnc_wains:"wains",fnc_panels:"wains",
   fnc_builtin:"builtin",str_tread:"stair",str_rail:"rail",rf_trim:"other",rc_trim:"other"};
 const TRIM_PART_INFO={};
 for(const g of TRIM_GROUPS){ const G=FIN_GROUPS[g]; if(!G) continue; TRIM_PART_INFO[g]={};
