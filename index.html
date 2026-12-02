@@ -85,14 +85,16 @@ textarea{min-height:64px;resize:vertical}
 @media (max-width:600px){.dims{grid-template-columns:repeat(3,1fr)}}
 .dimout{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .dimout b{color:var(--ink)}
-.roomdesc{display:grid;grid-template-columns:minmax(430px,1.6fr) minmax(320px,1.2fr) minmax(220px,0.8fr);gap:10px}
-@media (max-width:1100px){.roomdesc{grid-template-columns:1fr 1fr}.roomdesc .opbox:first-child{grid-column:1/-1}}
+.roomdesc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.roomdesc .opbox:first-child,.roomdesc .opbox:nth-child(2){grid-column:1/-1}
 @media (max-width:700px){.roomdesc{grid-template-columns:1fr}}
 .opbox{border:1px solid var(--line,#dde3ea);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .oph{font-weight:600;font-size:13px}.oph small{font-weight:400;color:var(--muted)}
 .oprow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px}
 .oprow select{width:auto;font-size:12.5px;padding:3px 6px}.oprow input.opn{width:52px}.opc input{width:58px}
 .opco{display:inline-flex;gap:3px;align-items:center;font-size:12px;color:var(--muted)}
+.oprow2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px 58px;padding-bottom:8px;border-bottom:1px dashed var(--line,#dde3ea)}
+.oprow2 select{width:auto;font-size:12px;padding:3px 6px;max-width:320px}.opli{display:inline-flex;gap:4px;align-items:center;font-size:12px}.opli input{width:52px}
+.opbtag{font-size:10.5px;color:#1d6fb8;margin-left:6px;white-space:nowrap}
 .elgrid{display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:8px;width:100%}.elgrid input{width:100%}
 .group{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 .group > h3{display:flex;justify-content:space-between;color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
@@ -425,7 +427,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 </header>
 <main id="app"></main>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261130-225258";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261201-205613";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -805,7 +807,22 @@ function roomDims(r){
 /* ---- doors & windows in the room: count, type and size ----
    Door casing is counted on THIS room's side of each door. A door that is priced in the room on the other side
    (a hall door, say) is marked "casing only" here, so the door itself isn't charged twice. */
-const DOOR_TYPES = {hinge:"Interior hinged", bifold:"Bifold / closet", slide:"Bypass slider", pocket:"Pocket", ext:"Exterior", patio:"Patio / French"};
+const DOOR_TYPES = {hinge:"Interior hinged", bifold:"Bifold / closet", slide:"Bypass closet slider", pocket:"Pocket", barn:"Barn door", ext:"Exterior entry", patio:"French / patio (hinged)", extslide:"Exterior sliding glass"};
+const DOOR_NEW  = {hinge:"dor_ph", bifold:"dor_binew", slide:"dor_slide", pocket:"dor_pocket", barn:"dor_barn", ext:"dor_extnew", patio:"dor_patio", extslide:"dor_patio"};
+const DOOR_HANG = {hinge:"dor_int_hang", bifold:"dor_bi_hang", ext:"dor_ext_hang", patio:"dor_ext_hang"};
+const DOOR_WORK = {ex:"Existing door", new:"New door - install", hang:"Rehang / adjust existing"};
+const DOOR_CAS  = {none:"Casing: not in scope", rp:"Casing: existing - repaint", rs:"Casing: existing - stain & clear", np:"Casing: new - paint grade", ns:"Casing: new - stain grade", dw:"No casing - drywall return"};
+const DOOR_JAMB = {fin:"Jamb: finished with the door", jp:"Jamb extension - paint grade", js:"Jamb extension - stain grade", dw:"Jamb: drywall wrapped"};
+const DOOR_FIN  = {none:"Door finish: not in scope", pre:"Prefinished - mask only", paint:"Paint", stain:"Stain & clear", clear:"Clear coat only"};
+const DOOR_STY  = {flat:"Flat slab", p2:"2-panel", p3:"3-panel", p6:"5 / 6-panel", louv:"Louvered", french:"French (lites)", half:"Half-lite", full:"Full-lite"};
+const DOOR_LITE = new Set(["french","half","full"]);
+const DSTY_DEF  = {flat:1, p2:1.15, p3:1.2, p6:1.35, louv:1.9, french:1, half:1.1, full:1};
+const WIN_OP    = {fixed:"Fixed / picture", sh:"Single hung", dh:"Double hung", cas:"Casement", awn:"Awning", sl2:"Slider - 2 part", sl3:"Slider - 3 part (end vent)", bay:"Bay / bow"};
+const WOP_SASH  = {fixed:1, sh:2, dh:2, cas:1, awn:1, sl2:2, sl3:3, bay:3};
+const WOP_DEF   = {fixed:0.8, sh:1, dh:1.2, cas:1.3, awn:1.2, sl2:1, sl3:1, bay:1.1};
+const WIN_TRIM  = {none:"Trim: not in scope", ex_p:"Existing trim - repaint", ex_s:"Existing trim - stain & clear", csa_p:"New casing + stool & apron - paint grade", csa_s:"New casing + stool & apron - stain grade", pf_p:"New picture-frame casing (4 sides) - paint grade", pf_s:"New picture-frame casing (4 sides) - stain grade", dw:"Drywall return with sill"};
+const WIN_JX    = {none:"Jamb ext.: none", p:"Jamb ext.: paint grade", s:"Jamb ext.: stain grade", dw:"Jamb ext.: drywall return"};
+const WIN_SASH  = {pre:"Sash: prefinished (vinyl / alum. / fiberglass)", paint:"Sash: wood - paint", stain:"Sash: wood - stain & clear", clear:"Sash: wood - clear coat only", none:"Sash: not in scope"};
 const DOOR_SIZES = [[24,80],[28,80],[30,80],[32,80],[36,80],[48,80],[60,80],[72,80],[96,80]];
 const WIN_SIZES  = [[24,24],[24,36],[36,36],[36,48],[36,60],[48,36],[48,48],[48,60],[60,48],[72,48],[96,48]];
 const ftin = i => { i=Math.round(+i||0); const f=Math.floor(i/12), n=i%12; return `${f}'${n?n+'"':''}`; };
@@ -821,14 +838,62 @@ function roomOpen(r){
   for(const k of ["dArea","wArea","dWidth","trimLF"]) o[k]=r2(o[k]);
   return o;
 }
+/* What the room's door & window rows call for, item by item. Applied whenever a row changes:
+   items it needs are checked (marked as coming from the openings), items it no longer needs are unchecked,
+   and an item you uncheck yourself stays off. */
+function openWant(r){
+  const S=(typeof JOB!=="undefined"&&JOB&&JOB.settings)||{}, DS={...DSTY_DEF,...(S.dsty||{})}, WO={...WOP_DEF,...(S.wop||{})};
+  const W={}, add=(id,q,f,lab)=>{ if(!(q>0)) return; const o=W[id]=W[id]||{q:0,fw:0,labs:new Set()}; o.q+=q; o.fw+=q*(f||1); if(lab) o.labs.add(lab); };
+  const sty={rdoor:[0,0,new Set()],doors:[0,0,new Set()],wdoor:[0,0,new Set()]}, styAdd=(g,n,x)=>{ const f=DS[x]||1; sty[g][0]+=n; sty[g][1]+=n*f; if(f!==1) sty[g][2].add(DOOR_STY[x].toLowerCase()); };
+  let newPaint=0, anyNew=false;
+  for(const x of (Array.isArray(r.dr)?r.dr:[])){ const n=+x.n||0; if(!(n>0)) continue;
+    const w=+x.w||32, h=+x.h||80, t=DOOR_TYPES[x.t]?x.t:"hinge", cLF=r2((2*h+w)/12+1), cas=x.cas||"none";
+    if(cas==="rp") add("rp_case",n); else if(cas==="rs") add("rf_trim",n*cLF); else if(cas==="np") add("fnc_pcase",n); else if(cas==="ns") add("fnc_casenew",n);
+    if(x.jb==="jp") add("fnc_djamb",n); else if(x.jb==="js") add("fnc_djambs",n);
+    if(cas==="dw"||x.jb==="dw") add("dry_wret",n);
+    const trimDone=["rp","rs","np","ns"].includes(cas);
+    if(x.co) continue;   // the door itself is priced in the next room
+    const wk=x.wk||"ex", fin=x.fin||"none", st=DOOR_STY[x.sty]?x.sty:"flat";
+    if(wk==="new"&&DOOR_NEW[t]){ add(DOOR_NEW[t],n); anyNew=true; } else if(wk==="hang"&&DOOR_HANG[t]) add(DOOR_HANG[t],n);
+    const inDoors = wk==="new" && FIN_GROUPS.doors.src[DOOR_NEW[t]]!=null;   // new doors painted under "Finish - new doors"
+    if(fin==="paint"){ if(inDoors){ newPaint+=n; styAdd("doors",n,st); } else { add("rp_door",n); styAdd("rdoor",n,st); } }
+    else if(fin==="stain"){ add("rf_door",n); styAdd("wdoor",n,st); }
+    else if(fin==="clear"){ add("rc_door",n); styAdd("wdoor",n,st); }
+    else if(fin==="pre"&&trimDone) add("pnt_mask_pre",n);
+    if(["paint","stain","clear"].includes(fin)&&DOOR_LITE.has(st)&&+x.li>0) add("pnt_lite_d",n*(+x.li));
+  }
+  for(const x of (Array.isArray(r.wn)?r.wn:[])){ const n=+x.n||0; if(!(n>0)) continue;
+    const w=+x.w||36, h=+x.h||48, op=WIN_OP[x.op]?x.op:"sh", tr=x.tr||"none", jx=x.jx||"none", sf=x.sf||"pre", wLF=r2(2*(w+h)/12+w/12+1);
+    if(tr==="ex_p") add("rp_win",n); else if(tr==="ex_s") add("rf_trim",n*wLF);
+    else if(tr==="csa_p"){ add("fnc_pwin",n); add("fnc_pwinsa",n); } else if(tr==="csa_s"){ add("fnc_swin",n); add("fnc_swinsa",n); }
+    else if(tr==="pf_p") add("fnc_pwin",n); else if(tr==="pf_s") add("fnc_swin",n); else if(tr==="dw") add("fnc_wsill",n);
+    if(jx==="p") add("fnc_extjamb",n); else if(jx==="s") add("fnc_extjambs",n);
+    if(tr==="dw"||jx==="dw") add("dry_wret",n);
+    const sash=n*WOP_SASH[op], lab=WIN_OP[op].toLowerCase();
+    if(sf==="paint") add("pnt_sash_p",sash,WO[op],lab); else if(sf==="stain") add("pnt_sash_s",sash,WO[op],lab); else if(sf==="clear") add("pnt_sash_c",sash,WO[op],lab);
+    if(["paint","stain","clear"].includes(sf)&&+x.li>0) add("pnt_lite_w",n*(+x.li));
+    if(sf==="pre"&&!["none"].includes(tr)) add("pnt_mask_pre",n);
+  }
+  const opf={}; for(const [g,[n,fw,labs]] of Object.entries(sty)) if(n>0&&Math.abs(fw/n-1)>0.001) opf[g]={f:+(fw/n).toFixed(3), lab:[...labs].join(", ")};
+  return {W, opf, opsrc: anyNew ? {doors:newPaint} : null};
+}
+function applyOpenings(r){ if(!r) return; const {W,opf,opsrc}=openWant(r); r.sel=r.sel||{};
+  for(const [id,sl] of Object.entries(r.sel)){ if(!sl||W[id]) continue;
+    if(sl.byOp){ sl.on=false; delete sl.byOp; } delete sl.op; delete sl.opf; delete sl.opn; delete sl.opOff; }
+  for(const [id,o] of Object.entries(W)){ if(typeof JOB!=="undefined"&&JOB&&!JOB.items.some(i=>i.id===id)) continue;
+    const sl=r.sel[id]=r.sel[id]||{on:false,q:""}; sl.op=r2(o.q); sl.opf=o.q>0?+(o.fw/o.q).toFixed(3):1; sl.opn=[...o.labs].join(", ")+(sl.opf!==1?` ×${sl.opf}`:"");
+    if(!sl.opn) delete sl.opn; if(!sl.on&&!sl.opOff){ sl.on=true; sl.byOp=true; } }
+  if(Object.keys(opf).length) r.opf=opf; else delete r.opf;
+  if(opsrc) r.opsrc=opsrc; else delete r.opsrc;
+}
 function eleCounts(r){ const v=k=>Math.max(0,Math.round(+r[k]||0)); const o={out:v("elo"), sw:v("els"), ceil:v("elc"), wall:v("elw")}; o.any=ELE_FIELDS.some(([k])=>r[k]!==undefined&&r[k]!==""); o.dev=o.out+o.sw; o.lights=o.ceil+o.wall; return o; }
 // quantities that come straight from the room description (doors, windows, outlets...)
 const OPEN_FILL = {
   base:{lab:"base", q:d=>d.base},
   dcase:{lab:"doors", q:(d)=>d.op.doors}, downs:{lab:"doors", q:d=>d.op.own},
   d_hinge:{lab:"doors", q:d=>d.op.byType.hinge||0}, d_bifold:{lab:"bifolds", q:d=>d.op.byType.bifold||0}, d_slide:{lab:"sliders", q:d=>d.op.byType.slide||0},
-  d_pocket:{lab:"pockets", q:d=>d.op.byType.pocket||0}, d_ext:{lab:"ext. doors", q:d=>d.op.byType.ext||0}, d_patio:{lab:"patio", q:d=>d.op.byType.patio||0},
-  d_paint:{lab:"doors", q:d=>d.op.own-(d.op.byType.patio||0)-(d.op.byType.slide||0)}, d_hw:{lab:"doors", q:d=>(d.op.byType.hinge||0)+(d.op.byType.ext||0)},
+  d_pocket:{lab:"pockets", q:d=>d.op.byType.pocket||0}, d_ext:{lab:"ext. doors", q:d=>d.op.byType.ext||0}, d_patio:{lab:"patio", q:d=>(d.op.byType.patio||0)+(d.op.byType.extslide||0)},
+  d_paint:{lab:"doors", q:d=>d.op.own-(d.op.byType.patio||0)-(d.op.byType.extslide||0)}, d_hw:{lab:"doors", q:d=>(d.op.byType.hinge||0)+(d.op.byType.ext||0)},
   win:{lab:"windows", q:d=>d.op.wins},
   dev:{lab:"outlets+sw.", q:(d,e)=>e.dev}, sw:{lab:"switches", q:(d,e)=>e.sw}, lights:{lab:"lights", q:(d,e)=>e.lights}
 };
@@ -844,17 +909,23 @@ function openText(r){ const o=roomOpen(r), E=eleCounts(r), p=[];
   if(E.any) p.push([E.out&&plural(E.out,"outlet"),E.sw&&`${E.sw} switch${E.sw>1?"es":""}`,E.ceil&&plural(E.ceil,"ceiling light"),E.wall&&plural(E.wall,"wall light")].filter(Boolean).join(", ")||"no outlets / switches / lights");
   return p.join(" · "); }
 function roomDescHTML(r){
+  const opt=(o,v)=>Object.entries(o).map(([k,l])=>`<option value="${k}" ${k===v?"selected":""}>${esc(l)}</option>`).join("");
+  const sel=(kind,i,f,o,v,lab)=>`<select data-opn="${kind}:${i}:${f}" aria-label="${esc(lab)}">${opt(o,v)}</select>`;
+  const row2=(kind,x,i)=> kind==="dr"
+    ? `<div class="oprow2">${sel("dr",i,"cas",DOOR_CAS,x.cas||"none","Casing")}${sel("dr",i,"jb",DOOR_JAMB,x.jb||"fin","Jamb")}${x.co?`<span class="hint" style="font-size:12px">Door, its finish &amp; hardware are priced in the room on the other side</span>`:
+        `${sel("dr",i,"wk",DOOR_WORK,x.wk||"ex","Door work")}${sel("dr",i,"fin",DOOR_FIN,x.fin||"none","Door finish")}${sel("dr",i,"sty",DOOR_STY,x.sty||"flat","Door style")}${DOOR_LITE.has(x.sty)?`<label class="opli"><input type="number" min="0" step="1" data-opn="dr:${i}:li" value="${esc(x.li??"")}" aria-label="Glass lites per door"> lites</label>`:""}`}</div>`
+    : `<div class="oprow2">${sel("wn",i,"op",WIN_OP,x.op||"sh","How it opens")}${sel("wn",i,"tr",WIN_TRIM,x.tr||"none","Window trim")}${sel("wn",i,"jx",WIN_JX,x.jx||"none","Jamb extensions")}${sel("wn",i,"sf",WIN_SASH,x.sf||"pre","Sash finish")}${["paint","stain","clear"].includes(x.sf)?`<label class="opli"><input type="number" min="0" step="1" data-opn="wn:${i}:li" value="${esc(x.li??"")}" aria-label="Glass lites per window"> lites</label>`:""}</div>`;
   const row=(kind,x,i)=>{ const S=kind==="dr"?DOOR_SIZES:WIN_SIZES, v=`${+x.w}x${+x.h}`, pre=!x.cus&&S.some(([w,h])=>`${w}x${h}`===v);
     return `<div class="oprow"><input type="number" min="0" step="1" data-opn="${kind}:${i}:n" value="${esc(x.n)}" aria-label="How many" class="opn">
       ${kind==="dr"?`<select data-opn="dr:${i}:t" aria-label="Door type">${Object.entries(DOOR_TYPES).map(([k,l])=>`<option value="${k}" ${k===(x.t||"hinge")?"selected":""}>${esc(l)}</option>`).join("")}</select>`:""}
       <select data-opn="${kind}:${i}:sz" aria-label="Size">${S.map(([w,h])=>`<option value="${w}x${h}" ${pre&&`${w}x${h}`===v?"selected":""}>${sizeLab(w,h)}${kind==="dr"&&w>=48&&h===80?" (double / wide)":""}</option>`).join("")}<option value="c" ${pre?"":"selected"}>Custom size…</option></select>
       ${pre?"":`<span class="opc"><input type="number" min="0" step="any" data-opn="${kind}:${i}:w" value="${esc(x.w)}" aria-label="Width in inches"> × <input type="number" min="0" step="any" data-opn="${kind}:${i}:h" value="${esc(x.h)}" aria-label="Height in inches"> in</span>`}
       ${kind==="dr"?`<label class="opco" title="The door itself is priced in the room on the other side - this room only gets its casing (and paint on this side)"><input type="checkbox" data-opn="dr:${i}:co" ${x.co?"checked":""}> casing only</label>`:""}
-      <button class="btn small" type="button" data-act="opndel" data-k="${kind}" data-i="${i}" aria-label="Remove">×</button></div>`; };
+      <button class="btn small" type="button" data-act="opndel" data-k="${kind}" data-i="${i}" aria-label="Remove">×</button></div>${row2(kind,x,i)}`; };
   const dr=r.dr||[], wn=r.wn||[];
   return `<div class="roomdesc">
-    <div class="opbox"><div class="oph">Doors <small>· casing is counted on this room's side</small></div>${dr.map((x,i)=>row("dr",x,i)).join("")||`<div class="hint" style="font-size:12px">None entered</div>`}<button class="btn small" type="button" data-act="opnadd" data-k="dr">+ Add door</button></div>
-    <div class="opbox"><div class="oph">Windows</div>${wn.map((x,i)=>row("wn",x,i)).join("")||`<div class="hint" style="font-size:12px">None entered</div>`}<button class="btn small" type="button" data-act="opnadd" data-k="wn">+ Add window</button></div>
+    <div class="opbox"><div class="oph">Doors <small>· your choices check the work below · casing counts on this room's side</small></div>${dr.map((x,i)=>row("dr",x,i)).join("")||`<div class="hint" style="font-size:12px">None entered</div>`}<button class="btn small" type="button" data-act="opnadd" data-k="dr">+ Add door</button></div>
+    <div class="opbox"><div class="oph">Windows <small>· your choices check the work below</small></div>${wn.map((x,i)=>row("wn",x,i)).join("")||`<div class="hint" style="font-size:12px">None entered</div>`}<button class="btn small" type="button" data-act="opnadd" data-k="wn">+ Add window</button></div>
     <div class="opbox"><div class="oph">Electrical <small>· in this room</small></div><div class="elgrid">${ELE_FIELDS.map(([k,l])=>`<label class="f">${l}<input type="number" min="0" step="1" data-dim="${k}" value="${esc(r[k]??"")}" placeholder="0"></label>`).join("")}</div></div>
   </div>`; }
 /* ---- automatic quantities for job-wide items ----
@@ -1107,6 +1178,7 @@ function finCfg(r,g){
 function finSource(r,g){
   const G=FIN_GROUPS[g]; let q=0; const parts=[];
   for(const [id,f] of Object.entries(G.src)){ const sl=r.sel[id]; const sq=sl&&sl.on?selQty(r,id,sl):0; if(sq>0){ q+=sq*f; parts.push({id,q:sq,f}); } }
+  if(r.opsrc&&r.opsrc[g]!=null&&q>0){ const oq=Math.min(q,+r.opsrc[g]||0); if(oq!==q){ const k=q>0?oq/q:0; for(const p of parts) p.q=r2(p.q*k); q=oq; } }   // only the new doors you're painting
   return {q:r2(q), parts};
 }
 function finAutoQty(step,src,r){
@@ -1154,6 +1226,7 @@ function finLines(r,job){
       if(!(q>0)) continue;
       let fi=finItem(it,cfg,G,s);   // spot vs full prime: same footage, more or less time & primer per foot
       if(pf!==1) fi={...fi, h:+(fi.h*pf).toFixed(5), m:r2(fi.m*pf), _mul:(fi._mul||1)*pf};
+      const sf=r.opf&&r.opf[g]; if(sf&&it.fk!=="mask") fi={...fi, h:+(fi.h*sf.f).toFixed(5), d:`${fi.d} - door style${sf.lab?` (${sf.lab})`:""} ×${sf.f}`};
       fi=applyCx(fi,st.cx);
       const vary=(it.fk==="coat"||it.fk==="stain")&&FIN_VARIETY[g];
       if(!vary){ out.push({item:fi, g:"PNT", s:G.label, desc:fi.d, u:it.u, fin:g, v:"", ...lineCalc(q,fi,s,lineDiff(r,{}))}); continue; }
@@ -2267,6 +2340,7 @@ function primerSelect(def,cur,attrs){
   return `<div class="vz"><label>Primer / undercoat</label><select ${attrs}>${set.map(k=>`<option value="${k}" ${v===k?"selected":""} title="${esc(PRIMER_NOTE[k]||"")}">${esc(MATS[k][0].split(" (")[0])}${k===def?" (default)":""}</option>`).join("")}<option value="none" ${v==="none"?"selected":""}>None</option></select><span style="font-size:11px">${esc(v==="none"?"no primer":PRIMER_NOTE[v]||"")}</span></div>`;
 }
 function syncRecipePrices(job){ const s=job.settings; regCustom(job); applyMatD(job);
+  for(const [k,d] of Object.entries(s.matD||{})) if(k.startsWith("x_")&&d&&d.n){ const it=job.items.find(i=>i.id===k.slice(2)), D0=DEFAULT_ITEMS.find(i=>i.id===k.slice(2)); if(it&&D0) it.d=d.n+splitLabor(D0.d)[1]; }
   for(const it of job.items){ if(!usesRecipe(it)) continue; const m=recipeM(it,s); if(m!=null) it.m=m; } }
 // default item prices come from the recipes (old built-in prices kept to spot prices you typed yourself)
 const OLD_M = {}; for(const it of DEFAULT_ITEMS){ OLD_M[it.id]=it.m; if(RECIPES[it.id]){ const m=recipeM(it,DEFAULT_SETTINGS); if(m!=null) it.m=m; } }
@@ -3210,13 +3284,15 @@ function viewContract(){
 }
 
 /* ---------------- copy another room's selections into this room ---------------- */
-const ROOM_OWN=["id","name","l","w","h","fo","po","wo","ow","open","notes","cpy","dr","wn","elo","els","elc","elw"];   // what the room keeps as its own
+const ROOM_OWN=["id","name","l","w","h","fo","po","wo","ow","open","notes","cpy","dr","wn","elo","els","elc","elw","opf","opsrc"];   // what the room keeps as its own
 function copyRoom(src){
   const r=JOB.rooms[ROOM_IX], S=JOB.rooms[src]; if(!r||!S||r===S) return;
   for(const k of Object.keys(r)) if(!ROOM_OWN.includes(k)) delete r[k];
   for(const [k,v] of Object.entries(S)) if(!ROOM_OWN.includes(k)) r[k]=clone(v);
   r.sel=r.sel||{}; r.scope=r.scope||{}; r.custom=r.custom||[];
-  r.cpy={}; for(const [id,x] of Object.entries(r.sel)) if(x&&x.on&&x.q!==""&&x.q!=null&&!x.auto) r.cpy[id]=true;   // typed quantities: highlighted to check
+  for(const [id,x] of Object.entries(r.sel)) if(x&&(x.byOp||x.op!=null)){ if(x.byOp) delete r.sel[id]; else { delete x.op; delete x.opf; delete x.opn; delete x.opOff; } }
+  applyOpenings(r);
+  r.cpy={}; for(const [id,x] of Object.entries(r.sel)) if(x&&x.on&&x.q!==""&&x.q!=null&&!x.auto&&x.op==null) r.cpy[id]=true;   // typed quantities: highlighted to check
   touch(); render();
   const n=Object.keys(r.cpy).length;
   toast(`Copied ${S.name||"the room"}'s selections${n?` - check the ${n} highlighted quantit${n===1?"y":"ies"}`:""}`);
@@ -3233,7 +3309,7 @@ function roomHasScope(r){ return Object.values(r.sel||{}).some(x=>x&&x.on) || (r
 function setFromRoom(r,name,id){
   const room={}; for(const [k,v] of Object.entries(r)) if(!ROOM_OWN.includes(k)) room[k]=clone(v);
   room.sel=room.sel||{};
-  for(const [iid,x] of Object.entries(room.sel)){ if(!x||!x.on){ delete room.sel[iid]; continue; }
+  for(const [iid,x] of Object.entries(room.sel)){ if(!x||!x.on||x.byOp){ delete room.sel[iid]; continue; } delete x.op; delete x.opf; delete x.opn; delete x.opOff;
     const it=JOB.items.find(i=>i.id===iid)||{};
     if(AUTO[iid]){ x.q=""; x.auto=true; } else if(itemFill(iid)||it.fill||it.ia||it.trig) x.q=""; }
   for(const k of ["fin","prot"]) for(const c of Object.values(room[k]||{})) for(const st of Object.values((c&&c.st)||{})) if(st) delete st.q;
@@ -3250,6 +3326,7 @@ function applySet(r,S,mode){
     for(const [k,v] of Object.entries(src)) if(!["sel","scope","fin","prot","custom","subs","diff"].includes(k) && r[k]===undefined) r[k]=v;
   }
   r.sel=r.sel||{}; r.scope=r.scope||{}; r.custom=r.custom||[]; r.subs=r.subs||[];
+  applyOpenings(r);
   r.cpy={}; for(const [id,x] of Object.entries(src.sel||{})) if(x&&x.on&&x.q!==""&&x.q!=null&&!x.auto) r.cpy[id]=true;
 }
 function setSummary(S){ const R=S.room||{}, out=[];
@@ -3343,13 +3420,30 @@ function cxBookOpen(kind,id,g){
 /* ---------------- painting: each trim piece priced on its own; prep / prime / finish ----------------
    New estimates (job.trim2) paint baseboard, crown, door casing, window casing ... as separate lines with their own
    production rates. Saved estimates keep the old combined trim lines. */
+/* items the door & window rows use */
+(function(){ const add=(o,rc)=>{ if(DEFAULT_ITEMS.some(i=>i.id===o.id)) return; DEFAULT_ITEMS.push({nw:false,fill:null,...o}); if(rc) RECIPES[o.id]=rc; };
+  add({id:"dry_wret",g:"DRY",s:"Drywall",o:["dry_patch","dry_new"],d:"Drywall return at a window or door opening - corner bead, tape & finish (sides & head)",u:"EA",h:1.75,m:9},[["mudap",0.05],["tapem",20],["dwscr",10]]);
+  add({id:"fnc_wsill",g:"FNC",s:"Windows",o:["trm_pwin"],d:"Window sill - paint grade, at a drywall return (no casing)",u:"EA",h:0.75,m:14},[["stool",5],["brad",5],["glue",2]]);
+  add({id:"fnc_extjambs",g:"FNC",s:"Windows",o:["trm_swin"],d:"Window extension jambs - stain grade, rip & install",u:"EA",h:1.5,m:32},[["sstool",4],["brad",14],["glue",14]]);
+  add({id:"fnc_djamb",g:"FNC",s:"Doors & casing",o:["trm_pcase"],d:"Door jamb extension - paint grade, rip & install (thick wall)",u:"EA",h:1.25,m:22},[["extjamb",17],["brad",17],["glue",17]]);
+  add({id:"fnc_djambs",g:"FNC",s:"Doors & casing",o:["trm_scase"],d:"Door jamb extension - stain grade, rip & install (thick wall)",u:"EA",h:1.5,m:36},[["sstool",6],["brad",17],["glue",17]]);
+  add({id:"pnt_lite_d",g:"PNT",s:"Doors & windows",o:["pnt_trim"],d:"Glass lites in doors - mask & cut in, both sides (per lite)",u:"EA",h:0.15,m:0.3});
+  add({id:"pnt_lite_w",g:"PNT",s:"Doors & windows",o:["pnt_trim"],d:"Glass lites in window sash - mask & cut in (per lite)",u:"EA",h:0.1,m:0.25});
+  add({id:"pnt_sash_p",g:"PNT",s:"Doors & windows",o:["pnt_trim"],d:"Wood window sash - prep, prime & paint, interior side (per sash)",u:"EA",h:0.75,m:3});
+  add({id:"pnt_sash_s",g:"PNT",s:"Doors & windows",o:["pnt_trim"],d:"Wood window sash - sand, stain & 2 clear coats, interior side (per sash)",u:"EA",h:1.1,m:4});
+  add({id:"pnt_sash_c",g:"PNT",s:"Doors & windows",o:["pnt_trim"],d:"Wood window sash - scuff & clear coat, interior side (per sash)",u:"EA",h:0.6,m:2.5});
+  add({id:"pnt_mask_pre",g:"PNT",s:"Doors & windows",o:["pnt_trim"],d:"Mask a prefinished window or door before finishing the trim around it",u:"EA",h:0.15,m:0.5},[["tape",3],["paper",0.5]]);
+  Object.assign(FIN_GROUPS.trimP.src,{fnc_wsill:4,fnc_djamb:6});
+  Object.assign(FIN_GROUPS.trimS.src,{fnc_extjambs:5,fnc_djambs:6});
+  for(const [f,ids] of Object.entries({d_paint:["rf_door","rc_door","pnt_strip_door"], win:["pnt_strip_win","dem_wincase"]})) for(const id of ids){ const it=DEFAULT_ITEMS.find(i=>i.id===id); if(it) it.fill=f; }
+})();
 const TRIM_GROUPS=["trimP","trimS","rtrim"];
 const TRIM_PARTS={ base:{label:"Baseboard",diff:1}, crown:{label:"Crown",diff:1}, chair:{label:"Chair rail",diff:1}, dcase:{label:"Door casing",diff:1.15},
-  wcase:{label:"Window casing",diff:1.2}, stool:{label:"Window stool & apron",diff:1.1}, jamb:{label:"Window jamb extensions",diff:1.1},
+  wcase:{label:"Window casing",diff:1.2}, stool:{label:"Window stool & apron",diff:1.1}, jamb:{label:"Jamb extensions",diff:1.1},
   wains:{label:"Wainscot & panels",diff:1}, builtin:{label:"Built-ins",diff:1}, stair:{label:"Stair treads & risers",diff:1.1}, rail:{label:"Stair rail & balusters",diff:1.2}, other:{label:"Trim",diff:1} };
 const PART_OF={fnc_p314:"base",fnc_fj4:"base",fnc_p514:"base",fnc_shoe:"base",fnc_cove2:"base",fnc_s314:"base",fnc_s514:"base",rp_base:"base",
   fnc_crownp:"crown",fnc_crowns:"crown",rp_crown:"crown",fnc_chair:"chair",fnc_pcase:"dcase",fnc_casenew:"dcase",rp_case:"dcase",
-  fnc_pwin:"wcase",fnc_swin:"wcase",rp_win:"wcase",fnc_pwinsa:"stool",fnc_swinsa:"stool",fnc_extjamb:"jamb",fnc_wains:"wains",fnc_panels:"wains",
+  fnc_pwin:"wcase",fnc_swin:"wcase",rp_win:"wcase",fnc_pwinsa:"stool",fnc_swinsa:"stool",fnc_wsill:"stool",fnc_extjamb:"jamb",fnc_extjambs:"jamb",fnc_djamb:"jamb",fnc_djambs:"jamb",fnc_wains:"wains",fnc_panels:"wains",
   fnc_builtin:"builtin",str_tread:"stair",str_rail:"rail",rf_trim:"other",rc_trim:"other"};
 const TRIM_PART_INFO={};
 for(const g of TRIM_GROUPS){ const G=FIN_GROUPS[g]; if(!G) continue; TRIM_PART_INFO[g]={};
@@ -3473,7 +3567,7 @@ function fillQty(r,fill){ if(typeof NET_FILL!=="undefined"&&NET_FILL[fill]) retu
 const fillLab = f => NET_FILL[f]?NET_FILL[f].lab : OPEN_FILL[f]?OPEN_FILL[f].lab : f==="floor"?"floor":f==="perim"?"perim.":"walls";
 let FILL_MAP=null;
 function itemFill(id){ if(!FILL_MAP){ FILL_MAP={}; for(const it of DEFAULT_ITEMS) FILL_MAP[it.id]=it.fill||null; } return FILL_MAP[id]||null; }
-function selQty(r,id,sl){ if(+sl.q>0) return +sl.q; const f=itemFill(id); return f?fillQty(r,f):0; }
+function selQty(r,id,sl){ if(+sl.q>0) return +sl.q; if(sl.op!=null) return +sl.op||0; const f=itemFill(id)||((typeof JOB!=="undefined"&&JOB&&JOB.items.find(i=>i.id===id))||{}).fill; return f?fillQty(r,f):0; }
 function accName(r,a,i){ return String(a.n||"").trim() || `${r.name||"Room"} accent ${i+1}`; }
 function splitAccents(o,q){ let left=q; const acc=[];
   ((o&&Array.isArray(o.acc))?o.acc:[]).forEach((a,i)=>{ const aq=Math.min(+a.q||0,left); if(aq>0){ acc.push({a,i,q:r2(aq)}); left=r2(left-aq); } });
@@ -3503,9 +3597,11 @@ function roomLines(r,job,ctx){
       out.push({item:it, g:it.g, s:it.s, desc:it.d, u:it.u, autoQ:true, v:selName(r,sel), ...lineCalc(q,it,s,d)});
       continue;
     }
-    const q0 = +sel.q>0 ? +sel.q : (it.fill ? fillQty(r,it.fill) : 0);
+    const ifl = itemFill(it.id)||it.fill;
+    const q0 = +sel.q>0 ? +sel.q : sel.op!=null ? (+sel.op||0) : (ifl ? fillQty(r,ifl) : 0);
     if(!(q0>0)) continue;
     if(it.trig) continue;   // priced step by step under Finishes
+    if(sel.opf&&sel.opf!==1&&!(+sel.q>0)&&sel.opn) it={...it, h:+(it.h*sel.opf).toFixed(5), d:`${it.d} (${sel.opn})`};   // window type / door style from the room's openings
     if(sel.cx) it=applyCx(it,sel.cx);   // customized for this room only
     if(sel.pr) it={...it,_pr:sel.pr};
     const sp=splitAccents(sel,q0), af=!(+sel.q>0);
@@ -3796,8 +3892,10 @@ function itemRow(r,it,dims,t,ix){
   const autoNote = isAuto ? autoNoteHTML(it.id,s,t,ix) : "";
   let fillBtn="";
   const ifl = itemFill(it.id)||it.fill;
-  const fv = !ifl ? 0 : fillQty(r,ifl);
-  if(ifl && fv>0){
+  const fromOp = s.op!=null;
+  const fv = fromOp ? (+s.op||0) : !ifl ? 0 : fillQty(r,ifl);
+  if(fromOp){ fillBtn=`<span class="opbtag" title="Quantity set by the doors &amp; windows at the top of the room">from doors &amp; windows${s.opOff?" (you turned it off)":""}</span>`; }
+  else if(ifl && fv>0){
     const lab = fillLab(ifl);
     fillBtn=`<button class="fill" type="button" data-act="fill" data-item="${it.id}" data-v="${fv}" title="Use room ${lab}: ${fv}">${lab}</button>`;
   }
@@ -3812,13 +3910,13 @@ function itemRow(r,it,dims,t,ix){
     return `<tr class="${s.on?"on":""}">
     <td class="cb"><input type="checkbox" id="cb_${r.id}_${it.id}" data-item="${it.id}" ${s.on?"checked":""} aria-label="${esc(it.d)}"></td>
     <td class="d"><label for="cb_${r.id}_${it.id}">${esc(it.d)}</label><small>Priced step by step under <b>Finishes - ${esc(FIN_GROUPS[g].label)}</b> below (prep, primer, coats, product &amp; method)</small>${netTxt}${ov}</td>
-    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(s.q)}" placeholder="${ifl&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
+    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(s.q)}" placeholder="${(ifl||fromOp)&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
     <td class="u">${unitCell(it.u)}</td><td colspan="4" class="hint" style="font-size:12px;text-align:right">${s.on&&gt?"all steps for this surface type →":""}</td>
     <td class="t num" data-tot="${it.id}">${s.on&&gt?money(gt):""}</td></tr>`; }
   return `<tr class="${s.on?"on":""}">
     <td class="cb"><input type="checkbox" id="cb_${r.id}_${it.id}" data-item="${it.id}" ${s.on?"checked":""} aria-label="${esc(it.d)}"></td>
     <td class="d"><label for="cb_${r.id}_${it.id}">${esc(s.cx&&ovSet(s.cx.d)?s.cx.d:it.d)}</label>${it.ia?"":cxBtn("i",it.id,"")}${cxTag(s.cx,it)}${itemNote(it)?`<small>${esc(itemNote(it))}</small>`:""}${insTxt}${allowTxt}${fixTxt}${netTxt}${ov}${s.on&&TEX_ITEMS[it.id]?texSelect(it.id,s.tx):""}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products (hover to see)</small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
-    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(isAuto&&s.auto?"":s.q)}" placeholder="${isAuto?"auto":it.ia&&insAuto(it,r)>0?Math.round(insAuto(it,r))+" auto":ifl&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
+    <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(isAuto&&s.auto?"":s.q)}" placeholder="${isAuto?"auto":it.ia&&insAuto(it,r)>0?Math.round(insAuto(it,r))+" auto":(ifl||fromOp)&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
     <td class="u">${unitCell(it.u)}</td>
     <td class="df">${diffSelect(`df_${r.id}_${it.id}`, d, `data-diff="${it.id}" aria-label="Difficulty"`)}</td>
     <td class="hr num" data-hrs="${it.id}" title="Estimated hours">${sumH?hfmt(sumH)+" h":""}</td>
@@ -4021,7 +4119,6 @@ function viewRooms(){
           <label class="f" for="dw">Width (ft)<input id="dw" type="number" step="any" min="0" data-dim="w" value="${esc(r.w)}"></label>
           <label class="f" for="dh">Ceiling (ft)<input id="dh" type="number" step="any" min="0" data-dim="h" value="${esc(r.h)}"></label>
           <label class="f" for="dow" title="Open plan: length of wall that isn't there (add sides together). Taken off the perimeter and wall area - floor and ceiling stay the same.">Open / missing wall (LF)<input id="dow" type="number" step="any" min="0" data-dim="ow" value="${esc(r.ow)}" placeholder="0"></label>
-          ${+r.open>0&&!d.op.list?`<label class="f" for="dop">Door &amp; window openings<input id="dop" type="number" step="1" min="0" data-dim="open" value="${esc(r.open)}" placeholder="${protMeasures(r,JOB,tr.lines.filter(l=>!l.prot)).open} (auto)"></label>`:""}
           <div class="dimout num" id="dimout">${dimText(d)}</div>
         </div>
         ${roomDescHTML(r)}
@@ -4300,6 +4397,11 @@ function viewPrices(){
       ${F("settings.pmPct","Project management hours (% of crew hours)","Automatic project management time, 1 hour minimum.")}
     </div>
   </section>
+  <section class="card"><h2>Door styles &amp; window types <small class="hint">· time multipliers for finishing</small></h2>
+    <p class="hint">Painting or staining a door takes its style's multiplier times the door rate; window sash finishing takes the opening type's multiplier times the per-sash rate. 1 = the base rate. Glass lites are priced per lite (Painting → Doors &amp; windows).</p>
+    <div class="grid g4" style="margin-top:6px">${Object.entries(DOOR_STY).map(([k,l])=>{ const v=(s.dsty||{})[k]??DSTY_DEF[k]; return `<label class="f">Door: ${esc(l)}<input type="number" step="0.05" min="0.1" data-fac="dsty:${k}" value="${v}"${+v!==DSTY_DEF[k]?' class="chg"':""}></label>`; }).join("")}</div>
+    <div class="grid g4" style="margin-top:8px">${Object.entries(WIN_OP).map(([k,l])=>{ const v=(s.wop||{})[k]??WOP_DEF[k]; return `<label class="f">Window: ${esc(l)} <small class="hint">(${WOP_SASH[k]} sash${WOP_SASH[k]>1?"es":""})</small><input type="number" step="0.05" min="0.1" data-fac="wop:${k}" value="${v}"${+v!==WOP_DEF[k]?' class="chg"':""}></label>`; }).join("")}</div>
+  </section>
   <section class="card"><h2>Production rates &amp; prices by category</h2>
     <p class="hint">Click a category to open it. Each one has its own column headings. Your changes save automatically and are used for this estimate and every new one.</p></section>
   ${cards}`;
@@ -4349,8 +4451,8 @@ document.addEventListener("click", async e=>{
   else if(a==="cxsave"){ cxSave(b.dataset.kind,b.dataset.item,b.dataset.g||""); }
   else if(a==="cxreset"){ cxSet(b.dataset.kind,b.dataset.item,b.dataset.g||"",null); document.getElementById("pbModal")?.remove(); touch(); render(); toast("Back to your price book for this room"); }
   else if(a==="copyroom"){ document.getElementById("pbModal")?.remove(); copyRoom(+b.dataset.src); }
-  else if(a==="opnadd"){ const r=JOB.rooms[ROOM_IX], k=b.dataset.k; r[k]=r[k]||[]; r[k].push(k==="dr"?{n:1,t:"hinge",w:32,h:80}:{n:1,w:36,h:48}); touch(); render(); }
-  else if(a==="opndel"){ const r=JOB.rooms[ROOM_IX]; (r[b.dataset.k]||[]).splice(+b.dataset.i,1); touch(); render(); }
+  else if(a==="opnadd"){ const r=JOB.rooms[ROOM_IX], k=b.dataset.k; r[k]=r[k]||[]; r[k].push(k==="dr"?{n:1,t:"hinge",w:32,h:80,wk:"ex",cas:"none",jb:"fin",fin:"none",sty:"flat"}:{n:1,w:36,h:48,op:"sh",tr:"none",jx:"none",sf:"pre"}); applyOpenings(r); touch(); render(); }
+  else if(a==="opndel"){ const r=JOB.rooms[ROOM_IX]; (r[b.dataset.k]||[]).splice(+b.dataset.i,1); applyOpenings(r); touch(); render(); }
   else if(a==="setsave"){ askSetSave(); }
   else if(a==="setsavego"){ setSaveGo(); }
   else if(a==="setgo"){ setApplyGo(b.dataset.set, b.dataset.rooms.split(",").map(Number), b.dataset.mode); }
@@ -4412,6 +4514,7 @@ document.addEventListener("input", e=>{
   }
   if(el.dataset.roomname){const r=JOB.rooms.find(x=>x.id===el.dataset.roomname); r.name=el.value; touch();
     if(VIEW==="rooms"){const btn=document.querySelector(`.roomnav button[data-ix="${ROOM_IX}"] span`); if(btn) btn.textContent=el.value||"Room "+(ROOM_IX+1);} return;}
+  if(el.dataset.opn&&el.tagName==="INPUT"&&el.type==="number"&&e.type==="input"){ const [k,i,f]=el.dataset.opn.split(":"), r=JOB.rooms[ROOM_IX], x=(r[k]||[])[+i]; if(x){ x[f]=el.value; applyOpenings(r); touch(); clearTimeout(window.__opT); window.__opT=setTimeout(()=>{ const id=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.opn; render(); const n=id&&document.querySelector(`[data-opn="${id}"]`); if(n){ n.focus(); try{ const v=n.value; n.value=""; n.value=v; }catch(_){} } },600); } return; }
   if(el.dataset.dim){JOB.rooms[ROOM_IX][el.dataset.dim]=el.value; touch(); softRefresh(); return;}
   if(el.dataset.qty){const r=JOB.rooms[ROOM_IX]; const id=el.dataset.qty; const was=r.sel[id]||{}; if(r.cpy&&r.cpy[id]){ delete r.cpy[id]; el.classList.remove("cpyq"); }
     if(AUTO[id]) r.sel[id] = el.value==="" ? {...was, on:!!was.on, q:"", auto:true} : {...was, on:+el.value>0, q:el.value, auto:false};
@@ -4490,11 +4593,14 @@ document.addEventListener("change", e=>{
     const cur=r.sel[id]||{q:""};
     if(AUTO[id]){ r.sel[id]={...cur, on:el.checked, q:cur.q, auto: cur.auto!==false || !(+cur.q>0)}; touch(); render(); return; }
     r.sel[id]={...cur, on:el.checked, q:cur.q};
+    if(cur.op!=null){ if(!el.checked) r.sel[id].opOff=true; else delete r.sel[id].opOff; delete r.sel[id].byOp; }
     touch(); render(); if(el.checked && !(+cur.q>0)) document.getElementById(`q_${r.id}_${id}`)?.focus(); return;}
   if(el.dataset.ins){ const r=JOB.rooms[ROOM_IX]; const cur=r.sel[el.dataset.ins]||{on:false,q:""}; r.sel[el.dataset.ins]={...cur, [el.dataset.ik]:el.value}; touch(); render(); return; }
   if(el.dataset.acc && el.dataset.k) return;
   if(el.dataset.txsel){ const r=JOB.rooms[ROOM_IX], id=el.dataset.txsel, cur=r.sel[id]||{on:false,q:""}; r.sel[id]={...cur, tx: el.value===TEX_ITEMS[id]?"":el.value}; touch(); render(); return; }
   if(el.dataset.prsel){ const r=JOB.rooms[ROOM_IX], id=el.dataset.prsel, cur=r.sel[id]||{on:false,q:""}; r.sel[id]={...cur, pr: el.value===primerSlot(id)?"":el.value}; touch(); render(); return; }
+  if(el.dataset.fac){ const [o,k]=el.dataset.fac.split(":"), S=JOB.settings, D=o==="dsty"?DSTY_DEF:WOP_DEF; S[o]=S[o]||{}; const v=+el.value;
+    if(!(v>0)||v===D[k]) delete S[o][k]; else S[o][k]=v; for(const r of JOB.rooms) applyOpenings(r); touch(); render(); return; }
   if(el.dataset.matd){ const k=el.dataset.matd, f=el.dataset.f, S=JOB.settings; S.matD=S.matD||{}; const d=S.matD[k]=S.matD[k]||{}, v=el.value.trim(), F=MAT_DEF[k]||[];
     const def = f==="n" ? (k.startsWith("fp:")?FP_DEF[k]:F[0]) : f==="s" ? F[1] : f==="per" ? F[2] : f==="store" ? matDefStore(k) : f==="sku" ? (MAT_SKU[k]||"") : (MAT_NOTE[k]||"");
     if(f==="per"){ if(!(+v>0)||+v===+def) delete d.per; else d.per=+v; }
@@ -4552,8 +4658,8 @@ document.addEventListener("change", e=>{
   if(el.dataset.setname){ const L=getSets().slice(), x=L.find(y=>y.id===el.dataset.setname), v=el.value.trim(); if(x&&v){ x.name=v; putSets(L); toast("Set renamed"); } else if(x) el.value=x.name; return; }
   if(el.dataset.opn){ const [k,i,f]=el.dataset.opn.split(":"), r=JOB.rooms[ROOM_IX]; const x=(r[k]||[])[+i]; if(!x) return;
     if(f==="sz"){ if(el.value==="c") x.cus=true; else { const [w,h]=el.value.split("x").map(Number); x.w=w; x.h=h; delete x.cus; } }
-    else if(f==="co") x.co=el.checked; else if(f==="t") x.t=el.value; else x[f]=el.value;
-    touch(); render(); return; }
+    else if(f==="co") x.co=el.checked; else x[f]=el.value;
+    applyOpenings(r); touch(); render(); return; }
   if(el.dataset.preset!==undefined && el.value){ const r=JOB.rooms.find(x=>x.id===el.dataset.preset); r.scope=r.scope||{}; for(const k of PRESETS[el.value]) r.scope[k]=true; touch(); render(); toast(`${el.value} scope added to ${r.name||"room"}`); return; }
   if(el.dataset.presetall && el.value){ for(const k of PRESETS[el.value]) JOB.scopeAll[k]=true; touch(); render(); toast(`${el.value} scope added to every room`); return; }
   if(el.id==="showAll"){SHOW.all=el.checked; render(); return;}
@@ -4641,7 +4747,7 @@ function migrate(j){
     if(!j.job.type) j.job.type = (j.job.claim||j.job.carrier) ? "insurance" : "remodel";
   }
   if((j.priceVer||1) < PRICE_VER){ j.items = clone(DEFAULT_ITEMS); j.priceVer = PRICE_VER; }   // new remodel price book
-  for(const d of DEFAULT_ITEMS){ const it=j.items.find(i=>i.id===d.id); if(!it) j.items.push(clone(d)); else { for(const k of ["g","s","o","r","an","anw","fin","fk","fq","prot","pq","pm","pc","pn","px","ia","tk","d","tr","ph"]) { if(d[k]===undefined) delete it[k]; else it[k]=clone(d[k]); } } }
+  for(const d of DEFAULT_ITEMS){ const it=j.items.find(i=>i.id===d.id); if(!it) j.items.push(clone(d)); else { for(const k of ["g","s","o","r","an","anw","fin","fk","fq","prot","pq","pm","pc","pn","px","ia","tk","d","tr","ph","fill"]) { if(d[k]===undefined) delete it[k]; else it[k]=clone(d[k]); } } }
   if(!j.settings.mkt){ j.settings.mkt=clone(DEFAULT_SETTINGS.mkt); j.settings.subop=30; j.settings.subMinHrs=2; j.settings.subs={}; }
   for(const k in DEFAULT_SETTINGS.mkt) if(j.settings.mkt[k]==null) j.settings.mkt[k]=DEFAULT_SETTINGS.mkt[k];
   delete j.settings.plmRate; delete j.settings.eleRate; delete j.settings.plmMin;
