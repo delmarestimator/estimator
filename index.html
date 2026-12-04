@@ -53,7 +53,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .jbbtns{display:flex;flex-wrap:wrap;gap:5px}.jbbtns button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;color:var(--ink)}
 .jbbtns button.empty{color:var(--muted)}.jbbtns button.has{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .jbbtns button.cur{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.jbbtns .cnt{font-size:10.5px;margin-left:5px;font-weight:700}
-@media (min-width:1150px){ .tablewrap{overflow:clip!important} section.cat,.cbox,.pbcard,.card,details.matgrp{overflow:clip!important} .items thead th,.pb thead th{position:sticky;top:calc(var(--hdrH,0px) + var(--jumpH,0px));z-index:3;background:var(--panel)} .pb thead tr.grp th{top:calc(var(--hdrH,0px) + var(--jumpH,0px))} }
+@media (min-width:1150px){ .tablewrap{overflow:clip!important} section.cat,.cbox,.pbcard,.card,details.matgrp{overflow:clip!important} .items thead th{position:sticky;top:calc(var(--hdrH,0px) + var(--jumpH,0px));z-index:3;background-color:var(--panel)} .pb thead{position:sticky;top:calc(var(--hdrH,0px) + var(--jumpH,0px));z-index:3;background-color:var(--panel);box-shadow:0 2px 4px rgba(0,0,0,.08)} .pb thead th{background-color:var(--panel)} }
 [title]:not(input):not(select):not(button):not(a):not(textarea):not(label){cursor:help}.tipi{color:var(--accent);cursor:pointer;font-style:normal}
 .tippop{position:absolute;z-index:50;max-width:340px;background:#1b2430;color:#fff;font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:pre-line}
 body.notips p.hint,body.notips .cat header small,body.notips .finh .hint,body.notips .legend,body.notips .booktabs .hint{display:none!important}
@@ -174,7 +174,10 @@ textarea{min-height:64px;resize:vertical}
 .items .df{width:100px}
 .items .df select{padding:4px 2px;font-size:12px;width:96px}
 .items .hr{width:62px;white-space:nowrap;text-align:right;color:var(--muted);font-size:12px}
+.amkc{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;text-align:right}.amkc input{width:auto!important;margin:0 3px 0 0;vertical-align:-1px}
+select.tsty{display:block;margin-top:3px;font-size:11.5px;padding:2px 4px;max-width:100%}
 .allow{display:inline-block;margin-top:2px;font-size:11px;color:var(--warn)}
+.cxrng{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fbf6ee}.cxrng .cxrngf{display:none;margin-top:6px}.cxrng.on .cxrngf{display:block}
 .tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:9px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:1px}
 .matban{font-size:16px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);padding:9px 14px;border-radius:8px;cursor:pointer;margin-top:10px;list-style:none}
 .matban::-webkit-details-marker{display:none}
@@ -297,7 +300,7 @@ abbr{text-decoration:none}
 .pb thead tr.grp th{white-space:normal;text-align:center;font-weight:700;font-size:12px;border-bottom:2px solid var(--line)}
 .pb thead tr.grp th.l{text-align:left}
 .pb thead th span{font-weight:400;color:var(--muted)}
-.pb th.gl{background:rgba(79,124,163,.08)} .pb th.gm{background:rgba(120,120,120,.08)} .pb th.ga{background:rgba(196,120,30,.10)} .pb th.gp{background:rgba(40,140,90,.10)}
+.pb th.gl{background:#eef2f6} .pb th.gm{background:#f2f2f2} .pb th.ga{background:#f9f0e6} .pb th.gp{background:#e9f3ee}
 .cat.fin > header{background:rgba(40,140,90,.10);color:#1f6b45}
 .fing{border-top:1px solid var(--line);padding:8px 10px 4px}.pnpart{margin:10px 0 2px;padding:8px 12px;background:var(--accent-soft);border-left:4px solid var(--accent);font-size:14px}.pnpart b{text-transform:uppercase;letter-spacing:.05em;font-size:12.5px;color:var(--accent)}
 .fgrp{margin:6px 0 10px;padding-left:8px;border-left:3px solid var(--line)}.fgk{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#6b5b2e}
@@ -451,7 +454,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 <main id="app"></main>
 <div id="tipPop" class="tippop" role="tooltip" hidden></div>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261201-222848";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261204-152142";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -795,10 +798,10 @@ function unitParts(item,s,d="std"){
   const matop = plm ? r2((lab+mat) * (subPct(item,s)/100)) : r2(mat * (s.markup/100));
   return {hrs, prod: hrs>0 ? 1/hrs : 0, lab, mat, matop, unit: r2(lab+mat), full: r2(lab+mat+matop)};
 }
-const noAllowWaste = it => !!it.anw || it.u!=="SF";   // waste only on area finishes (flooring, tile)
+const noAllowWaste = it => !!it.anw || ((it._rng||it._gpu) ? it.u==="EA" : it.u!=="SF");   // waste only on area finishes (flooring, tile) - and on lengths & paint set to a range in a room
 function allowRange(qty,item,s){
   if(!item.allow || !(qty>0)) return null;
-  const k = qty * (noAllowWaste(item) ? 1 : 1+(+s.waste||0)/100) * (1+(s.markup||0)/100);
+  const k = qty * (noAllowWaste(item) ? 1 : 1+(+s.waste||0)/100) * (item.amk ? 1 : 1+(s.markup||0)/100);   // amk: the range already includes your markup
   return {lo:r2(k*(+item.allow[0]||0)), hi:r2(k*(+item.allow[1]||0)), plo:+item.allow[0]||0, phi:+item.allow[1]||0};
 }
 function lineCalc(qty,item,s,d="std"){
@@ -840,6 +843,15 @@ const DOOR_JAMB = {fin:"Jamb: finished with the door", jp:"Jamb extension - pain
 const DOOR_FIN  = {none:"Door finish: not in scope", pre:"Prefinished - mask only", paint:"Paint", stain:"Stain & clear", clear:"Clear coat only"};
 const DOOR_STY  = {flat:"Flat slab", p2:"2-panel", p3:"3-panel", p6:"5 / 6-panel", louv:"Louvered", french:"French (lites)", half:"Half-lite", full:"Full-lite"};
 const DOOR_LITE = new Set(["french","half","full"]);
+// tile styles: labor time vs a standard 12x12 (x1), grout use (joints), large-format mortar & clips, extra tile for pattern cuts
+const TILE_STY = {sub:["Subway (3x6, 3x12)",1.25,1.3], mos:["Mosaic (sheets)",1.40,2.5], sm:["Small (4x4 to 8x8)",1.15,1.3], med:["Medium (12x12 to 12x24)",1,1], lg:["Large format (24x24 and up)",1.35,0.7,{lft:true,clips:true}], pat:["Pattern (herringbone, chevron)",1.50,1.1,{tw:1.10}]};
+const TILE_DEF_STY = {til_bs:"sub", til_wall:"med", til_shfl:"mos", flr_tile:"med", til_fire:"med"};
+function tileFac(k){ const S=(typeof JOB!=="undefined"&&JOB&&JOB.settings)||{}; const v=(S.tsty||{})[k]; return +v>0?+v:TILE_STY[k][1]; }
+function tileStyled(it,sel){   // the room's tile style vs the item's usual style - only a different style changes the price
+  const d=TILE_DEF_STY[it.id], k=sel&&sel.ts; if(!d||!k||k===d||!TILE_STY[k]) return it;
+  const A=TILE_STY[k], B=TILE_STY[d], x=A[3]||{}, tw=(x.tw||1)/((B[3]||{}).tw||1);
+  return {...it, h:+(it.h*tileFac(k)/tileFac(d)).toFixed(5), d:`${it.d} - ${A[0].replace(/ \(.*$/,"").toLowerCase()} tile`,
+    _ts:{gm:A[2]/B[2], lft:!!x.lft, clips:!!x.clips}, allow:it.allow&&tw!==1?[+(it.allow[0]*tw).toFixed(4),+(it.allow[1]*tw).toFixed(4)]:it.allow}; }
 const DSTY_DEF  = {flat:1, p2:1.15, p3:1.2, p6:1.35, louv:1.9, french:1, half:1.1, full:1};
 const WIN_OP    = {fixed:"Fixed / picture", sh:"Single hung", dh:"Double hung", cas:"Casement", awn:"Awning", sl2:"Slider - 2 part", sl3:"Slider - 3 part (end vent)", bay:"Bay / bow"};
 const WOP_SASH  = {fixed:1, sh:2, dh:2, cas:1, awn:1, sl2:2, sl3:3, bay:3};
@@ -1196,7 +1208,8 @@ function finCfg(r,g){
   const G=FIN_GROUPS[g], c=(r.fin&&r.fin[g])||{};
   const prods=finProdList(G);
   return {method:G.methods.includes(c.method)?c.method:G.methods[0], product:c.product||(prods[0]&&prods[0][0]), sheen:c.sheen||(G.sheens?G.sheens[G.sheenDef||0]:""),
-    coats: +c.coats>0?+c.coats:2, primer:c.primer||"", off:!!c.off, st:c.st||{}, pxo:c.pxo||{}, vsep:!!c.vsep, v:c.v||"", acc:Array.isArray(c.acc)?c.acc:[],
+    coats: +c.coats>0?+c.coats:2, primer:c.primer||"", off:!!c.off, st:c.st||{}, pxo:c.pxo||{},
+    prng: c.product==="__rng"&&G.prod ? {lo:+c.plo||0, hi:Math.max(+c.plo||0,+c.phi||0), mk:c.pmk==="yes"} : null, vsep:!!c.vsep, v:c.v||"", acc:Array.isArray(c.acc)?c.acc:[],
     pmode: PRIME_PAINT.includes(g) ? (["none","spot","full"].includes(c.pmode)?c.pmode:primeDefault(g,null,c.st)) : ""};
 }
 function finSource(r,g){
@@ -1221,6 +1234,10 @@ function finItem(it,cfg,G,s){
   const prod=finProdList(G).find(p=>p[0]===cfg.product);
   const pf = G.prod ? finProdPrice(s,G,cfg.product)/FIN_REF[G.prod] : 1;
   const os = FIN_OVERSPRAY[cfg.method]||1;
+  if(it.fk==="coat"&&cfg.prng){   // product not chosen yet: the paint becomes a $/gal range, kept out of the total
+    h*=cfg.coats; const gpu=it.m*cfg.coats*os/(FIN_REF[G.prod]||1);
+    return {...it, h:+h.toFixed(5), m:0, rx:false, _gpu:gpu, allow:[+(cfg.prng.lo*gpu).toFixed(6),+(cfg.prng.hi*gpu).toFixed(6)], amk:cfg.prng.mk, an:`${G.prod==="wall"?"Paint":"Finish"} - ${G.label.replace(/^Finish - /,"")} (to be selected)`,
+      d:`${it.d} - ${cfg.coats} coat${cfg.coats>1?"s":""}, product to be selected${cfg.sheen?`, ${cfg.sheen.toLowerCase()}`:""} (${finMethodLabel(G,cfg.method).toLowerCase()})`, _mul:1}; }
   if(it.fk==="coat"){ h*=cfg.coats; m=m*cfg.coats*pf*os; d=`${it.d} - ${cfg.coats} coat${cfg.coats>1?"s":""} ${prod?prod[1]:""}${cfg.sheen?`, ${cfg.sheen.toLowerCase()}`:""} (${finMethodLabel(G,cfg.method).toLowerCase()})`; }
   else if(it.fk==="cut"){ const n=cfg.coats+(cfg._primeOn===false?0:1); h*=n; d=`${it.d} - ${n} coat${n>1?"s":""}${cfg._primeOn===false?"":" incl. primer"}`; }
   else if(it.fk==="prime"||it.fk==="stain"){ m*=os; d=`${it.fk==="prime"&&cfg.pmode?(it.fpart?TRIM_PARTS[it.fpart].label+" - ":"")+(cfg.pmode==="spot"?"Spot prime fills & bare spots":"Prime - full coat"):it.d}${it.fk==="prime"&&cfg.primer&&MATS[cfg.primer]?` (${shortMat(cfg.primer)})`:""} (${finMethodLabel(G,cfg.method).toLowerCase()})`; }
@@ -1647,7 +1664,7 @@ function famOf(l,job){
   if(it.fin==="trimS"&&it.fk==="stain") return g("stain","Wood stain",FP("stain",P.price));
   if(it.fin==="trimS"&&it.fk==="coat") return g("clear","Clear coat",null);
   if(P.k==="extpaint") return g("extpaint","Exterior paint",FP("extpaint",P.price));
-  if(!isDesigner(it) || it.fin) return null;
+  if(!it._rng && (!isDesigner(it) || it.fin)) return null;   // a line set to a price range in a room can be finalized here too
   const label = INS_AREAS[it.id] ? it.d.replace(/^(Sound i|I)nsulation - /,"Insulation - ") : (it.an || shortName(it));
   return {key:(INS_AREAS[it.id]?(it.pkKey||it.id):it.id)+"|"+vk, label, sel:v, gal:false, unit:it.u, allow:!!it.allow};
 }
@@ -1664,7 +1681,8 @@ function fsApplyLine(l,job){
   if(!P && !f.gal && l.item.allow){ const fp=allowFixed(l.item.allow); if(fp>0){ P=fp; l.allowFix=true; } }   // one number in the allowance = a fixed price
   if(!(P>0)) return l;
   const s=job.settings, it=l.item; let ni;
-  if(f.gal && usesRecipe(it)){ ni={...it, _fs:{fam:f.key.split("|")[0], price:P}}; l.fsGal=P; }
+  if(f.gal && it._gpu){ ni={...it, m:+(P*it._gpu).toFixed(4), allow:null, amk:false, _gpu:undefined}; l.fsGal=P; }   // undecided paint: the price per gallon picked on the finish schedule
+  else if(f.gal && usesRecipe(it)){ ni={...it, _fs:{fam:f.key.split("|")[0], price:P}}; l.fsGal=P; }
   else if(f.gal){ const ref=famRef(l,f,job); if(!(ref>0)||!(+it.m>0)) return l; ni={...it, m:+(it.m*P/ref).toFixed(4)}; l.fsGal=P; }
   else if(it.allow && e.nomk){   // firm price passed through at cost: no markup (still waste & tax where they apply)
     ni={...it, m:r2((+it.m||0)+P), _add:P, allow:null, nw:noAllowWaste(it)?true:it.nw}; l.fsFirm=true;
@@ -2126,6 +2144,8 @@ function materialOrders(job,roomLineSets,apply){
       const it=l.item; if(!it||!it.id) continue;
       l._ext=0; l._tgt=0;
       let P=PACK[it.id]||it.pk;
+      if(it._gpu && l.allow) P={n:"gallon",per:1/it._gpu,allow:true};   // paint not chosen yet: a $/gal range
+      else if(it._rng && l.allow && !(P&&P.allow)) P={n:P&&!P.prod&&P.n?P.n:(UNIT_NAMES[it.u]||it.u),per:P&&!P.prod&&P.per?P.per:1,allow:true};   // material set to a price range in the room
       if(!P && it.allow && l.allow) P={n:UNIT_NAMES[it.u]||it.u,per:1,allow:true};
       if(!P && l.fsFirm) P={n:UNIT_NAMES[it.u]||it.u,per:1,allow:true};
       if(P && P.allow && it.ia && INS_AREAS[it.id]) { if(!l.allow) continue; }
@@ -2223,7 +2243,7 @@ const MATS = {
   tape:["Painter's tape 1.88\" x 60 yd","roll",8,180,"PRO"], paper:["Masking paper 12\" x 180 ft","roll",14,180,"PRO"], maskfilm:["Pre-taped masking film 72\" x 90 ft","roll",14,90,"PRO"],
   plastic:["Plastic drape film 0.7 mil 9' x 400'","roll",28,3600,"PRO"], plastic6:["Plastic sheeting 6 mil 10' x 25'","roll",25,250,"PRO"],
   ramboard:["Ram Board floor protection 38\" x 100'","roll (~317 SF)",75,317,"PRO"], zipdoor:["Zipper door for dust wall","each",15,1,"PRO"], runner:["Floor runner, adhesive 24\" x 200'","roll",70,200,"PRO"],
-  thinset:["Modified thinset","50 lb bag",26,85,"TIL"], grout:["Grout, sanded / unsanded","25 lb bag",28,100,"TIL"], cbu:["1/2\" cement board 3x5","sheet",15,15,"TIL"],
+  thinset:["Modified thinset","50 lb bag",26,85,"TIL"], lftmortar:["Large-format tile mortar (LHT)","50 lb bag",38,55,"TIL"], lvclips:["Tile leveling clips & wedges","bag of 100 clips",28,100,"TIL"], grout:["Grout, sanded / unsanded","25 lb bag",28,100,"TIL"], cbu:["1/2\" cement board 3x5","sheet",15,15,"TIL"],
   cbu14:["1/4\" cement board 3x5","sheet",13,15,"TIL"], cbuscr:["Cement board screws","1 lb box (~185)",11,185,"TIL"], alktape:["Alkali-resistant mesh tape","150 ft roll",9,150,"TIL"],
   redgard:["Liquid waterproofing (RedGard)","gallon (~55 SF, 2 coats)",65,55,"TIL"], ditra:["Uncoupling membrane (Ditra)","roll 54 SF",115,54,"TIL"],
   pankit:["Shower pan kit - foam pan, liner & drain","kit",280,1,"TIL"], niche:["Prefab shower niche","each",65,1,"TIL"], bench:["Prefab foam shower bench","each",95,1,"TIL"],
@@ -2354,6 +2374,9 @@ function recipeParts(it,s){   // [{k, use per unit, price, cov}] for this line's
     const M=MATS[k]; if(!M) continue;
     let price=matP(s,k); if(it._fs && M[5] && it._fs.fam===M[5]) price=it._fs.price;
     out.push({k, use:use*(it._mul||1), price, cov:M[3]}); }
+  if(it._ts){   // tile style: large format swaps to large-tile mortar and adds leveling clips; grout use follows the joint count
+    for(const p of out){ if(p.k==="grout") p.use*=it._ts.gm; if(p.k==="thinset"&&it._ts.lft){ const M=MATS.lftmortar; p.k="lftmortar"; p.price=matP(s,"lftmortar"); p.cov=M[3]; } }
+    if(it._ts.clips){ const M=MATS.lvclips; out.push({k:"lvclips", use:1, price:matP(s,"lvclips"), cov:M[3]}); } }
   return out;
 }
 const recipeCost = (parts) => parts.reduce((a,p)=>a+p.use*p.price/p.cov,0);
@@ -2583,6 +2606,11 @@ function enhanceCollapse(root){
     root.querySelectorAll(".tgrp").forEach(g=>{ const h=g.querySelector(":scope>h3"); if(!h) return; const o=cnt(g,"tr.oldrow"); cBox(g,h,h,V==="custom"?"ctg:"+(g.dataset.sec||""):"tg",plural(cnt(g,"tr[data-pbrow]"),"item")+(o?" · "+o+" to check":"")); any=true; });
     root.querySelectorAll(".tsub").forEach(g=>{ const h=g.querySelector(":scope>h4"); if(!h) return; const ch=cnt(g,"input.chg"); cBox(g,h,h,"ts",plural(cnt(g,"tr[data-pbrow]"),"item")+(ch?" · "+ch+" changed":"")); });
   }
+  if(V==="prices"){
+    root.querySelectorAll("section.pbcard[id^='pbc_']").forEach(c=>{ const h=c.querySelector(":scope>h2"); if(!h) return;
+      const n=cnt(c,"tr[data-pbrow]"), ch=cnt(c,"input.chg"), cl=cnt(c,"input.cal");
+      cBox(c,h,h,"pb",plural(n,"item")+(ch?" · "+ch+" changed":"")+(cl?" · your defaults":"")); any=true; });
+  }
   if(V==="custom"){
     root.querySelectorAll(".cmgrp").forEach(g=>{ const h=g.querySelector(":scope>h3"); if(!h) return; const o=cnt(g,"tr.oldrow"); cBox(g,h,h,"cm",plural(cnt(g,"tr[data-cmrow]"),"material")+(o?" · "+o+" to check":"")); any=true; });
     root.querySelectorAll("section.pbcard").forEach(c=>{ const h=c.querySelector(":scope>h2"); if(!h||!c.querySelector("table.pb")) return;
@@ -2600,7 +2628,7 @@ function enhanceCollapse(root){
   }
   if(!any) return;
   const bar=document.createElement("div"); bar.className="collbar";
-  bar.innerHTML=`<button class="btn small" type="button" data-act="collall" data-v="1">Open all</button><button class="btn small" type="button" data-act="collall" data-v="0">Close all</button>`;
+  bar.innerHTML=`<button class="btn small" type="button" data-act="collall" data-v="1">Expand all</button><button class="btn small" type="button" data-act="collall" data-v="0">Collapse all</button>`;
   const pb=root.querySelector(":scope>.pbbar"); if(pb) pb.after(bar); else root.prepend(bar);
 }
 function cSetRow(tr,open){ COLL_OPEN[tr.dataset.ck]=open; tr.classList.toggle("cop",open); let n=tr.nextElementSibling; while(n&&!n.classList.contains("cgh")){ n.classList.toggle("ccx",!open); n=n.nextElementSibling; } }
@@ -2696,7 +2724,7 @@ function resetBook(book,kind){
   const D=defJob();
   for(const it of book.items){ const d=D.map.get(it.id); if(!d) continue;
     if(kind==="prod") it.h=d.h;
-    else { it.m=d.m; if(d.rx===undefined) delete it.rx; else it.rx=d.rx; if(d.allow===undefined) delete it.allow; else it.allow=clone(d.allow); } }
+    else { it.m=d.m; if(d.rx===undefined) delete it.rx; else it.rx=d.rx; if(d.allow===undefined) delete it.allow; else it.allow=clone(d.allow); delete it.amk; } }
   const s=book.settings;
   if(kind==="prod"){ const ns=bookSettings(D.settings); for(const k of [...MAT_SET,...BOOK_SKIP,"priceUpdated","cmat"]){ if(s[k]!==undefined) ns[k]=s[k]; else delete ns[k]; } book.settings=ns; }
   else for(const k of MAT_SET){ if(D.settings[k]!==undefined) s[k]=clone(D.settings[k]); else delete s[k]; }
@@ -2861,7 +2889,7 @@ function wzItem(){ // the work line as it will be saved
   const M=WZ.mat;
   if(M.mode==="store"||M.mode==="custom"){ if(M.k) it.mat={k:M.k,use:+M.use||0}; }
   else if(M.mode==="new"){ it.mat={k:"(new)",use:+M.use||0}; }
-  else if(M.mode==="allow"){ it.allow=[+M.lo||0,+M.hi||0]; it.an=it.d; }
+  else if(M.mode==="allow"){ it.allow=[+M.lo||0,+M.hi||0]; it.an=it.d; if(M.amk==="yes") it.amk=true; }
   else it.m=+M.m||0;
   return it;
 }
@@ -2907,7 +2935,7 @@ function wzRender(){
     if(M.mode==="custom"){ const cm=Object.entries(JOB.settings.cmat||{}); extra=cm.length?`<label class="f">Your custom material<select data-wz="mat.k"><option value="">- pick -</option>${cm.map(([k,c])=>`<option value="${k}" ${M.k===k?"selected":""}>${esc(c.n)} (${esc(c.pkg)}, ${money(+c.p||0)})</option>`).join("")}</select></label>${M.k?useRow((JOB.settings.cmat[M.k]||{}).cu||"")+`<p class="hint">${matCovNote(M.k)}</p>`:""}`:`<p class="hint">You don't have any custom materials yet - choose "A new custom material".</p>`; }
     if(M.mode==="store") extra=`<label class="f">Store product<select data-wz="mat.k"><option value="">- pick -</option>${MAT_GROUPS.map(g=>{ const ks=(g.subs||[]).flatMap(([,l])=>l.filter(x=>typeof x==="string"&&MATS[x]&&!x.startsWith("cm-"))); return ks.length?`<optgroup label="${esc(g.t)}">${ks.map(k=>`<option value="${k}" ${M.k===k?"selected":""}>${esc(MATS[k][0])} (${esc(MATS[k][1])}, ${money(matP(JOB.settings,k))})</option>`).join("")}</optgroup>`:""; }).join("")}</select></label>${M.k?useRow(MATS[M.k][3]>1?"units ("+qfmt(MATS[M.k][3])+" per "+MATS[M.k][1]+")":MATS[M.k][1])+`<p class="hint">${matCovNote(M.k)}</p>`:""}`;
     if(M.mode==="new") extra=`<div class="wznew">${matFields("mat.n",M.n)}${useRow(M.n.cu)}</div>`;
-    if(M.mode==="allow") extra=`<div class="grid g2"><label class="f">Allowance low ($ per ${esc(W.u)})<input type="number" step="any" min="0" data-wz="mat.lo" value="${esc(M.lo)}"></label><label class="f">Allowance high ($ per ${esc(W.u)})<input type="number" step="any" min="0" data-wz="mat.hi" value="${esc(M.hi)}"></label></div><p class="hint">For finishes not yet chosen - shown as a range, not in the total.</p>`;
+    if(M.mode==="allow") extra=`<div class="grid g2"><label class="f">Allowance low ($ per ${esc(W.u)})<input type="number" step="any" min="0" data-wz="mat.lo" value="${esc(M.lo)}"></label><label class="f">Allowance high ($ per ${esc(W.u)})<input type="number" step="any" min="0" data-wz="mat.hi" value="${esc(M.hi)}"></label></div><label class="f">Does this range already include your markup?<select data-wz="mat.amk"><option value="no" ${M.amk==="yes"?"":"selected"}>No - add my ${JOB.settings.markup}% markup to the range</option><option value="yes" ${M.amk==="yes"?"selected":""}>Yes - show the range as entered</option></select></label><p class="hint">For finishes not yet chosen - shown as a range, not in the total.</p>`;
     body=`<p>What material does it use?</p>${opt("none","No material, or I'll type a cost")}${opt("store","A store product from my Material pricing list")}${opt("custom","One of my custom materials")}${opt("new","+ A new custom material")}${opt("allow","A finish allowance range")}<div style="margin-top:10px">${extra}</div>`;
   } else {
     const it=wzItem(); it.m=it.allow?0:wzUnitM(it); const P=unitParts(it.mat?{...it,mat:undefined}:it,JOB.settings,"std");
@@ -3391,9 +3419,14 @@ function setsCard(){ const L=getSets();
 
 /* ---------------- customize any line: just this room, or save as your own custom item ---------------- */
 function applyCx(it,c){ if(!c) return it; const o={...it, _cx:true};
-  if(ovSet(c.d)) o.d=c.d; if(ovSet(c.h)) o.h=+c.h; if(ovSet(c.m)){ o.m=+c.m; o.rx=false; delete o._fs; } return o; }
+  if(ovSet(c.d)) o.d=c.d; if(ovSet(c.h)) o.h=+c.h; if(ovSet(c.m)){ o.m=+c.m; o.rx=false; delete o._fs; }
+  if(Array.isArray(c.al)){   // material undecided: a price range, kept out of the total
+    o.allow=[+c.al[0]||0,+c.al[1]||0]; o.m=ovSet(c.sup)?+c.sup:(it.allow?+it.m||0:0); o.rx=false; delete o._fs; delete o.mat;
+    o.amk=!!c.amk; if(!o.an||!it.allow) o.an=o.d; o._rng=true; }
+  else if(c.noal&&it.allow){ o.allow=null; o.amk=false; }
+  return o; }
 function cxBtn(kind,id,g){ return ` <button class="lnedit" type="button" data-act="cx" data-kind="${kind}" data-item="${esc(id)}" data-g="${esc(g)}" title="Customize this line">✎</button>`; }
-function cxTag(c,it){ if(!c) return ""; const p=[]; if(ovSet(c.h)) p.push(`${+(+c.h).toFixed(4)} hrs/${esc(it.u)}`); if(ovSet(c.m)) p.push(`${money(+c.m)}/${esc(it.u)} material`); if(ovSet(c.d)) p.push("own description");
+function cxTag(c,it){ if(!c) return ""; const p=[]; if(ovSet(c.h)) p.push(`${+(+c.h).toFixed(4)} hrs/${esc(it.u)}`); if(Array.isArray(c.al)) p.push(`material range ${money(+c.al[0])}-${money(+c.al[1])}/${esc(it.u)}${c.amk?" (markup incl.)":""}`); else if(ovSet(c.m)) p.push(`${money(+c.m)}/${esc(it.u)} material`); if(c.noal) p.push("firm material price"); if(ovSet(c.d)) p.push("own description");
   return `<small class="cxtag">✎ Customized for this room${p.length?": "+p.join(" · "):""}</small>`; }
 function cxHost(kind,id,g,make){ const r=JOB.rooms[ROOM_IX]; if(!r) return null;
   if(kind==="i"){ if(make) r.sel[id]=r.sel[id]||{on:false,q:""}; return r.sel[id]||null; }
@@ -3420,15 +3453,31 @@ function cxRoomOpen(kind,id,g){
     <label class="f">Description<input type="text" data-cxf="d" value="${esc(ovSet(c.d)?c.d:b.d)}"></label>
     <div class="grid g3"><label class="f">Hours per ${esc(b.u)}<input type="number" step="any" min="0" data-cxf="h" value="${esc(ovSet(c.h)?c.h:b.h)}" oninput="const p=this.closest('.mbox').querySelector('[data-cxf=prod]'); if(p) p.value=+this.value>0?+(1/this.value).toFixed(2):''"></label>
     <label class="f">or ${esc(b.u)} per hour<input type="number" step="any" min="0" data-cxf="prod" value="${(ovSet(c.h)?+c.h:+b.h)>0?+(1/(ovSet(c.h)?+c.h:+b.h)).toFixed(2):""}" oninput="const h=this.closest('.mbox').querySelector('[data-cxf=h]'); if(h&&+this.value>0) h.value=+(1/this.value).toFixed(5)"></label>
-    <label class="f">Material $ per ${esc(b.u)} (before waste)<input type="number" step="any" min="0" data-cxf="m" value="${esc(ovSet(c.m)?c.m:+bm.toFixed(4))}"></label></div>`,
+    <label class="f">Material $ per ${esc(b.u)} (before waste)<input type="number" step="any" min="0" data-cxf="m" value="${esc(ovSet(c.m)?c.m:+bm.toFixed(4))}"></label></div>
+    ${cxRangeHTML(b,c,bm)}`,
     `<button class="btn" type="button" data-act="resetcancel">Cancel</button>${cxGet(kind,id,g)?`<button class="btn" type="button" data-act="cxreset" data-kind="${kind}" data-item="${esc(id)}" data-g="${esc(g)}">Back to price book</button>`:""}<button class="btn primary" type="button" data-act="cxsave" data-kind="${kind}" data-item="${esc(id)}" data-g="${esc(g)}">Save for this room</button>`);
 }
+function cxRangeHTML(b,c,bm){   // material not chosen yet: a low-high range per unit, kept out of the total
+  const on=Array.isArray(c.al)||(!!b.allow&&!c.noal), lo=Array.isArray(c.al)?c.al[0]:b.allow?b.allow[0]:+(+bm).toFixed(2), hi=Array.isArray(c.al)?c.al[1]:b.allow?b.allow[1]:+(bm*2).toFixed(2);
+  const amk=Array.isArray(c.al)?!!c.amk:!!b.amk, sup=ovSet(c.sup)?c.sup:(b.allow?+(+b.m||0).toFixed(4):0), S=JOB.settings;
+  return `<div class="cxrng"><label class="row" style="gap:6px"><input type="checkbox" data-cxf="rng" ${on?"checked":""} onchange="this.closest('.cxrng').classList.toggle('on',this.checked)"> <b>Price range - material not chosen yet</b></label>
+    <p class="hint" style="margin:4px 0">Labor stays in the price. The material comes <b>out of the total</b> and shows as a range "to be selected" - like flooring allowances. Finalize it on the Finish schedule or Contract once the client picks.</p>
+    <div class="cxrngf"><div class="grid g3"><label class="f">Low $ per ${esc(b.u)}<input type="number" step="any" min="0" data-cxf="lo" value="${esc(lo)}"></label>
+      <label class="f">High $ per ${esc(b.u)}<input type="number" step="any" min="0" data-cxf="hi" value="${esc(hi)}"></label>
+      <label class="f">Supplies kept in the price ($ per ${esc(b.u)})<input type="number" step="any" min="0" data-cxf="sup" value="${esc(sup)}"></label></div>
+      <label class="f">Does this range already include your markup?<select data-cxf="amk"><option value="no" ${amk?"":"selected"}>No - add my ${S.markup}% markup to the range</option><option value="yes" ${amk?"selected":""}>Yes - show the range as entered</option></select></label>
+      <p class="hint" style="margin:2px 0 0">${+S.waste&&b.u!=="EA"?`${S.waste}% waste is added either way (extra material to buy).`:""}</p></div></div>`; }
 function cxSave(kind,id,g){
   const M=document.getElementById("pbModal"); if(!M) return; const v=k=>{ const e=M.querySelector(`[data-cxf="${k}"]`); return e?e.value:""; };
   const b=cxBase(kind,id,g), bm=cxMat(b), o={};
   const d=v("d").trim(); if(d&&d!==b.d) o.d=d;
   const h=v("h"); if(h!==""&&Math.abs(+h-(+b.h||0))>1e-7) o.h=+h;
   const m=v("m"); if(m!==""&&Math.abs(+m-bm)>0.00005) o.m=+m;
+  const rg=M.querySelector('[data-cxf="rng"]');
+  if(rg&&rg.checked){ const lo=+v("lo")||0, hi=Math.max(lo,+v("hi")||0), amk=v("amk")==="yes", sup=v("sup");
+    const same=b.allow&&Math.abs(lo-b.allow[0])<1e-6&&Math.abs(hi-b.allow[1])<1e-6&&amk===!!b.amk&&(sup===""||Math.abs(+sup-(+b.m||0))<1e-6);
+    if(!same){ o.al=[lo,hi]; if(amk) o.amk=true; if(sup!=="") o.sup=+sup; delete o.m; } }
+  else if(rg&&b.allow){ o.noal=true; if(o.m==null) o.m=+v("m")||0; }
   cxSet(kind,id,g,Object.keys(o).length?o:null); M.remove(); touch(); render();
   toast(Object.keys(o).length?"Customized for this room":"No changes - using your price book");
 }
@@ -3439,7 +3488,8 @@ function cxBookOpen(kind,id,g){
   wzOpen({g:b.g||"CST", s:"Custom", q:sl&&sl.on&&+sl.q>0?sl.q:"", room:true, d:(ovSet(c.d)?c.d:b.d)+" (my version)", u:b.u});
   if(kind==="i"&&sl&&sl.on) WZ.replaceId=id;
   WZ.it.h=String(+h.toFixed(5)); if(b.r){ WZ.it.who=b.r; }
-  if(b.allow&&!ovSet(c.m)){ WZ.mat.mode="allow"; WZ.mat.lo=b.allow[0]; WZ.mat.hi=b.allow[1]; } else { WZ.mat.mode="none"; WZ.mat.m=String(+m.toFixed(4)); }
+  if(Array.isArray(c.al)){ WZ.mat.mode="allow"; WZ.mat.lo=c.al[0]; WZ.mat.hi=c.al[1]; WZ.mat.amk=c.amk?"yes":"no"; }
+  else if(b.allow&&!ovSet(c.m)&&!c.noal){ WZ.mat.mode="allow"; WZ.mat.lo=b.allow[0]; WZ.mat.hi=b.allow[1]; WZ.mat.amk=b.amk?"yes":"no"; } else { WZ.mat.mode="none"; WZ.mat.m=String(+m.toFixed(4)); }
   wzRender();
 }
 
@@ -3632,6 +3682,7 @@ function roomLines(r,job,ctx){
     if(!(q0>0)) continue;
     if(it.trig) continue;   // priced step by step under Finishes
     if(sel.opf&&sel.opf!==1&&!(+sel.q>0)&&sel.opn) it={...it, h:+(it.h*sel.opf).toFixed(5), d:`${it.d} (${sel.opn})`};   // window type / door style from the room's openings
+    if(sel.ts) it=tileStyled(it,sel);   // tile style (subway, mosaic, large format...)
     if(sel.cx) it=applyCx(it,sel.cx);   // customized for this room only
     if(sel.pr) it={...it,_pr:sel.pr};
     const sp=splitAccents(sel,q0), af=!(+sel.q>0);
@@ -3845,7 +3896,8 @@ const TUT=[
   <p>Below the room details are the categories of work. The <b>jump-to bar</b> at the top of the room opens the section you click and closes the rest; blue buttons show how many items are checked.</p>
   <ul><li><b>Check</b> an item to include it. A grey number in the quantity box is the <b>automatic</b> quantity from the room - type your own to replace it.</li>
   <li><b>Difficulty</b> on every line: Standard, Complicated or Custom (slowest). The room difficulty sets the starting point.</li>
-  <li><b>✎</b> customizes a line's wording, hours or price for just this room.</li>
+  <li><b>✎</b> customizes a line's wording, hours or price for just this room. Material not picked yet? Tick <b>Price range</b> there: labor stays in the price and the material shows as a low-high range, out of the total (you choose whether the range already includes your markup). Paint has the same choice in its product list.</li>
+  <li>Tile lines have a <b>style</b> under Difficulty - subway, mosaic, small, medium, large format or pattern - each with its own install time and extras.</li>
   <li>Lines marked <b>from doors &amp; windows</b> were checked by your openings - uncheck one and it stays off.</li></ul>`},
  {g:"The basics", id:"t_auto", t:"6. Painting & finishing", img:"paint", body:`
   <p>All painting and staining for a room is in one section, <b>Painting &amp; finishing</b>, in three parts:</p>
@@ -4083,6 +4135,7 @@ function itemRow(r,it,dims,t,ix){
   const s=r.sel[it.id]||{on:false,q:""};
   const d=lineDiff(r,s);
   const pit = it.ia ? insItem(it,s,JOB.settings) : it;
+  const pal = !it.ia && (s.cx||s.ts) ? applyCx(tileStyled(it,s),s.cx) : pit;   // this room's version (price range, tile style)
   const p=unitParts(pit,JOB.settings,d);
   const lines=t.rooms[ix].lines.filter(l=>l.item.id===it.id||l.parent===it.id), line=lines.find(l=>l.item.id===it.id);
   const sumH=r2(lines.reduce((a,l)=>a+(l.hrs||0),0)), sumT=r2(lines.reduce((a,l)=>a+l.rcv,0));
@@ -4099,8 +4152,8 @@ function itemRow(r,it,dims,t,ix){
   }
   const allowTxt = line && line.allowFix ? `<span class="allow" style="color:var(--accent)">Fixed price: ${money(line.fsPrice)} per ${esc(it.u)} (in the total)</span>`
     : line && line.fsPrice ? `<span class="allow" style="color:var(--accent)">Finish schedule price: ${money(line.fsPrice)}/${line.fsGal?"gal":esc(it.u)}${line.fsFirm?" - firm price, replaces the allowance":""}</span>`
-    : pit.allow ? `<span class="allow" data-allow="${it.id}">${allowHTML(line,pit)}</span>` : "";
-  const fixTxt = s.on && line && line.fam && !line.fam.gal && pit.allow && !line.allowFix ? `<span class="fixp"><label>Fixed price $<input type="number" step="0.01" min="0" data-fs="${esc(line.fam.key)}" data-fk="price" value="${esc(((JOB.fs||{})[line.fam.key]||{}).price??"")}" placeholder="-" aria-label="Fixed price per ${esc(it.u)}"></label> per ${esc(it.u)} <small>- replaces the allowance${line.fam.sel?` for "${esc(line.fam.sel)}"`:""} in every room (also on the Finish schedule)</small></span>` : "";
+    : pal.allow ? `<span class="allow" data-allow="${it.id}">${allowHTML(line,pal)}</span>` : "";
+  const fixTxt = s.on && line && line.fam && !line.fam.gal && pal.allow && !line.allowFix ? `<span class="fixp"><label>Fixed price $<input type="number" step="0.01" min="0" data-fs="${esc(line.fam.key)}" data-fk="price" value="${esc(((JOB.fs||{})[line.fam.key]||{}).price??"")}" placeholder="-" aria-label="Fixed price per ${esc(it.u)}"></label> per ${esc(it.u)} <small>- replaces the allowance${line.fam.sel?` for "${esc(line.fam.sel)}"`:""} in every room (also on the Finish schedule)</small></span>` : "";
   const insTxt = it.ia ? `${INS_AREAS[it.id]?insRowControls(r,it,s):""}${INS_AREAS[it.id]&&INS_AREAS[it.id].note?`<small>${esc(INS_AREAS[it.id].note)}</small>`:""}${line&&line.unconf?`<div class="unconf" id="uc_${it.id}">⚠ Unconfirmed - auto-filled with the full room ${it.ia==="wall"?"wall area":it.ia==="floor"?"floor area":"perimeter"} (${qfmt(line.qty)} ${it.u}). Type the real amount or <button class="btn small" type="button" data-act="inscf" data-item="${it.id}">Confirm ${qfmt(line.qty)} ${it.u}</button></div>`:""}${s.on&&!(+s.q>0)&&!(insAuto(it,r)>0)?`<div class="unconf">Enter the room size or type the ${it.u} to price this line.</div>`:""}` : "";
   const ov = s.on ? overlapNote(r,it.id) : "";
   const netTxt = NET_FILL[ifl] ? (()=>{ const nf=netFill(r,ifl); return nf.less>0?`<small>Auto: ${qfmt(nf.total)} ${NET_FILL[ifl].lab} − ${qfmt(nf.less)} new work painted under New work = ${qfmt(nf.net)}</small>`:""; })() : "";
@@ -4116,7 +4169,7 @@ function itemRow(r,it,dims,t,ix){
     <td class="d"><label for="cb_${r.id}_${it.id}">${esc(s.cx&&ovSet(s.cx.d)?s.cx.d:it.d)}</label>${it.ia?"":cxBtn("i",it.id,"")}${cxTag(s.cx,it)}${itemNote(it)?`<small>${esc(itemNote(it))}</small>`:""}${insTxt}${allowTxt}${fixTxt}${netTxt}${ov}${s.on&&TEX_ITEMS[it.id]?texSelect(it.id,s.tx):""}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products <span class="tipi">ⓘ</span></small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
     <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(isAuto&&s.auto?"":s.q)}" placeholder="${isAuto?"auto":it.ia&&insAuto(it,r)>0?Math.round(insAuto(it,r))+" auto":(ifl||fromOp)&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
     <td class="u">${unitCell(it.u)}</td>
-    <td class="df">${diffSelect(`df_${r.id}_${it.id}`, d, `data-diff="${it.id}" aria-label="Difficulty"`)}</td>
+    <td class="df">${diffSelect(`df_${r.id}_${it.id}`, d, `data-diff="${it.id}" aria-label="Difficulty"`)}${TILE_DEF_STY[it.id]?`<select class="tsty" data-tsty="${it.id}" aria-label="Tile style" title="Tile style - changes install time (and mortar, clips & grout)">${Object.entries(TILE_STY).map(([k,v])=>`<option value="${k}" ${(s.ts||TILE_DEF_STY[it.id])===k?"selected":""}>${esc(v[0].replace(/ \(.*$/,"").replace(/^(Small|Medium)$/,"$1 tile"))}</option>`).join("")}</select>`:""}</td>
     <td class="hr num" data-hrs="${it.id}" title="Estimated hours">${sumH?hfmt(sumH)+" h":""}</td>
     <td class="m">${INS_AREAS[it.id]?`<span class="hint" style="font-size:12px">${pit.allow?"sub installed - allowance":money(pit.m)}<br>set by type &amp; R-value</span>`:`<input type="number" step="any" min="0" id="m_${r.id}_${it.id}" data-mat="${it.id}" value="${esc(it.m)}" aria-label="${it.r==="tst"?"Price per sample":"Material cost per "+esc(it.u)}">${it.r==="tst"?`<div class="hint" style="font-size:11px">your price per ${it.id==="tst_fee"?"job":"sample"}</div>`:""}${it.allow?`<div class="alw" title="Material allowance per ${esc(it.u)}: a low-high range is a budget (not in the total); one number is a fixed price (in the total)">${allowFixed(it.allow)?"fixed":"allow."} <input type="number" step="any" min="0" id="al_${r.id}_${it.id}" data-alo="${it.id}" value="${esc(it.allow[0])}" aria-label="Allowance low"> - <input type="number" step="any" min="0" id="ah_${r.id}_${it.id}" data-ahi="${it.id}" value="${esc(it.allow[1])}" aria-label="Allowance high"><div class="alwh">range = budget · one number = fixed price</div></div>`:""}`}</td>
     <td class="p num" data-pu="${it.id}" title="Price per ${it.u} incl. O&P${it.allow?" (labor + supplies; finish material is an allowance)":""}">${money(line&&line.fsPrice&&line.qty?line.rcv/line.qty:p.full)}</td>
@@ -4125,7 +4178,7 @@ function itemRow(r,it,dims,t,ix){
 function allowName(it){ return it.an || (it.g==="FLR"?"Flooring":catLabel(it.g)); }
 function allowHTML(line,it){
   const lab = it.anw && it.ia ? "Installed allowance by sub" : "Material allowance";
-  if(line && line.allow) return `${lab} (not in price): ${money0(line.allow.lo)} - ${money0(line.allow.hi)}`;
+  if(line && line.allow) return `${lab} (not in price): ${money0(line.allow.lo)} - ${money0(line.allow.hi)}<small class="hint" style="display:block;font-size:10.5px">${noAllowWaste(it)?"":`incl. ${JOB.settings.waste}% waste + `}${it.amk?"your markup already in the range":`your ${JOB.settings.markup}% markup`}</small>`;
   if(!it||!it.allow) return "";
   if(allowFixed(it.allow)) return `Fixed price ${money(allowFixed(it.allow))}/${it.u} (in the total)`;
   return `${lab} $${qfmt(it.allow[0])} - $${qfmt(it.allow[1])}/${it.u} (not in price)`;
@@ -4263,7 +4316,9 @@ function finGroupHTML(r,tr,g,parts,box){
   const sel=(k,opts,val,lab)=>`<label class="row" style="gap:4px;font-size:12.5px">${lab}<select data-fing="${g}" data-fk="${k}" style="width:auto;font-size:12.5px;padding:3px 6px">${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===val?"selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
   const ctr=[
     sel("method",G.methods.map(m=>[m,finMethodLabel(G,m)]),cfg.method,"Application"),
-    G.prod?sel("product",finProdList(G).map(p=>[p[0],`${p[1]} ($${finProdPrice(S,G,p[0])}/gal)`]),cfg.product,"Product"):"",
+    G.prod?sel("product",[...finProdList(G).map(p=>[p[0],`${p[1]} ($${finProdPrice(S,G,p[0])}/gal)`]),["__rng","Undecided - price range ($/gal)"]],cfg.product,"Product"):"",
+    cfg.prng?`<span class="row prng" style="gap:4px;font-size:12.5px">$<input type="number" step="any" min="0" data-fing="${g}" data-fk="plo" value="${esc(cfg.prng.lo||"")}" placeholder="low" aria-label="Low $ per gallon" style="width:64px">-$<input type="number" step="any" min="0" data-fing="${g}" data-fk="phi" value="${esc(cfg.prng.hi||"")}" placeholder="high" aria-label="High $ per gallon" style="width:64px">/gal
+      <select data-fing="${g}" data-fk="pmk" aria-label="Does this range already include your markup?" style="width:auto;font-size:12.5px;padding:3px 6px"><option value="no" ${cfg.prng.mk?"":"selected"}>+ my ${S.markup}% markup</option><option value="yes" ${cfg.prng.mk?"selected":""}>markup already included</option></select></span>`:"",
     G.sheens?sel("sheen",G.sheens.map(x=>[x,x]),cfg.sheen,"Sheen"):"",
     FIN_VARIETY[g]?varietyHTML(`fv_${fid}`,`data-fing="${g}" data-fk="vsep"`,`data-fing="${g}" data-fk="v"`,cfg,FIN_VARIETY[g],{kind:"f",key:g,paint:true,u:G.u}):""
   ].join("");
@@ -4469,7 +4524,7 @@ function reportHTML(job, opts={}){
     const det = opts.detail && !l.custom && !l.sub ? `<div class="detail">Production ${pfmt(l.prod)} ${esc(l.u)}/hr${l.d!=="std"?` (${diffLabel(l.d).toLowerCase()})`:""} · labor ${money(tradeRate(l.item,s))}/hr = ${money(l.lab)}/${esc(l.u)} · material ${money(+l.item.m)}${l.item.nw?"":` + ${s.waste}% waste`} = ${money(l.mat)}/${esc(l.u)}</div>`
       : opts.detail && l.sub ? `<div class="detail">Subcontractor price ${money(l.base)}; O&P ${l.subPct}% = ${money(l.opSub)}</div>` : "";
     const autoTxt = l.autoQ ? `<div class="detail">Quantity calculated: ${autoExplain(l.item.id,t.auto)}</div>` : "";
-    const alw = l.allow ? `<div class="allow">Finish allowance, not included: ${money0(l.allow.lo)} - ${money0(l.allow.hi)} (${money(l.allow.plo)}-${money(l.allow.phi)}/${esc(l.u)}${noAllowWaste(l.item)?"":` + ${s.waste}% waste`} + ${s.markup}% O&P)</div>` : "";
+    const alw = l.allow ? `<div class="allow">Finish allowance, not included: ${money0(l.allow.lo)} - ${money0(l.allow.hi)} (${money(l.allow.plo)}-${money(l.allow.phi)}/${esc(l.u)}${noAllowWaste(l.item)?"":` + ${s.waste}% waste`} ${l.item.amk?" · your markup already in the range":` + ${s.markup}% O&P`})</div>` : "";
     const lm = (l.custom||l.sub) ? `<td>-</td><td>-</td><td>${qfmt(l.base)}</td>` : `<td>${qfmt(l.labT)}</td><td>${qfmt(l.matT)}</td><td>-</td>`;
     const fse = l.fam && (job.fs||{})[l.fam.key];
     const ftag = fse && (fse.color||fse.product) ? `<span class="tag">${esc([fse.color,fse.product,fse.sheen].filter(Boolean).join(" · "))}</span>` : "";
@@ -4600,7 +4655,7 @@ function pbRow(it,s){
     <td class="r num" data-c="pc">${pfmt(pc.prod)}</td><td class="r num" data-c="pu">${pfmt(pu.prod)}</td>
     <td class="r"><input type="number" step="any" min="0" id="pb_${it.id}_m" data-pb="${it.id}" data-k="m" value="${it.m}" aria-label="Material cost per unit before waste"${dM}></td>
     <td class="r"><input class="wide" type="number" step="any" min="0" id="pb_${it.id}_alo" data-pb="${it.id}" data-k="alo" value="${it.allow?it.allow[0]:""}" placeholder="-" aria-label="Allowance low per unit"></td>
-    <td class="r"><input class="wide" type="number" step="any" min="0" id="pb_${it.id}_ahi" data-pb="${it.id}" data-k="ahi" value="${it.allow?it.allow[1]:""}" placeholder="-" aria-label="Allowance high per unit"></td>
+    <td class="r"><input class="wide" type="number" step="any" min="0" id="pb_${it.id}_ahi" data-pb="${it.id}" data-k="ahi" value="${it.allow?it.allow[1]:""}" placeholder="-" aria-label="Allowance high per unit">${it.allow?`<label class="amkc" title="Tick if this range already includes your markup - otherwise your material markup is added on top"><input type="checkbox" data-pb="${it.id}" data-k="amk" ${it.amk?"checked":""}> incl. markup</label>`:""}</td>
     <td class="r num"><b data-c="full">${money(p.full)}</b></td><td class="r num" data-c="fc">${money(pc.full)}</td><td class="r num" data-c="fu">${money(pu.full)}</td></tr>`;
 }
 const UNIT_NAMES={SF:"square feet",LF:"linear feet",EA:"each",HR:"hours",LD:"truck loads",SY:"square yards",SQ:"roofing squares (100 SF)"};
@@ -4696,9 +4751,12 @@ function viewPrices(){
       ${F("settings.pmPct","Project management hours (% of crew hours)","Automatic project management time, 1 hour minimum.")}
     </div>
   </section>
-  <section class="card"><h2>Door styles &amp; window types <small class="hint">· time multipliers for finishing</small></h2>
+  <section class="card"><h2>Door, window &amp; tile styles <small class="hint">· time multipliers</small></h2>
     <p class="hint">Painting or staining a door takes its style's multiplier times the door rate; window sash finishing takes the opening type's multiplier times the per-sash rate. 1 = the base rate. Glass lites are priced per lite (Painting → Doors &amp; windows).</p>
     <div class="grid g4" style="margin-top:6px">${Object.entries(DOOR_STY).map(([k,l])=>{ const v=(s.dsty||{})[k]??DSTY_DEF[k]; return `<label class="f">Door: ${esc(l)}<input type="number" step="0.05" min="0.1" data-fac="dsty:${k}" value="${v}"${+v!==DSTY_DEF[k]?' class="chg"':""}></label>`; }).join("")}</div>
+    <h3 style="margin:14px 0 2px;font-size:14px">Tile styles <small class="hint" style="font-weight:400">· install time vs a standard 12×12 tile (1 = base). Each tile line keeps its usual style's price - backsplash = subway, shower floor = mosaic, others = medium - so only a different style changes it.</small></h3>
+    <div class="grid g4" style="margin-top:4px">${Object.entries(TILE_STY).map(([k,v])=>{ const x=(s.tsty||{})[k]??v[1]; return `<label class="f">${esc(v[0])}<input type="number" step="0.05" min="0.1" data-fac="tsty:${k}" value="${x}"${+x!==v[1]?' class="chg"':""}></label>`; }).join("")}</div>
+    <p class="hint" style="margin-top:4px">Extras added for you: large format uses large-tile mortar instead of thinset plus leveling clips &amp; wedges (about $0.75/SF more), mosaic and small tile use more grout, and patterns add 10% more tile for cuts.</p>
     <div class="grid g4" style="margin-top:8px">${Object.entries(WIN_OP).map(([k,l])=>{ const v=(s.wop||{})[k]??WOP_DEF[k]; return `<label class="f">Window: ${esc(l)} <small class="hint">(${WOP_SASH[k]} sash${WOP_SASH[k]>1?"es":""})</small><input type="number" step="0.05" min="0.1" data-fac="wop:${k}" value="${v}"${+v!==WOP_DEF[k]?' class="chg"':""}></label>`; }).join("")}</div>
   </section>
   <section class="card"><h2>Production rates &amp; prices by category</h2>
@@ -4872,7 +4930,8 @@ document.addEventListener("input", e=>{
   if(el.dataset.cst && el.tagName==="INPUT" && el.dataset.k==="use"){ const it=JOB.items.find(i=>i.id===el.dataset.cst); if(it&&it.mat){ it.mat.use=+el.value||0; it.upd=today(); regCustom(JOB); touch(); softRefresh(); } return; }
   if(el.dataset.cst && el.tagName==="INPUT"){ const it=JOB.items.find(i=>i.id===el.dataset.cst); const k=el.dataset.k; if(k!=="d") it.upd=today();
     if(k==="d") it.d=el.value; else if(k==="s") it.s=el.value; else if(k==="h"||k==="m"){ it[k]=el.value===""?0:+el.value; if(k==="m"&&it.mat) it.rx=false; }
-    else if(k==="alo"||k==="ahi"){ const a=(it.allow||[null,null]).slice(); a[k==="alo"?0:1]=el.value===""?null:+el.value; it.allow=(a[0]==null&&a[1]==null)?null:[a[0]||0,a[1]||0]; if(it.allow) it.an=it.d; }
+    else if(k==="alo"||k==="ahi"){ const a=(it.allow||[null,null]).slice(); a[k==="alo"?0:1]=el.value===""?null:+el.value; it.allow=(a[0]==null&&a[1]==null)?null:[a[0]||0,a[1]||0]; if(it.allow) it.an=it.an||it.d; else delete it.amk; }
+    else if(k==="amk"){ if(el.checked) it.amk=true; else delete it.amk; }
     const pc=document.querySelector(`[data-cstp="${it.id}"]`); if(pc) pc.innerHTML=`<b>${money(unitParts(it,JOB.settings,"std").full)}</b>`;
     touch(); softRefresh(); return; }
   if(el.dataset.mat||el.dataset.alo||el.dataset.ahi){ const id=el.dataset.mat||el.dataset.alo||el.dataset.ahi; const it=JOB.items.find(i=>i.id===id); const v=el.value===""?0:+el.value;
@@ -4881,10 +4940,11 @@ document.addEventListener("input", e=>{
   if(el.dataset.pick){ const r=JOB.rooms[ROOM_IX]; r.picks=r.picks||{}; r.picks[el.dataset.pick]=el.value; touch(); softRefresh(); return; }
   if(el.dataset.rnotes){JOB.rooms[ROOM_IX].notes=el.value; touch(); return;}
   if(el.dataset.pb){const it=JOB.items.find(i=>i.id===el.dataset.pb); const k=el.dataset.k, v=el.value===""?null:+el.value;
+    if(k==="amk"){ if(el.checked) it.amk=true; else delete it.amk; touch(); softRefresh(); return; }
     if(k==="prod"){ if(v>0) it.h=+(1/v).toFixed(5); }
     else if(k==="h"){ it.h=v||0; }
     else if(k==="m"){ it.m=v||0; if(RECIPES[it.id]) it.rx=false; }
-    else if(k==="alo"||k==="ahi"){ const a=it.allow?it.allow.slice():[null,null]; a[k==="alo"?0:1]=v; it.allow=(a[0]==null&&a[1]==null)?null:[a[0]||0,a[1]||0]; }
+    else if(k==="alo"||k==="ahi"){ const a=it.allow?it.allow.slice():[null,null]; a[k==="alo"?0:1]=v; it.allow=(a[0]==null&&a[1]==null)?null:[a[0]||0,a[1]||0]; if(!it.allow) delete it.amk; }
     if(it.cst) it.upd=today();
     touch(); softRefresh(); return;}
   if(el.id==="roomCount"){const n=Math.max(1,Math.min(40,+el.value||1));
@@ -4912,6 +4972,8 @@ document.addEventListener("change", e=>{
   if(el.dataset.fdiff||el.dataset.pdiff){ const r=JOB.rooms[ROOM_IX], k=el.dataset.fdiff?"fin":"prot", id=el.dataset.fdiff||el.dataset.pdiff; r[k]=r[k]||{};
     const c=r[k][el.dataset.g]=r[k][el.dataset.g]||{}; c.st=c.st||{}; const st=c.st[id]=c.st[id]||{};
     if(el.value===(r.diff||"std")) delete st.d; else st.d=el.value; touch(); render(); return; }
+  if(el.dataset.tsty){ const r=JOB.rooms[ROOM_IX]; const id=el.dataset.tsty; const cur=r.sel[id]||{on:false,q:""};
+    r.sel[id]={...cur, ts: el.value===TILE_DEF_STY[id] ? undefined : el.value}; if(r.sel[id].ts===undefined) delete r.sel[id].ts; touch(); render(); return; }
   if(el.dataset.diff){ const r=JOB.rooms[ROOM_IX]; const id=el.dataset.diff; const cur=r.sel[id]||{on:false,q:""};
     r.sel[id]={...cur, d: el.value===(r.diff||"std") ? undefined : el.value}; touch(); render(); return; }
   if(el.type==="checkbox" && el.dataset.item){const r=JOB.rooms[ROOM_IX]; const id=el.dataset.item;
@@ -4931,7 +4993,7 @@ document.addEventListener("change", e=>{
     else if(k==="val"){ CAL.vals[+i]=el.value; }
     else if(k==="ex"){ CAL.ex[+i]=el.checked; }
     setTimeout(()=>{ const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.cal; render(); if(f){ const n=document.querySelector(`[data-cal="${f}"]`); if(n) n.focus(); } },0); return; }
-  if(el.dataset.fac){ const [o,k]=el.dataset.fac.split(":"), S=JOB.settings, D=o==="dsty"?DSTY_DEF:WOP_DEF; S[o]=S[o]||{}; const v=+el.value;
+  if(el.dataset.fac){ const [o,k]=el.dataset.fac.split(":"), S=JOB.settings, D=o==="dsty"?DSTY_DEF:o==="tsty"?Object.fromEntries(Object.entries(TILE_STY).map(([a,b])=>[a,b[1]])):WOP_DEF; S[o]=S[o]||{}; const v=+el.value;
     if(!(v>0)||v===D[k]) delete S[o][k]; else S[o][k]=v; for(const r of JOB.rooms) applyOpenings(r); touch(); render(); return; }
   if(el.dataset.matd){ const k=el.dataset.matd, f=el.dataset.f, S=JOB.settings; S.matD=S.matD||{}; const d=S.matD[k]=S.matD[k]||{}, v=el.value.trim(), F=MAT_DEF[k]||[];
     const def = f==="n" ? (k.startsWith("fp:")?FP_DEF[k]:F[0]) : f==="s" ? F[1] : f==="per" ? F[2] : f==="store" ? matDefStore(k) : f==="sku" ? (MAT_SKU[k]||"") : (MAT_NOTE[k]||"");
