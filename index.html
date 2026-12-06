@@ -461,7 +461,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 <main id="app"></main>
 <div id="tipPop" class="tippop" role="tooltip" hidden></div>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261205-172337";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261205-175737";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -2150,7 +2150,7 @@ function materialOrders(job,roomLineSets,apply){
     for(const l of lines){
       const it=l.item; if(!it||!it.id) continue;
       l._ext=0; l._tgt=0;
-      let P=PACK[it.id]||it.pk;
+      let P=PACK[it.id]||it.pk||(it.like&&PACK[it.like]);
       if(it._gpu && l.allow) P={n:"gallon",per:1/it._gpu,allow:true};   // paint not chosen yet: a $/gal range
       else if(it._rng && l.allow && !(P&&P.allow)) P={n:P&&!P.prod&&P.n?P.n:(UNIT_NAMES[it.u]||it.u),per:P&&!P.prod&&P.per?P.per:1,allow:true};   // material set to a price range in the room
       if(!P && it.allow && l.allow) P={n:UNIT_NAMES[it.u]||it.u,per:1,allow:true};
@@ -2848,8 +2848,23 @@ function catBanner(g){ for(const t of bannerTitles()) if(banCat(t)===g) return t
 function regCustom(job){
   const cm=(job.settings&&job.settings.cmat)||{};
   for(const [k,c] of Object.entries(cm)) MATS[k]=[c.n||"Custom material",c.pkg||"each",+c.p||0,+c.cov||1,banTrade(c.ban)];
-  for(const it of job.items||[]) if(it.cst){ if(it.mat&&cm[it.mat.k]||it.mat&&MATS[it.mat.k]&&!it.mat.k.startsWith("cm-")) RECIPES[it.id]=[[it.mat.k,+it.mat.use||0]]; else delete RECIPES[it.id]; }
+  for(const it of job.items||[]) if(it.cst){ if(it.mat&&cm[it.mat.k]||it.mat&&MATS[it.mat.k]&&!it.mat.k.startsWith("cm-")) RECIPES[it.id]=[[it.mat.k,+it.mat.use||0]];
+    else if(it.like&&it.lm&&RECIPES[it.like]) RECIPES[it.id]=RECIPES[it.like];   // a copy keeps the original's product list
+    else delete RECIPES[it.id]; }
+  regTwins(job);
 }
+// custom copies of a built-in line ("like"): painted & finished the same way as the original
+function regTwins(job){
+  for(const it of job.items||[]) if(it.cst&&it.like){ const L=it.like;
+    for(const G of Object.values(FIN_GROUPS)) if(G.src&&G.src[L]!=null) G.src[it.id]=G.src[L];
+    for(const P of Object.values(TRIM_PART_INFO)) for(const I of Object.values(P)) if(I.ids&&I.ids[L]!=null) I.ids[it.id]=I.ids[L];
+    if(PART_OF[L]&&!PART_OF[it.id]) PART_OF[it.id]=PART_OF[L]; }
+}
+// a copy's quantity follows the original's in each room: door & window choices, else the room measurement
+function twinOrder(list){ const ids=new Set(list.map(i=>i.id)), out=[];
+  for(const it of list){ if(it.like&&ids.has(it.like)) continue; out.push(it); for(const t of list) if(t.like===it.id) out.push(t); }
+  for(const it of list) if(!out.includes(it)) out.push(it); return out; }
+function twinSel(r,it){ if(!it||!it.like) return null; const t=r.sel[it.like]; return t&&t.op!=null?t:null; }
 // every estimate carries all of your custom items and materials
 function syncCustoms(job){
   if(!DEFS||!DEFS.items) return; const have=new Set(job.items.map(i=>i.id));
@@ -2897,7 +2912,11 @@ function wzItem(){ // the work line as it will be saved
   if(M.mode==="store"||M.mode==="custom"){ if(M.k) it.mat={k:M.k,use:+M.use||0}; }
   else if(M.mode==="new"){ it.mat={k:"(new)",use:+M.use||0}; }
   else if(M.mode==="allow"){ it.allow=[+M.lo||0,+M.hi||0]; it.an=it.d; if(M.amk==="yes") it.amk=true; }
+  else if(M.mode==="same"&&WZ.like){ const B=JOB.items.find(i=>i.id===WZ.like)||{}; it.m=cxMat(B); if(RECIPES[B.id]&&usesRecipe(B)) it.lm=true; else it.rx=false;
+    if(B.allow){ it.allow=[...B.allow]; it.an=it.d; if(B.amk) it.amk=true; } }
   else it.m=+M.m||0;
+  if(WZ.like){ const B=JOB.items.find(i=>i.id===WZ.like)||{}; it.like=B.id; it.o=Array.isArray(B.o)?[...B.o]:[]; it.fill=itemFill(B.id)||B.fill||null;
+    for(const k of ["nw","anw","pc","pn","sk"].concat(M.mode==="same"?["n"]:[])) if(B[k]!=null&&it[k]==null) it[k]=B[k]; if(M.mode!=="allow"&&M.mode!=="same"&&B.allow) it.nw=B.nw; }
   return it;
 }
 function wzUnitM(it){ const M=WZ.mat; let price=0,cov=1;
@@ -2943,7 +2962,8 @@ function wzRender(){
     if(M.mode==="store") extra=`<label class="f">Store product<select data-wz="mat.k"><option value="">- pick -</option>${MAT_GROUPS.map(g=>{ const ks=(g.subs||[]).flatMap(([,l])=>l.filter(x=>typeof x==="string"&&MATS[x]&&!x.startsWith("cm-"))); return ks.length?`<optgroup label="${esc(g.t)}">${ks.map(k=>`<option value="${k}" ${M.k===k?"selected":""}>${esc(MATS[k][0])} (${esc(MATS[k][1])}, ${money(matP(JOB.settings,k))})</option>`).join("")}</optgroup>`:""; }).join("")}</select></label>${M.k?useRow(MATS[M.k][3]>1?"units ("+qfmt(MATS[M.k][3])+" per "+MATS[M.k][1]+")":MATS[M.k][1])+`<p class="hint">${matCovNote(M.k)}</p>`:""}`;
     if(M.mode==="new") extra=`<div class="wznew">${matFields("mat.n",M.n)}${useRow(M.n.cu)}</div>`;
     if(M.mode==="allow") extra=`<div class="grid g2"><label class="f">Allowance low ($ per ${esc(W.u)})<input type="number" step="any" min="0" data-wz="mat.lo" value="${esc(M.lo)}"></label><label class="f">Allowance high ($ per ${esc(W.u)})<input type="number" step="any" min="0" data-wz="mat.hi" value="${esc(M.hi)}"></label></div><label class="f">Does this range already include your markup?<select data-wz="mat.amk"><option value="no" ${M.amk==="yes"?"":"selected"}>No - add my ${JOB.settings.markup}% markup to the range</option><option value="yes" ${M.amk==="yes"?"selected":""}>Yes - show the range as entered</option></select></label><p class="hint">For finishes not yet chosen - shown as a range, not in the total.</p>`;
-    body=`<p>What material does it use?</p>${opt("none","No material, or I'll type a cost")}${opt("store","A store product from my Material pricing list")}${opt("custom","One of my custom materials")}${opt("new","+ A new custom material")}${opt("allow","A finish allowance range")}<div style="margin-top:10px">${extra}</div>`;
+    if(M.mode==="same"){ const B=JOB.items.find(i=>i.id===WZ.like)||{}; extra=`<p class="hint">Uses ${RECIPES[B.id]&&usesRecipe(B)?"the same products as the original (they're on the Material Order)":"the original's material price"}: ${money(cxMat(B))} per ${esc(W.u)}${B.allow?` + the allowance range ${money(B.allow[0])}-${money(B.allow[1])}`:""}.</p>`; }
+    body=`<p>What material does it use?</p>${WZ.like?opt("same",`Same materials as the original <span class="hint">(${esc((JOB.items.find(i=>i.id===WZ.like)||{}).d||"")})</span>`):""}${opt("none","No material, or I'll type a cost")}${opt("store","A store product from my Material pricing list")}${opt("custom","One of my custom materials")}${opt("new","+ A new custom material")}${opt("allow",WZ.like?"A price range - material to be determined (not in the total)":"A finish allowance range")}<div style="margin-top:10px">${extra}</div>`;
   } else {
     const it=wzItem(); it.m=it.allow?0:wzUnitM(it); const P=unitParts(it.mat?{...it,mat:undefined}:it,JOB.settings,"std");
     const mname=M.mode==="new"?M.n.n:it.mat&&MATS[it.mat.k]?MATS[it.mat.k][0]:"";
@@ -2954,7 +2974,8 @@ function wzRender(){
       <tr><td>Labor</td><td>${+(+it.h).toFixed(4)} hrs per ${esc(it.u)}${it.h>0?` (${+(1/it.h).toFixed(2)} ${esc(it.u)} per hour)`:""}</td></tr>
       <tr><td>Material</td><td>${it.allow?`allowance ${money(it.allow[0])}-${money(it.allow[1])} per ${esc(it.u)}`:mname?`${esc(mname)} - ${money(it.m)} per ${esc(it.u)}${M.mode==="new"?' <span class="tag ctag">new</span>':""}`:it.m?`${money(it.m)} per ${esc(it.u)}`:"none"}</td></tr>
       <tr><td>Price per ${esc(it.u)}</td><td><b>${money(P.full)}</b> <span class="hint">incl. waste &amp; O&amp;P</span></td></tr></tbody></table>
-      <p class="hint">Saved to your Custom Items and price book - it'll be in every estimate.${WZ.room?" It's added to this room, checked"+(WZ.q?` with ${qfmt(+WZ.q)} ${esc(it.u)}`:"")+".":""}${WZ.replaceId?" The original line is unchecked in this room so it isn't charged twice.":""}</p>`;
+      ${WZ.like?`<tr><td>Quantity</td><td>automatic, the same way as the original (room size, doors &amp; windows)</td></tr>`:""}
+      <p class="hint">Saved to your Custom Items and price book - it'll be in every estimate.${WZ.like?" It shows right under the original, unchecked - check it in any room you want it. The original stays as it is.":WZ.room?" It's added to this room, checked"+(WZ.q?` with ${qfmt(+WZ.q)} ${esc(it.u)}`:"")+".":""}</p>`;
   }
   askModal(`New custom line${cat?` <small class="hint">· ${esc(cat.label)}</small>`:""}`,`${steps}${body}<p class="err" id="wzErr"></p>`,
     `<button class="btn" type="button" data-act="resetcancel">Cancel</button>${WZ.step>1?`<button class="btn" type="button" data-act="wzback">Back</button>`:""}${WZ.step<4?`<button class="btn primary" type="button" data-act="wznext">Next</button>`:`<button class="btn primary" type="button" data-act="wzsave">Save custom line</button>`}`);
@@ -2981,11 +3002,12 @@ function wzSave(){
   if(it.mat){ it.rx=true; } 
   JOB.items.push(it); regCustom(JOB); syncRecipePrices(JOB); bookPutItem(it);
   const room=WZ.room&&VIEW==="rooms"?JOB.rooms[ROOM_IX]:null;
-  if(room){ room.sel[it.id]={on:true,q:WZ.q?String(WZ.q):""}; if(WZ.replaceId&&room.sel[WZ.replaceId]) room.sel[WZ.replaceId].on=false; }   // your version replaces the original in this room
+  const noCheck=!!WZ.noCheck;
+  if(room&&!noCheck) room.sel[it.id]={on:true,q:WZ.q?String(WZ.q):""};
   WZ=null; document.getElementById("pbModal")?.remove();
   if(PB_VIEWS.includes(VIEW)) pbRebase();
   touch(); render(); toast("Custom line saved - it's in your Custom Items and every estimate");
-  if(room) setTimeout(()=>{ const q=document.getElementById(`q_${room.id}_${it.id}`); if(q){ q.scrollIntoView({block:"center"}); q.focus(); } },30);
+  if(room) setTimeout(()=>{ const q=document.getElementById(noCheck?`cb_${room.id}_${it.id}`:`q_${room.id}_${it.id}`); if(q){ const box=q.closest(".cbox.ccl"); if(box) cSetBox(box,true); if(q.scrollIntoView) q.scrollIntoView({block:"center"}); q.focus(); } },30);
 }
 function wzMatSave(){
   const N=WZ.n; if(!N.n.trim()||!(+N.p>0)||!(+N.cov>0)){ document.getElementById("wzErr").textContent="Give it a name, a price and how much one package covers."; return; }
@@ -3492,11 +3514,13 @@ function cxBookOpen(kind,id,g){
   const b=cxBase(kind,id,g); if(!b) return; const c=cxGet(kind,id,g)||{}; document.getElementById("pbModal")?.remove();
   const h=ovSet(c.h)?+c.h:+b.h||0, m=ovSet(c.m)?+c.m:cxMat(b);
   const r=JOB.rooms[ROOM_IX], sl=kind==="i"?r.sel[id]:null;
-  wzOpen({g:b.g||"CST", s:"Custom", q:sl&&sl.on&&+sl.q>0?sl.q:"", room:true, d:(ovSet(c.d)?c.d:b.d)+" (my version)", u:b.u});
-  if(kind==="i"&&sl&&sl.on) WZ.replaceId=id;
+  const twin=kind==="i"&&!b.trig&&!b.ia&&!b.cst;
+  wzOpen({g:b.g||"CST", s:twin?(b.s||"Custom"):"Custom", room:true, d:(ovSet(c.d)?c.d:b.d)+" (custom)", u:b.u});
+  if(twin){ WZ.like=id; WZ.noCheck=true; WZ.mat.mode="same"; }
   WZ.it.h=String(+h.toFixed(5)); if(b.r){ WZ.it.who=b.r; }
   if(Array.isArray(c.al)){ WZ.mat.mode="allow"; WZ.mat.lo=c.al[0]; WZ.mat.hi=c.al[1]; WZ.mat.amk=c.amk?"yes":"no"; }
-  else if(b.allow&&!ovSet(c.m)&&!c.noal){ WZ.mat.mode="allow"; WZ.mat.lo=b.allow[0]; WZ.mat.hi=b.allow[1]; WZ.mat.amk=b.amk?"yes":"no"; } else { WZ.mat.mode="none"; WZ.mat.m=String(+m.toFixed(4)); }
+  else if(b.allow&&!ovSet(c.m)&&!c.noal&&!twin){ WZ.mat.mode="allow"; WZ.mat.lo=b.allow[0]; WZ.mat.hi=b.allow[1]; WZ.mat.amk=b.amk?"yes":"no"; }
+  else { WZ.mat.mode=twin&&!ovSet(c.m)?"same":"none"; WZ.mat.m=String(+m.toFixed(4)); if(b.allow){ WZ.mat.lo=b.allow[0]; WZ.mat.hi=b.allow[1]; WZ.mat.amk=b.amk?"yes":"no"; } else { WZ.mat.lo=+(+m).toFixed(2); WZ.mat.hi=+(m*2).toFixed(2); } }
   wzRender();
 }
 
@@ -3654,7 +3678,8 @@ function fillQty(r,fill){ if(typeof NET_FILL!=="undefined"&&NET_FILL[fill]) retu
 const fillLab = f => NET_FILL[f]?NET_FILL[f].lab : OPEN_FILL[f]?OPEN_FILL[f].lab : f==="floor"?"floor":f==="perim"?"perim.":"walls";
 let FILL_MAP=null;
 function itemFill(id){ if(!FILL_MAP){ FILL_MAP={}; for(const it of DEFAULT_ITEMS) FILL_MAP[it.id]=it.fill||null; } return FILL_MAP[id]||null; }
-function selQty(r,id,sl){ if(+sl.q>0) return +sl.q; if(sl.op!=null) return +sl.op||0; const f=itemFill(id)||((typeof JOB!=="undefined"&&JOB&&JOB.items.find(i=>i.id===id))||{}).fill; return f?fillQty(r,f):0; }
+function selQty(r,id,sl){ if(+sl.q>0) return +sl.q; if(sl.op!=null) return +sl.op||0; const I=(typeof JOB!=="undefined"&&JOB&&JOB.items.find(i=>i.id===id))||{};
+  const tw=twinSel(r,I); if(tw) return +tw.op||0; const f=itemFill(id)||I.fill; return f?fillQty(r,f):0; }
 function accName(r,a,i){ return String(a.n||"").trim() || `${r.name||"Room"} accent ${i+1}`; }
 function splitAccents(o,q){ let left=q; const acc=[];
   ((o&&Array.isArray(o.acc))?o.acc:[]).forEach((a,i)=>{ const aq=Math.min(+a.q||0,left); if(aq>0){ acc.push({a,i,q:r2(aq)}); left=r2(left-aq); } });
@@ -3684,11 +3709,11 @@ function roomLines(r,job,ctx){
       out.push({item:it, g:it.g, s:it.s, desc:it.d, u:it.u, autoQ:true, v:selName(r,sel), ...lineCalc(q,it,s,d)});
       continue;
     }
-    const ifl = itemFill(it.id)||it.fill;
-    const q0 = +sel.q>0 ? +sel.q : sel.op!=null ? (+sel.op||0) : (ifl ? fillQty(r,ifl) : 0);
+    const ifl = itemFill(it.id)||it.fill, tw = sel.op==null ? twinSel(r,it) : null, os = tw||sel;
+    const q0 = +sel.q>0 ? +sel.q : sel.op!=null ? (+sel.op||0) : tw ? (+tw.op||0) : (ifl ? fillQty(r,ifl) : 0);
     if(!(q0>0)) continue;
     if(it.trig) continue;   // priced step by step under Finishes
-    if(sel.opf&&sel.opf!==1&&!(+sel.q>0)&&sel.opn) it={...it, h:+(it.h*sel.opf).toFixed(5), d:`${it.d} (${sel.opn})`};   // window type / door style from the room's openings
+    if(os.opf&&os.opf!==1&&!(+sel.q>0)&&os.opn) it={...it, h:+(it.h*os.opf).toFixed(5), d:`${it.d} (${os.opn})`};   // window type / door style from the room's openings
     if(sel.ts) it=tileStyled(it,sel);   // tile style (subway, mosaic, large format...)
     if(sel.cx) it=applyCx(it,sel.cx);   // customized for this room only
     if(sel.pr) it={...it,_pr:sel.pr};
@@ -4156,9 +4181,9 @@ function itemRow(r,it,dims,t,ix){
   const isAuto = !!AUTO[it.id];
   const autoNote = isAuto ? autoNoteHTML(it.id,s,t,ix) : "";
   let fillBtn="";
-  const ifl = itemFill(it.id)||it.fill;
-  const fromOp = s.op!=null;
-  const fv = fromOp ? (+s.op||0) : !ifl ? 0 : fillQty(r,ifl);
+  const ifl = itemFill(it.id)||it.fill, twS = s.op==null ? twinSel(r,it) : null;
+  const fromOp = s.op!=null || !!twS;
+  const fv = s.op!=null ? (+s.op||0) : twS ? (+twS.op||0) : !ifl ? 0 : fillQty(r,ifl);
   if(fromOp){ fillBtn=`<span class="opbtag" title="Quantity set by the doors &amp; windows at the top of the room">from doors &amp; windows${s.opOff?" (you turned it off)":""}</span>`; }
   else if(ifl && fv>0){
     const lab = fillLab(ifl);
@@ -4225,7 +4250,8 @@ function inScope(it,sc){
   return false;
 }
 function itemVisible(it,r,sc){ if(it.fin||it.prot) return false; if(it.tk) return testOn(it.tk);
-  if(it.id==="pnt_lead" && testOn("lead")) return true; const sl=r.sel[it.id]; if(sl&&sl.on) return true; if(it.cst) return true; if(SHOW.all||scopeEmpty()) return true; return inScope(it,sc); }
+  if(it.id==="pnt_lead" && testOn("lead")) return true; const sl=r.sel[it.id]; if(sl&&sl.on) return true;
+  if(it.cst&&it.like){ const L=JOB.items.find(i=>i.id===it.like); return L?itemVisible(L,r,sc):true; } if(it.cst) return true; if(SHOW.all||scopeEmpty()) return true; return inScope(it,sc); }
 function viewScope(){
   const all=JOB.scopeAll||{};
   const SL=getSets();
@@ -4451,7 +4477,7 @@ function viewRooms(){
     const cus=(r.custom||[]).map((c,i)=>c.g===cat.c?cusRow(c,i):"").join("");
     const sub=tr.lines.filter(l=>l.g===cat.c).reduce((a,l)=>a+l.rcv,0);
     const subs=cat.subs.concat([...new Set(its.map(i=>i.s).filter(s=>!cat.subs.includes(s)))]);
-    const body=`<div class="tablewrap"><table class="items">${thead}<tbody>`+subs.map(sname=>{ const si=its.filter(i=>(i.s||"")===sname); if(!si.length) return "";
+    const body=`<div class="tablewrap"><table class="items">${thead}<tbody>`+subs.map(sname=>{ const si=twinOrder(its.filter(i=>(i.s||"")===sname)); if(!si.length) return "";
       return `<tr class="subhr"><td colspan="9">${esc(sname)}</td></tr>${si.map(it=>itemRow(r,it,d,t,ROOM_IX)).join("")}`; }).join("")+(cus?`<tr class="subhr"><td colspan="9">Custom</td></tr>${cus}`:"")+`</tbody></table></div>
       ${wzBtn(cat.c,"")}`;
     const note=catHeaderNote(cat.c);
