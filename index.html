@@ -279,6 +279,10 @@ fieldset.scg legend{font-weight:600;color:var(--accent);padding:0 4px;font-size:
 .chip input{width:14px;height:14px;margin:0}
 .chip.on{background:var(--accent-soft);border-color:var(--accent)}
 /* General scope matrix: header row locked under the page header; rooms scroll sideways with the item names frozen on the left */
+.schsum{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}.schsum>div{flex:1;min-width:140px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--panel)}.schsum span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.schsum b{font-size:22px}.schsum small{display:block;color:var(--muted);font-size:11.5px}
+details.schd{border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--panel)}details.schd>summary{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;cursor:pointer;font-weight:600}details.schd>summary small{font-weight:400;color:var(--muted)}
+table.scht{width:100%;border-collapse:collapse;font-size:13px}table.scht td{padding:4px 12px;border-top:1px solid var(--line)}table.scht td.num{text-align:right;white-space:nowrap;width:110px}tr.schs td{font-weight:600;background:#f7f8fa}tr.schr td:first-child{padding-left:30px;color:var(--muted)}tr.scht-sub td{font-weight:700;border-top:2px solid var(--line)}
+.schtot,.schsub{display:flex;justify-content:space-between;padding:8px 12px}.schtot{margin-top:8px;border-top:3px double var(--line);font-weight:700;font-size:16px}.schsub{border-bottom:1px solid var(--line)}.schsub.tot{font-weight:700}h3.schh{margin:16px 0 4px;font-size:15px}h3.schh small{font-weight:400;color:var(--muted)}
 .schead{position:sticky;top:var(--hdrH,0px);z-index:4;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;box-shadow:0 3px 5px -3px rgba(0,0,0,.18)}
 .scbody{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .scmat{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px}
@@ -451,6 +455,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
       <button class="step" data-view="finishes" type="button"><span class="n">6</span>Finish schedule</button>
       <button class="step" data-view="report" type="button"><span class="n">7</span>Estimate</button>
       <button class="step" data-view="contract" type="button"><span class="n">8</span>Contract</button>
+      <button class="step" data-view="schedule" type="button"><span class="n">9</span>Schedule</button>
       <button class="step book" data-view="book" type="button"><span class="n">$</span>Price book</button>
       <button class="step" data-view="help" type="button"><span class="n">?</span>Help</button>
     </nav>
@@ -461,7 +466,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 <main id="app"></main>
 <div id="tipPop" class="tippop" role="tooltip" hidden></div>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261205-175737";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261205-212600";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -2565,7 +2570,7 @@ function cDeco(lab,sum,noCaret){
   if(!noCaret){ const c=document.createElement("span"); c.className="caret"; c.setAttribute("aria-hidden","true"); c.textContent="▸"; lab.prepend(c); }
 }
 function cBox(box,head,lab,prefix,sum){
-  const key=prefix+":"+cLabel(lab), open=!!COLL_OPEN[key];
+  const key=prefix+":"+cLabel(lab), open=key in COLL_OPEN?!!COLL_OPEN[key]:!!box.dataset.copen;
   box.classList.add("cbox"); box.classList.toggle("ccl",!open); box.dataset.ck=key;
   head.classList.add("chead"); head.tabIndex=0; head.setAttribute("aria-expanded",String(open));
   cDeco(lab,sum);
@@ -2766,30 +2771,89 @@ function doReset(kind){
   pbRebase(); touch(); pbPersist(); render(); toast(kind==="prod"?"Production rates reset to the original defaults":"Material prices reset to the original defaults");
 }
 
+/* ---------------- Schedule: projected hours by trade & room (no prices) ---------------- */
+const SCHED_CSS=`.schsum{display:flex;gap:8px;margin:6px 0 10px}.schsum>div{flex:1;border:1px solid #ccc;border-radius:6px;padding:6px 10px}.schsum span{display:block;font-size:10px;text-transform:uppercase;color:#666}.schsum b{font-size:18px}.schsum small{display:block;color:#666;font-size:10px}
+details.schd{border:1px solid #ccc;border-radius:6px;margin:6px 0;break-inside:avoid}details.schd>summary{display:flex;justify-content:space-between;padding:6px 10px;font-weight:700;list-style:none}details.schd>summary small{font-weight:400;color:#666}
+table.scht{width:100%;border-collapse:collapse;font-size:11px}table.scht td{padding:3px 10px;border-top:1px solid #ddd}table.scht td.num{text-align:right;width:90px}tr.schs td{font-weight:700;background:#f4f4f4}tr.schr td:first-child{padding-left:24px;color:#555}tr.scht-sub td{font-weight:700}
+.schtot,.schsub{display:flex;justify-content:space-between;padding:6px 10px}.schtot{border-top:3px double #999;font-weight:700}.schsub{border-bottom:1px solid #ddd}.schsub.tot{font-weight:700}h3.schh{margin:12px 0 4px;font-size:13px}.hint{color:#666}`;
+const SCHED_ORDER=["TST","HMR","GEN","FRM","WIN","EXT","SKL","PLM","INS","DRY","CAB","CTP","FNC","DOR","STR","FPL","PNT","TIL","FLR","ACC","APP","CST"];
+let SCHED_VIEW="trade";
+function schedSet(job){ const S=job.settings, o=job.sched||{}; return {crew:Math.max(1,+o.crew||1), hpd:+o.hpd>0?+o.hpd:(+S.hrsPerDay||8)}; }
+function schedData(job){
+  const t=totals(job), trades={}, subs={}, rooms=job.rooms.map((r,i)=>({name:r.name||`Room ${i+1}`, hrs:0, tr:{}}));
+  const PH={prep:"Prep (sand, fill, caulk)",stain:"Stain",prime:"Prime",finish:"Finish coats"};
+  const add=(map,key,label,sub,room,ri,h)=>{ const T=map[key]=map[key]||{key,label,hrs:0,subs:{}}; T.hrs+=h; const S=T.subs[sub]=T.subs[sub]||{hrs:0,rooms:{}}; S.hrs+=h; S.rooms[room]=(S.rooms[room]||0)+h;
+    if(ri!=null&&map===trades){ const R=rooms[ri]; R.hrs+=h; const X=R.tr[key]=R.tr[key]||{label,hrs:0,subs:{}}; X.hrs+=h; X.subs[sub]=(X.subs[sub]||0)+h; } };
+  t.rooms.forEach((tr,i)=>{ const rn=rooms[i].name; for(const l of tr.lines){ const h=+l.hrs||0; if(!(h>0)) continue; const it=l.item||{};
+    if(it.r){ add(subs,it.r,tradeLabel(it.r),it.s||"Work",rn,null,h); continue; }
+    const sub=l.prot?"Protection & setup":l.fin?(PH[phaseOf(it)]||"Steps"):(it.s||"Other");
+    add(trades,l.g,catLabel(l.g),sub,rn,i,h); } });
+  if(t.gl&&t.gl.hrs>0) add(trades,"GEN",catLabel("GEN"),"Job-site setup & daily cleanup (whole job)","Whole job",null,t.gl.hrs);
+  const ord=k=>{ const i=SCHED_ORDER.indexOf(k); return i<0?99:i; };
+  const tl=Object.values(trades).sort((a,b)=>ord(a.key)-ord(b.key)), sl=Object.values(subs);
+  const crewH=r2(tl.reduce((a,x)=>a+x.hrs,0)), subH=r2(sl.reduce((a,x)=>a+x.hrs,0));
+  return {trades:tl, subs:sl, rooms, crewH, subH, totals:t};
+}
+const SUB_FIRST=["Protection & setup","Demo","Remove","Prep (sand, fill, caulk)","Stain","Prime","Finish coats"];
+function subOrd(n){ const i=SUB_FIRST.indexOf(n); return i<0?50:i; }
+function schedDays(h,set){ return h>0?Math.ceil(h/(set.crew*set.hpd)*2)/2:0; }
+function scheduleHTML(job,o={}){
+  const D=schedData(job), set=schedSet(job), hf=h=>hfmt(r2(h)), days=schedDays(D.crewH,set);
+  const pct=h=>D.crewH>0?Math.round(h/D.crewH*100)+"%":"";
+  const dd=h=>{ const x=schedDays(h,set); return `≈ ${x} day${x===1?"":"s"}`; };
+  const ord=k=>{ const i=SCHED_ORDER.indexOf(k); return i<0?99:i; };
+  const tradeBlock=T=>`<details class="schd"${o.print?" open":""}><summary><span>${esc(T.label)}</span><span class="num">${hf(T.hrs)} hrs <small>· ${pct(T.hrs)} · ${dd(T.hrs)}</small></span></summary>
+    <table class="scht"><tbody>${Object.entries(T.subs).sort((a,b)=>subOrd(a[0])-subOrd(b[0])).map(([sn,S])=>`<tr class="schs"><td>${esc(sn)}</td><td class="num">${hf(S.hrs)}</td></tr>${Object.entries(S.rooms).map(([rn,h])=>`<tr class="schr"><td>${esc(rn)}</td><td class="num">${hf(h)}</td></tr>`).join("")}`).join("")}
+    <tr class="scht-sub"><td>${esc(T.label)} subtotal</td><td class="num">${hf(T.hrs)} hrs</td></tr></tbody></table></details>`;
+  const roomBlock=R=>`<details class="schd"${o.print?" open":""}><summary><span>${esc(R.name)}</span><span class="num">${hf(R.hrs)} hrs <small>· ${dd(R.hrs)}</small></span></summary>
+    <table class="scht"><tbody>${Object.entries(R.tr).sort((a,b)=>ord(a[0])-ord(b[0])).map(([k,X])=>`<tr class="schs"><td>${esc(X.label)}</td><td class="num">${hf(X.hrs)}</td></tr>${Object.entries(X.subs).sort((a,b)=>subOrd(a[0])-subOrd(b[0])).map(([sn,h])=>`<tr class="schr"><td>${esc(sn)}</td><td class="num">${hf(h)}</td></tr>`).join("")}`).join("")}
+    <tr class="scht-sub"><td>${esc(R.name)} subtotal</td><td class="num">${hf(R.hrs)} hrs</td></tr></tbody></table></details>`;
+  const glH=D.totals.gl&&D.totals.gl.hrs>0?D.totals.gl.hrs:0;
+  const byTrade=D.trades.map(tradeBlock).join("")||`<p class="hint">No hours yet - check some work in Rooms.</p>`;
+  const byRoom=(D.rooms.filter(R=>R.hrs>0).map(roomBlock).join("")||`<p class="hint">No hours yet - check some work in Rooms.</p>`)+(glH?`<div class="schsub"><span>Job-site setup &amp; daily cleanup (whole job)</span><span class="num">${hf(glH)} hrs</span></div>`:"");
+  const subsT=D.subs.length?`<h3 class="schh">Subcontractors <small>· their own hours - schedule with each sub</small></h3>${D.subs.map(T=>`<div class="schsub"><span>${esc(T.label)}</span><span class="num">${hf(T.hrs)} hrs</span></div>`).join("")}<div class="schsub tot"><span>Subcontractor total</span><span class="num">${hf(D.subH)} hrs</span></div>`:"";
+  const view=o.print?`<h3 class="schh">By trade (rough order of work)</h3>${byTrade}<h3 class="schh">By room</h3>${byRoom}`:SCHED_VIEW==="room"?byRoom:byTrade;
+  return `<div class="sched">
+    ${o.print?`<h2 style="margin:0 0 2px">Work schedule - ${esc(jobName(job))}</h2><p class="hint" style="margin:0 0 10px">Projected hours (no prices) · ${esc(job.job.dateEst||today())}</p>`:""}
+    <div class="schsum"><div><span>Crew hours</span><b class="num">${hf(D.crewH)}</b></div><div><span>Working days</span><b class="num">${days}</b><small>${set.crew} ${set.crew===1?"person":"people"} × ${set.hpd} hrs/day</small></div>${D.subH?`<div><span>Subcontractor hours</span><b class="num">${hf(D.subH)}</b><small>separate schedules</small></div>`:""}<div><span>All hours</span><b class="num">${hf(D.crewH+D.subH)}</b></div></div>
+    ${view}
+    <div class="schtot"><span>Crew total</span><span class="num">${hf(D.crewH)} hrs · ≈ ${days} working day${days===1?"":"s"}</span></div>
+    ${subsT}</div>`;
+}
+function viewSchedule(){ const set=schedSet(JOB);
+  return `<section class="card"><h2>Schedule <small class="hint">· projected hours for planning the job - no prices, safe to share with your crew</small></h2>
+    <p class="hint">The same hours the estimate is priced from (difficulty, door &amp; window styles and tile styles included). Trades are listed in a rough order of work.</p>
+    <div class="row" style="gap:12px;flex-wrap:wrap;align-items:flex-end;margin:8px 0 12px">
+      <label class="f" style="width:130px">Crew size (people)<input type="number" min="1" step="1" data-sch="crew" value="${set.crew}"></label>
+      <label class="f" style="width:130px">Hours per day<input type="number" min="1" step="0.5" data-sch="hpd" value="${set.hpd}"></label>
+      <span class="row" style="gap:4px"><button type="button" class="btn small ${SCHED_VIEW==="trade"?"primary":""}" data-act="schv" data-v="trade">By trade</button><button type="button" class="btn small ${SCHED_VIEW==="room"?"primary":""}" data-act="schv" data-v="room">By room</button></span>
+      <span class="row" style="gap:4px"><button type="button" class="btn small" data-act="schopen" data-v="1">Expand all</button><button type="button" class="btn small" data-act="schopen" data-v="0">Collapse all</button></span>
+      <span style="flex:1"></span><button class="btn primary" type="button" data-act="printest" data-kind="schedule">Print schedule</button><button class="btn" type="button" data-act="dlsched">Download</button></div>
+    ${scheduleHTML(JOB)}</section>`; }
 /* ---------------- safe printing, save-on-close, pick up where you left off, earlier versions ---------------- */
 function reportDocHTML(kind){
   const css=$("#reportcss").textContent;
-  const body = kind==="contract" ? contractHTML(JOB) : kind==="detail" ? reportHTML(JOB,{detail:SHOW.detail}) : clientReportHTML(JOB);
-  const title = (kind==="contract"?"Proposed contract - ":"Estimate - ")+jobName(JOB);
+  const body = kind==="schedule" ? scheduleHTML(JOB,{print:true}) : kind==="contract" ? contractHTML(JOB) : kind==="detail" ? reportHTML(JOB,{detail:SHOW.detail}) : clientReportHTML(JOB);
+  const title = (kind==="schedule"?"Work schedule - ":kind==="contract"?"Proposed contract - ":"Estimate - ")+jobName(JOB);
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
 @page{size:letter;margin:0.4in 0.3in}
 body{margin:0;background:#fff}
 .page{max-width:7.9in;margin:0 auto;padding:0.25in 0}
 @media print{.page{padding:0}}
-${css}</style></head><body><div class="page">${body}</div>${kind!=="detail"?initialsFooter():""}</body></html>`;
+${css}${kind==="schedule"?SCHED_CSS:""}</style></head><body><div class="page">${body}</div>${kind!=="detail"&&kind!=="schedule"?initialsFooter():""}</body></html>`;
 }
 function downloadDoc(kind){
   const html=reportDocHTML(kind), name=(JOB.job.client||"Estimate").replace(/[^\w\- ]+/g,"").trim()||"Estimate";
-  saveFile(`${name} - ${kind==="contract"?"Proposed contract":kind==="detail"?"Estimate (detailed)":"Estimate"} ${JOB.job.dateEst||today()}.html`, html);
+  saveFile(`${name} - ${kind==="schedule"?"Work schedule":kind==="contract"?"Proposed contract":kind==="detail"?"Estimate (detailed)":"Estimate"} ${JOB.job.dateEst||today()}.html`, html);
 }
 // prints from a separate hidden page, so the program itself is never touched by the print window
 // prints the document straight from this window: while printing, only the document is shown (the screen is never changed)
 function printEstimate(kind){
   flushSave();
-  let body; try{ body = kind==="contract" ? contractHTML(JOB) : kind==="detail" ? reportHTML(JOB,{detail:SHOW.detail}) : clientReportHTML(JOB); }
+  let body; try{ body = kind==="schedule" ? scheduleHTML(JOB,{print:true}) : kind==="contract" ? contractHTML(JOB) : kind==="detail" ? reportHTML(JOB,{detail:SHOW.detail}) : clientReportHTML(JOB); }
   catch(e){ toast("Couldn't build the page to print"); return; }
   let pa=document.getElementById("printArea"); if(!pa){ pa=document.createElement("div"); pa.id="printArea"; document.body.appendChild(pa); }
-  pa.innerHTML=`<div class="page">${body}</div>${kind!=="detail"?initialsFooter():""}`;
+  pa.innerHTML=`<div class="page">${body}</div>${kind!=="detail"&&kind!=="schedule"?initialsFooter():""}`;
   document.body.classList.add("printdoc");
   const done=()=>{ document.body.classList.remove("printdoc"); window.removeEventListener("afterprint",done); };
   window.addEventListener("afterprint",done);
@@ -3949,7 +4013,8 @@ const TUT=[
   <li><b>✎</b> on any line changes its wording, quantity or price on the client copy only.</li>
   <li><b>Special pricing</b> adds a labor or material discount that shows clearly near the top of the client copy.</li></ul>`},
  {g:"The basics", id:"t_con", t:"10. Contract", img:"contract", body:`
-  <p>Tab <b>8 · Contract</b> turns the estimate into a proposed contract, organized by task with the rooms listed under each - plus what's not included, the payment schedule and signatures. Allowances can be finalized here once the client picks their materials.</p>`},
+  <p>Tab <b>8 · Contract</b> turns the estimate into a proposed contract, organized by task with the rooms listed under each - plus what's not included, the payment schedule and signatures. Allowances can be finalized here once the client picks their materials.</p>
+  <p>Tab <b>9 · Schedule</b> lists the projected hours - no prices - by trade (in a rough order of work) or by room, with subtotals and totals. Enter your crew size and hours per day to see working days, then print it for the crew.</p>`},
  {g:"Make it yours", id:"t_book", t:"11. Your price book - production rates", img:"rates", body:`
   <p><b>Price book</b> holds your numbers for this and every new estimate. <b>Production rates</b> lists every task by category with its labor time - type either <b>units per hour</b> or <b>hours per unit</b>, they update each other.</p>
   <ul><li><b>Yellow</b> = a number you changed. <b>Purple</b> = your defaults from <b>Set labor rates</b>. <b>Orange tag</b> = your custom items.</li>
@@ -4071,6 +4136,7 @@ function render(){
   else if(VIEW==="matprice") app.innerHTML=bookTabs()+viewMatPricing();
   else if(VIEW==="custom") app.innerHTML=bookTabs()+viewCustom();
   else if(VIEW==="contract") app.innerHTML=viewContract();
+  else if(VIEW==="schedule") app.innerHTML=viewSchedule();
   else if(VIEW==="help") app.innerHTML=viewHelp();
   else app.innerHTML=viewJobs();
   tidyNumbers(app);
@@ -4239,6 +4305,12 @@ function catHeaderNote(g){
 }
 /* ----- general scope ----- */
 const OPT_LABEL=Object.fromEntries(SCOPE.flatMap(g=>g.opts));
+// General scope paint picks check the matching surface in each room (quantity from the room size)
+const SCOPE_PAINT_AUTO={pnt_walls:["rp_wall"], pnt_ceil:["rp_ceil"], pnt_cab:["rp_cab"], pnt_trim:["rp_base"]};
+function scopePaintSync(){ for(const r of JOB.rooms){ const sc=roomScope(r); r.sel=r.sel||{};
+  for(const [k,ids] of Object.entries(SCOPE_PAINT_AUTO)) for(const id of ids){ if(!JOB.items.some(i=>i.id===id)) continue; const sl=r.sel[id];
+    if(sc[k]){ if(!sl) r.sel[id]={on:true,q:"",byScope:true}; else if(!sl.on&&!sl.scOff&&!sl.opOff){ sl.on=true; sl.byScope=true; } }
+    else if(sl&&sl.byScope){ sl.on=false; delete sl.byScope; delete sl.scOff; } } } }
 function roomScope(r){ return Object.assign({}, JOB.scopeAll||{}, r.scope||{}); }
 function scopeEmpty(){ return !Object.values(JOB.scopeAll||{}).some(Boolean) && !JOB.rooms.some(r=>Object.values(r.scope||{}).some(Boolean)); }
 const OPT_CAT=Object.fromEntries(SCOPE.flatMap(g=>g.opts.map(o=>[o[0],g.g])));
@@ -4429,8 +4501,10 @@ function paintBlock(r,t,ix,itemsTable){
     if(x.parts.length||rows){ newBoxes.push(one("n",B,x,rows)); out.n++; } else newEmpty.push(B); }
   // EXISTING
   const exBoxes=[], addRows=[];
-  for(const B of EXB){ const x=boxHTML("e",B);
-    if(x.parts.length||x.onIds.length){ const main=B.main||[B.it[0]]; const rows=x.ids.filter(id=>x.onIds.includes(id)||main.includes(id)).map(id=>itemRow(r,JOB.items.find(i=>i.id===id),d,t,ix)).join("");
+  const sc=roomScope(r); out.todo=0;
+  for(const B of EXB){ const x=boxHTML("e",B); const picked=!x.parts.length&&!x.onIds.length&&x.ids.some(id=>{ const I=JOB.items.find(i=>i.id===id); return I&&(I.o||[]).some(k=>sc[k]); });
+    if(picked) out.todo++;
+    if(x.parts.length||x.onIds.length||picked){ const main=B.main||[B.it[0]]; const rows=x.ids.filter(id=>x.onIds.includes(id)||main.includes(id)).map(id=>itemRow(r,JOB.items.find(i=>i.id===id),d,t,ix)).join("");
       exBoxes.push(one("e",B,x,rows)); out.n++; }
     else { const main=(B.main||[B.it[0]]).filter(id=>JOB.items.some(i=>i.id===id)); if(main.length) addRows.push(`<tr class="subhr"><td colspan="9">${esc(B.t)}</td></tr>`+main.map(id=>itemRow(r,JOB.items.find(i=>i.id===id),d,t,ix)).join("")); } }
   const thead=`<thead><tr><th></th><th class="l">Item</th><th>Qty</th><th>Unit</th><th>Difficulty</th><th class="hr">Hours</th><th>Material $/unit<br><span>cost, before waste</span></th><th class="p">Price/unit<br><span>incl. O&amp;P</span></th><th>Total</th></tr></thead>`;
@@ -4442,7 +4516,7 @@ function paintBlock(r,t,ix,itemsTable){
     ${newEmpty.length?`<details class="pnempty"><summary class="hint">Not in this room's new work: ${newEmpty.map(b=>esc(b.t)).join(" · ")}</summary><ul>${newEmpty.map(b=>`<li><b>${esc(b.t)}</b> - fills in when you add ${esc(b.how)}</li>`).join("")}</ul></details>`:""}
     ${partHead("Existing / repaint","check a surface and it's priced step by step - quantities come from the room size and the door &amp; window choices")}
     ${exBoxes.join("")}
-    ${addRows.length?`<div class="fing pbox" id="pb_e_add"><div class="finh"><div><b>Add an existing surface to repaint</b></div></div><div class="tablewrap"><table class="items">${thead}<tbody>${addRows.join("")}</tbody></table></div></div>`:""}
+    ${addRows.length?`<div class="fing pbox" id="pb_e_add" data-copen="1"><div class="finh"><div><b>Add an existing surface to repaint</b></div></div><div class="tablewrap"><table class="items">${thead}<tbody>${addRows.join("")}</tbody></table></div></div>`:""}
     ${partHead("Specialty","strip &amp; refinish, wallpaper, lead-safe, stain-block and other one-off work")}
     ${itemsTable||`<p class="hint" style="padding:4px 12px">Nothing else for this room.</p>`}
     ${wzBtn("PNT","")}</section>`;
@@ -4471,7 +4545,7 @@ function viewRooms(){
       const subs=[...new Set(its.map(i=>i.s||""))];
       const tbl=its.length||cus?`<div class="tablewrap"><table class="items">${thead}<tbody>`+subs.map(sname=>{ const si=its.filter(i=>(i.s||"")===sname); return `<tr class="subhr"><td colspan="9">${esc(sname)}</td></tr>${si.map(it=>itemRow(r,it,d,t,ROOM_IX)).join("")}`; }).join("")+(cus?`<tr class="subhr"><td colspan="9">Custom</td></tr>${cus}`:"")+`</tbody></table></div>`:"";
       const pb=paintBlock(r,t,ROOM_IX,tbl);
-      JUMP.push(["sec_PNT","Painting",pb.n+its.filter(i=>(r.sel[i.id]||{}).on).length+(r.custom||[]).filter(c=>c.g==="PNT"&&c.on).length]);
+      JUMP.push(["sec_PNT",pb.todo?`Painting · ${pb.todo} to check`:"Painting",pb.n+its.filter(i=>(r.sel[i.id]||{}).on).length+(r.custom||[]).filter(c=>c.g==="PNT"&&c.on).length]);
       return pb.html; }
     const its=JOB.items.filter(i=>i.g===cat.c && itemVisible(i,r,sc)); if(!its.length) return "";
     const cus=(r.custom||[]).map((c,i)=>c.g===cat.c?cusRow(c,i):"").join("");
@@ -4517,15 +4591,15 @@ function viewRooms(){
           <label class="f" for="dow" title="Open plan: length of wall that isn't there (add sides together). Taken off the perimeter and wall area - floor and ceiling stay the same.">Open / missing wall (LF)<input id="dow" type="number" step="any" min="0" data-dim="ow" value="${esc(r.ow)}" placeholder="0"></label>
           <div class="dimout num" id="dimout">${dimText(d)}</div>
         </div>
-        ${roomDescHTML(r)}
-        ${JOB.rooms.length>1?`<div class="row copyrow"><label class="f" for="copyFrom" style="max-width:340px">Copy selections from another room<select id="copyFrom" data-copyfrom="1"><option value="">- pick a room to copy -</option>${JOB.rooms.map((x,i)=>i===ROOM_IX?"":`<option value="${i}">${esc(x.name||"Room "+(i+1))}</option>`).join("")}</select></label><span class="hint" style="align-self:end">Copies every checked item and option into this room. This room keeps its name and measurements.</span></div>`:""}
-        <details ${d.over?"open":""}><summary class="hint" style="cursor:pointer">Room not a rectangle? Enter the actual measurements here (these replace length × width)</summary>
+        <details ${d.over?"open":""} style="margin-top:-4px"><summary class="hint" style="cursor:pointer">Room not a rectangle? Enter the actual measurements here (these replace length × width)</summary>
           <div class="dims" style="margin-top:8px">
             <label class="f" for="dfo">Floor (SF)<input id="dfo" type="number" step="any" min="0" data-dim="fo" value="${esc(r.fo)}" placeholder="${d.rect?qfmt(+r.l*+r.w):""}"></label>
             <label class="f" for="dpo">Perimeter (LF)<input id="dpo" type="number" step="any" min="0" data-dim="po" value="${esc(r.po)}" placeholder="${d.rect?qfmt(Math.max(0,2*(+r.l + +r.w)-(+r.ow||0))):""}"></label>
             <label class="f" for="dwo">Walls (SF)<input id="dwo" type="number" step="any" min="0" data-dim="wo" value="${esc(r.wo)}"></label>
             <p class="hint" style="align-self:end">Leave any box blank to keep the calculated number. Walls default to perimeter × ceiling height.</p>
           </div></details>
+        ${roomDescHTML(r)}
+        ${JOB.rooms.length>1?`<div class="row copyrow"><label class="f" for="copyFrom" style="max-width:340px">Copy selections from another room<select id="copyFrom" data-copyfrom="1"><option value="">- pick a room to copy -</option>${JOB.rooms.map((x,i)=>i===ROOM_IX?"":`<option value="${i}">${esc(x.name||"Room "+(i+1))}</option>`).join("")}</select></label><span class="hint" style="align-self:end">Copies every checked item and option into this room. This room keeps its name and measurements.</span></div>`:""}
         <div class="row" style="justify-content:space-between">
           <p class="hint">Check what applies and type the quantity (typing checks the box). Set difficulty per line: Standard, Complicated or Custom (slowest).</p>
           <label class="row" for="showAll" style="gap:6px;font-size:13px"><input id="showAll" type="checkbox" ${SHOW.all?"checked":""}> Show all items${!SHOW.all&&hidden&&!scopeEmpty()?` (${hidden} hidden by general scope)`:""}</label>
@@ -4857,6 +4931,9 @@ document.addEventListener("click", async e=>{
   else if(a==="matjump"){ const d=document.getElementById("mg_"+b.dataset.i); if(d){ d.open=true; COLL_OPEN[d.dataset.ck]=true; d.scrollIntoView({behavior:"smooth",block:"start"}); } }
   else if(a==="printest"){ printEstimate(b.dataset.kind||"client"); }
   else if(a==="printcontract"){ printEstimate("contract"); }
+  else if(a==="dlsched"){ downloadDoc("schedule"); }
+  else if(a==="schv"){ SCHED_VIEW=b.dataset.v; render(); }
+  else if(a==="schopen"){ document.querySelectorAll("#app details.schd").forEach(d=>d.open=b.dataset.v==="1"); }
   else if(a==="dlcontract"){ downloadDoc("contract"); }
   else if(a==="lnedit"){ lnEditOpen(b.dataset.lk); }
   else if(a==="cx"){ cxChoose(b.dataset.kind,b.dataset.item,b.dataset.g||""); }
@@ -5023,6 +5100,7 @@ document.addEventListener("change", e=>{
     const cur=r.sel[id]||{q:""};
     if(AUTO[id]){ r.sel[id]={...cur, on:el.checked, q:cur.q, auto: cur.auto!==false || !(+cur.q>0)}; touch(); render(); return; }
     r.sel[id]={...cur, on:el.checked, q:cur.q};
+    if(cur.byScope&&!el.checked){ r.sel[id].scOff=true; }   // you unchecked a General scope pick: it stays off
     if(cur.op!=null){ if(!el.checked) r.sel[id].opOff=true; else delete r.sel[id].opOff; delete r.sel[id].byOp; }
     touch(); render(); if(el.checked && !(+cur.q>0)) document.getElementById(`q_${r.id}_${id}`)?.focus(); return;}
   if(el.dataset.ins){ const r=JOB.rooms[ROOM_IX]; const cur=r.sel[el.dataset.ins]||{on:false,q:""}; r.sel[el.dataset.ins]={...cur, [el.dataset.ik]:el.value}; touch(); render(); return; }
@@ -5091,8 +5169,9 @@ document.addEventListener("change", e=>{
     else if(k==="r"){ if(el.value){ it.r=el.value; it.tr=el.value; } else { delete it.r; delete it.tr; } }
     else it[k]=el.value;
     touch(); render(); return; }
-  if(el.dataset.scall){ JOB.scopeAll[el.dataset.scall]=el.checked; if(!el.checked) delete JOB.scopeAll[el.dataset.scall]; touch(); render(); return; }
-  if(el.dataset.scroom){ const r=JOB.rooms.find(x=>x.id===el.dataset.scroom); r.scope=r.scope||{}; if(el.checked) r.scope[el.dataset.k]=true; else delete r.scope[el.dataset.k]; touch(); render(); return; }
+  if(el.dataset.sch){ JOB.sched=JOB.sched||{}; JOB.sched[el.dataset.sch]=+el.value||""; touch(); render(); return; }
+  if(el.dataset.scall){ JOB.scopeAll[el.dataset.scall]=el.checked; if(!el.checked) delete JOB.scopeAll[el.dataset.scall]; scopePaintSync(); touch(); render(); return; }
+  if(el.dataset.scroom){ const r=JOB.rooms.find(x=>x.id===el.dataset.scroom); r.scope=r.scope||{}; if(el.checked) r.scope[el.dataset.k]=true; else delete r.scope[el.dataset.k]; scopePaintSync(); touch(); render(); return; }
   if((el.dataset.preset!==undefined||el.dataset.presetall) && el.value.startsWith("set:")){ const id=el.value.slice(4); el.value="";
     askSetApply(id, el.dataset.presetall ? JOB.rooms.map((_,i)=>i) : [JOB.rooms.findIndex(x=>x.id===el.dataset.preset)]); return; }
   if(el.dataset.setapply){ const id=el.value; el.value=""; if(id) askSetApply(id,[ROOM_IX]); return; }
@@ -5101,8 +5180,8 @@ document.addEventListener("change", e=>{
     if(f==="sz"){ if(el.value==="c") x.cus=true; else { const [w,h]=el.value.split("x").map(Number); x.w=w; x.h=h; delete x.cus; } }
     else if(f==="co") x.co=el.checked; else x[f]=el.value;
     applyOpenings(r); touch(); render(); return; }
-  if(el.dataset.preset!==undefined && el.value){ const r=JOB.rooms.find(x=>x.id===el.dataset.preset); r.scope=r.scope||{}; for(const k of PRESETS[el.value]) r.scope[k]=true; touch(); render(); toast(`${el.value} scope added to ${r.name||"room"}`); return; }
-  if(el.dataset.presetall && el.value){ for(const k of PRESETS[el.value]) JOB.scopeAll[k]=true; touch(); render(); toast(`${el.value} scope added to every room`); return; }
+  if(el.dataset.preset!==undefined && el.value){ const r=JOB.rooms.find(x=>x.id===el.dataset.preset); r.scope=r.scope||{}; for(const k of PRESETS[el.value]) r.scope[k]=true; scopePaintSync(); touch(); render(); toast(`${el.value} scope added to ${r.name||"room"}`); return; }
+  if(el.dataset.presetall && el.value){ for(const k of PRESETS[el.value]) JOB.scopeAll[k]=true; scopePaintSync(); touch(); render(); toast(`${el.value} scope added to every room`); return; }
   if(el.id==="showAll"){SHOW.all=el.checked; render(); return;}
   if(el.id==="showDetail"){SHOW.detail=el.checked; render(); return;}
   if(el.id==="plmMinOn"){JOB.settings.plmMinOn=el.checked; touch(); render(); return;}
