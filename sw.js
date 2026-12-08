@@ -1,5 +1,5 @@
-// Delmar Remodeling Estimator offline cache - build 20261205-212600
-const V = "delmar-20261205-212600";
+// Delmar Remodeling Estimator offline cache - build 20261207-215951
+const V = "delmar-20261207-215951";
 const FILES = ["./", "index.html", "cloud.js", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

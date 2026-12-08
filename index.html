@@ -175,7 +175,11 @@ textarea{min-height:64px;resize:vertical}
 .items .df select{padding:4px 2px;font-size:12px;width:96px}
 .items .hr{width:62px;white-space:nowrap;text-align:right;color:var(--muted);font-size:12px}
 .amkc{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;text-align:right}.amkc input{width:auto!important;margin:0 3px 0 0;vertical-align:-1px}
+.salv{display:flex;gap:12px;flex-wrap:wrap;margin-top:3px;font-size:12px}.salv label{display:inline-flex;gap:4px;align-items:center;cursor:pointer}.salv input{width:auto;margin:0}
+.hday{padding:8px 0;border-top:1px solid var(--line)}.hday .btn.primary .hint{color:inherit;opacity:.85}
 select.tsty{display:block;margin-top:3px;font-size:11.5px;padding:2px 4px;max-width:100%}
+button.lnnote{border:1px dashed #c9a227;background:#fffbe6;color:#7a5b00;border-radius:5px;font-size:10.5px;padding:0 5px;margin-left:4px;cursor:pointer;vertical-align:1px}button.lnnote.on{border-style:solid;background:#fff2a8;font-weight:600}
+@media print{button.lnnote{display:none!important}}
 .allow{display:inline-block;margin-top:2px;font-size:11px;color:var(--warn)}
 .cxrng{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fbf6ee}.cxrng .cxrngf{display:none;margin-top:6px}.cxrng.on .cxrngf{display:block}
 .tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:9px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:1px}
@@ -362,6 +366,11 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 .rp .ksave{flex-basis:100%;font-size:13px;font-weight:bold;color:#1d5a28;margin-top:4px}
 .rp .crooms{font-size:9px;color:#5a6470;margin-top:1px;white-space:normal}.rp .crooms span{display:inline-block;margin-right:12px;white-space:nowrap}
 .rp .krooms{font-size:9px;color:#5a6470;margin:0 0 2px}
+.rp .hasnote{background:#fff2a8;border-radius:2px;padding:0 2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp sup.fn{font-size:.72em;font-weight:700;color:#8a5a00;margin-left:1px}
+.rp .lnotes{margin-top:14px;border-top:1px solid #ccd;padding-top:6px}.rp .lnotes h3{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}.rp .lnotes ol{margin:0;padding-left:18px;font-size:10.5px}.rp .lnotes li{margin:2px 0}
+.rp tr.famrow td{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5a6470;padding-top:6px!important;padding-left:14px!important;border-bottom:0}
+.rp li.kfam{list-style:none;margin:6px 0 1px -14px;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5a6470}
 .rp.contract .kcat{margin:6px 0 8px;break-inside:avoid-page}.rp.contract .kcat h3{font-size:11.5px;margin:8px 0 2px;color:#173a57}
 .rp.contract .kcat ul{margin:2px 0 4px 18px}.rp.contract .kcat li{margin:3px 0}
 .rp .kprice{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;border:2px solid #173a57;border-radius:6px;padding:10px 14px;margin:14px 0;background:#f3f6f9}
@@ -466,7 +475,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 <main id="app"></main>
 <div id="tipPop" class="tippop" role="tooltip" hidden></div>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261205-212600";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261207-215951";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -848,8 +857,8 @@ function roomDims(r){
    (a hall door, say) is marked "casing only" here, so the door itself isn't charged twice. */
 const DOOR_TYPES = {hinge:"Interior hinged", bifold:"Bifold / closet", slide:"Bypass closet slider", pocket:"Pocket", barn:"Barn door", ext:"Exterior entry", patio:"French / patio (hinged)", extslide:"Exterior sliding glass"};
 const DOOR_NEW  = {hinge:"dor_ph", bifold:"dor_binew", slide:"dor_slide", pocket:"dor_pocket", barn:"dor_barn", ext:"dor_extnew", patio:"dor_patio", extslide:"dor_patio"};
-const DOOR_HANG = {hinge:"dor_int_hang", bifold:"dor_bi_hang", ext:"dor_ext_hang", patio:"dor_ext_hang"};
-const DOOR_WORK = {ex:"Existing door", new:"New door - install", hang:"Rehang / adjust existing"};
+const DOOR_HANG = {hinge:"dor_int_hang", bifold:"dor_bi_hang", slide:"dor_byp_hang", ext:"dor_ext_hang", patio:"dor_ext_hang"};
+const DOOR_WORK = {ex:"Existing door", new:"New door - install", hang:"Rehang / adjust existing", rrh:"Remove, store & rehang"};
 const DOOR_CAS  = {none:"Casing: not in scope", rp:"Casing: existing - repaint", rs:"Casing: existing - stain & clear", np:"Casing: new - paint grade", ns:"Casing: new - stain grade", dw:"No casing - drywall return"};
 const DOOR_JAMB = {fin:"Jamb: finished with the door", jp:"Jamb extension - paint grade", js:"Jamb extension - stain grade", dw:"Jamb: drywall wrapped"};
 const DOOR_FIN  = {none:"Door finish: not in scope", pre:"Prefinished - mask only", paint:"Paint", stain:"Stain & clear", clear:"Clear coat only"};
@@ -857,6 +866,15 @@ const DOOR_STY  = {flat:"Flat slab", p2:"2-panel", p3:"3-panel", p6:"5 / 6-panel
 const DOOR_LITE = new Set(["french","half","full"]);
 // tile styles: labor time vs a standard 12x12 (x1), grout use (joints), large-format mortar & clips, extra tile for pattern cuts
 const TILE_STY = {sub:["Subway (3x6, 3x12)",1.25,1.3], mos:["Mosaic (sheets)",1.40,2.5], sm:["Small (4x4 to 8x8)",1.15,1.3], med:["Medium (12x12 to 12x24)",1,1], lg:["Large format (24x24 and up)",1.35,0.7,{lft:true,clips:true}], pat:["Pattern (herringbone, chevron)",1.50,1.1,{tw:1.10}]};
+// removal lines: discard (haul away) or salvage (remove carefully, label & store for reuse). The starting choice is what each line already priced, so old estimates don't change.
+const SALV_DEF = {dem_base:"d",dem_case:"d",dem_shoe:"d",dem_crown:"d",dem_wincase:"d",dem_closet:"d",dor_rm:"d",dor_int_rem:"s",dor_ext_rem:"s",dor_bi_rem:"s",dor_byp_rem:"d",cab_dem:"d",cab_dem_van:"d",ctp_dem:"d",win_rm:"d",dem_trans:"d",dem_hard:"d",plm_rmfix:"d",app_rm:"d",acc_rm:"d",fpl_dem:"d",fpl_dem_mantel:"d"};
+// SALV_DEF = what the line's price-book time already covers ("s" = its time is the salvage time). A new line starts on Discard.
+const DOOR_REM = {hinge:"dor_int_rem", bifold:"dor_bi_rem", slide:"dor_byp_rem", ext:"dor_ext_rem", patio:"dor_ext_rem", pocket:"dor_int_rem", barn:"dor_int_rem"};
+function svOf(sel){ return (sel&&sel.sv)||"d"; }
+function salvFac(){ const v=+((typeof JOB!=="undefined"&&JOB&&JOB.settings&&JOB.settings.salvF)||0); return v>0?v:1.6; }
+function salvStyled(it,sel){ const d=SALV_DEF[it.id], k=svOf(sel); if(!d||k===d) return it;
+  const ratio=k==="s"?salvFac():1/salvFac(), head=it.d.split(" - ")[0];
+  return {...it, h:+(it.h*ratio).toFixed(5), d:k==="s"?`${head} - remove, label & save for re-use`:`${head} - remove & discard`}; }
 const TILE_DEF_STY = {til_bs:"sub", til_wall:"med", til_shfl:"mos", flr_tile:"med", til_fire:"med"};
 function tileFac(k){ const S=(typeof JOB!=="undefined"&&JOB&&JOB.settings)||{}; const v=(S.tsty||{})[k]; return +v>0?+v:TILE_STY[k][1]; }
 function tileStyled(it,sel){   // the room's tile style vs the item's usual style - only a different style changes the price
@@ -891,7 +909,7 @@ function roomOpen(r){
    and an item you uncheck yourself stays off. */
 function openWant(r){
   const S=(typeof JOB!=="undefined"&&JOB&&JOB.settings)||{}, DS={...DSTY_DEF,...(S.dsty||{})}, WO={...WOP_DEF,...(S.wop||{})};
-  const W={}, add=(id,q,f,lab)=>{ if(!(q>0)) return; const o=W[id]=W[id]||{q:0,fw:0,labs:new Set()}; o.q+=q; o.fw+=q*(f||1); if(lab) o.labs.add(lab); };
+  const svSave={}, W={}, add=(id,q,f,lab)=>{ if(!(q>0)) return; const o=W[id]=W[id]||{q:0,fw:0,labs:new Set()}; o.q+=q; o.fw+=q*(f||1); if(lab) o.labs.add(lab); };
   const sty={rdoor:[0,0,new Set()],doors:[0,0,new Set()],wdoor:[0,0,new Set()]}, styAdd=(g,n,x)=>{ const f=DS[x]||1; sty[g][0]+=n; sty[g][1]+=n*f; if(f!==1) sty[g][2].add(DOOR_STY[x].toLowerCase()); };
   let newPaint=0, anyNew=false;
   for(const x of (Array.isArray(r.dr)?r.dr:[])){ const n=+x.n||0; if(!(n>0)) continue;
@@ -903,6 +921,7 @@ function openWant(r){
     if(x.co) continue;   // the door itself is priced in the next room
     const wk=x.wk||"ex", fin=x.fin||"none", st=DOOR_STY[x.sty]?x.sty:"flat";
     if(wk==="new"&&DOOR_NEW[t]){ add(DOOR_NEW[t],n); anyNew=true; } else if(wk==="hang"&&DOOR_HANG[t]) add(DOOR_HANG[t],n);
+    else if(wk==="rrh"){ if(DOOR_REM[t]){ add(DOOR_REM[t],n); svSave[DOOR_REM[t]]=true; } if(DOOR_HANG[t]) add(DOOR_HANG[t],n); }
     const inDoors = wk==="new" && FIN_GROUPS.doors.src[DOOR_NEW[t]]!=null;   // new doors painted under "Finish - new doors"
     if(fin==="paint"){ if(inDoors){ newPaint+=n; styAdd("doors",n,st); } else { add("rp_door",n); styAdd("rdoor",n,st); } }
     else if(fin==="stain"){ add("rf_door",n); styAdd("wdoor",n,st); }
@@ -923,14 +942,14 @@ function openWant(r){
     if(sf==="pre"&&!["none"].includes(tr)) add("pnt_mask_pre",n);
   }
   const opf={}; for(const [g,[n,fw,labs]] of Object.entries(sty)) if(n>0&&Math.abs(fw/n-1)>0.001) opf[g]={f:+(fw/n).toFixed(3), lab:[...labs].join(", ")};
-  return {W, opf, opsrc: anyNew ? {doors:newPaint} : null};
+  return {W, opf, opsrc: anyNew ? {doors:newPaint} : null, svSave};
 }
-function applyOpenings(r){ if(!r) return; const {W,opf,opsrc}=openWant(r); r.sel=r.sel||{};
+function applyOpenings(r){ if(!r) return; const {W,opf,opsrc,svSave}=openWant(r); r.sel=r.sel||{};
   for(const [id,sl] of Object.entries(r.sel)){ if(!sl||W[id]) continue;
     if(sl.byOp){ sl.on=false; delete sl.byOp; } delete sl.op; delete sl.opf; delete sl.opn; delete sl.opOff; }
   for(const [id,o] of Object.entries(W)){ if(typeof JOB!=="undefined"&&JOB&&!JOB.items.some(i=>i.id===id)) continue;
     const sl=r.sel[id]=r.sel[id]||{on:false,q:""}; sl.op=r2(o.q); sl.opf=o.q>0?+(o.fw/o.q).toFixed(3):1; sl.opn=[...o.labs].join(", ")+(sl.opf!==1?` ×${sl.opf}`:"");
-    if(!sl.opn) delete sl.opn; if(!sl.on&&!sl.opOff){ sl.on=true; sl.byOp=true; } }
+    if(!sl.opn) delete sl.opn; if(!sl.on&&!sl.opOff){ sl.on=true; sl.byOp=true; if(svSave&&svSave[id]) sl.sv="s"; } }
   if(Object.keys(opf).length) r.opf=opf; else delete r.opf;
   if(opsrc) r.opsrc=opsrc; else delete r.opsrc;
 }
@@ -1101,6 +1120,8 @@ DEFAULT_ITEMS.push(
   /* doors */
   {id:"dor_pocket",g:"DOR",s:"Install",o:["dor_specialty"],d:"Pocket door - frame kit, slab & trim",u:"EA",h:5.00,m:90,allow:[150,450],an:"Pocket door slab",fill:null},
   {id:"dor_barn",g:"DOR",s:"Install",o:["dor_specialty"],d:"Barn door - track hardware & slab",u:"EA",h:2.50,m:0,allow:[300,900],an:"Barn door & hardware",fill:null},
+  {id:"dor_byp_rem",g:"DOR",s:"Remove",o:["dor_reuse"],d:"Bypass closet doors (per opening) - remove & discard",u:"EA",h:0.25,m:0,fill:null},
+  {id:"dor_byp_hang",g:"DOR",s:"Rehang",o:["dor_reuse"],d:"Bypass closet doors (per opening) - rehang, adjust rollers & floor guide",u:"EA",h:0.5,m:0,fill:null},
   {id:"dor_slide",g:"DOR",s:"Install",o:["dor_specialty"],d:"Closet bypass / sliding doors - install",u:"EA",h:1.50,m:0,allow:[150,500],an:"Closet doors",fill:null},
   {id:"dor_attic",g:"DOR",s:"Install",o:["dor_specialty"],d:"Attic access hatch or pull-down ladder",u:"EA",h:3.00,m:0,allow:[150,400],an:"Attic access",fill:null},
   {id:"dor_patio",g:"DOR",s:"Install",o:["dor_patio"],d:"Patio / French door - install with sill pan & flashing",u:"EA",h:6.00,m:80,allow:[1500,4500],an:"Patio / French door",fill:null},
@@ -2828,9 +2849,12 @@ function viewSchedule(){ const set=schedSet(JOB);
       <label class="f" style="width:130px">Hours per day<input type="number" min="1" step="0.5" data-sch="hpd" value="${set.hpd}"></label>
       <span class="row" style="gap:4px"><button type="button" class="btn small ${SCHED_VIEW==="trade"?"primary":""}" data-act="schv" data-v="trade">By trade</button><button type="button" class="btn small ${SCHED_VIEW==="room"?"primary":""}" data-act="schv" data-v="room">By room</button></span>
       <span class="row" style="gap:4px"><button type="button" class="btn small" data-act="schopen" data-v="1">Expand all</button><button type="button" class="btn small" data-act="schopen" data-v="0">Collapse all</button></span>
-      <span style="flex:1"></span><button class="btn primary" type="button" data-act="printest" data-kind="schedule">Print schedule</button><button class="btn" type="button" data-act="dlsched">Download</button></div>
+      <span style="flex:1"></span>${pszSelect()}<button class="btn primary" type="button" data-act="printest" data-kind="schedule">Print schedule</button><button class="btn" type="button" data-act="dlsched">Download</button></div>
     ${scheduleHTML(JOB)}</section>`; }
 /* ---------------- safe printing, save-on-close, pick up where you left off, earlier versions ---------------- */
+// print size: 150% unless you pick another (the page is laid out narrower, then enlarged - same as the print window's Scale box)
+function printZoom(){ const v=+((JOB&&JOB.settings&&JOB.settings.psz)||150); return [100,125,150].includes(v)?v/100:1.5; }
+function pszSelect(){ const z=Math.round(printZoom()*100); return `<label class="row pszsel" style="gap:4px;font-size:12.5px" title="Text size when you print or download. If your print window has a Scale box, leave it at 100% / Default.">Print size<select data-psz="1" style="width:auto;padding:3px 6px;font-size:12.5px">${[100,125,150].map(v=>`<option value="${v}" ${v===z?"selected":""}>${v}%</option>`).join("")}</select></label>`; }
 function reportDocHTML(kind){
   const css=$("#reportcss").textContent;
   const body = kind==="schedule" ? scheduleHTML(JOB,{print:true}) : kind==="contract" ? contractHTML(JOB) : kind==="detail" ? reportHTML(JOB,{detail:SHOW.detail}) : clientReportHTML(JOB);
@@ -2839,7 +2863,7 @@ function reportDocHTML(kind){
 @page{size:letter;margin:0.4in 0.3in}
 body{margin:0;background:#fff}
 .page{max-width:7.9in;margin:0 auto;padding:0.25in 0}
-@media print{.page{padding:0}}
+@media print{.page{padding:0;max-width:${(7.9/printZoom()).toFixed(3)}in;zoom:${printZoom()}}.initials{zoom:${printZoom()}}}
 ${css}${kind==="schedule"?SCHED_CSS:""}</style></head><body><div class="page">${body}</div>${kind!=="detail"&&kind!=="schedule"?initialsFooter():""}</body></html>`;
 }
 function downloadDoc(kind){
@@ -2853,7 +2877,7 @@ function printEstimate(kind){
   let body; try{ body = kind==="schedule" ? scheduleHTML(JOB,{print:true}) : kind==="contract" ? contractHTML(JOB) : kind==="detail" ? reportHTML(JOB,{detail:SHOW.detail}) : clientReportHTML(JOB); }
   catch(e){ toast("Couldn't build the page to print"); return; }
   let pa=document.getElementById("printArea"); if(!pa){ pa=document.createElement("div"); pa.id="printArea"; document.body.appendChild(pa); }
-  pa.innerHTML=`<div class="page">${body}</div>${kind!=="detail"&&kind!=="schedule"?initialsFooter():""}`;
+  pa.innerHTML=`<div class="page" style="zoom:${printZoom()};width:auto;max-width:${(7.9/printZoom()).toFixed(3)}in">${body}</div>${kind!=="detail"&&kind!=="schedule"?initialsFooter().replace('class="initials"',`class="initials" style="zoom:${printZoom()}"`):""}`;
   document.body.classList.add("printdoc");
   const done=()=>{ document.body.classList.remove("printdoc"); window.removeEventListener("afterprint",done); };
   window.addEventListener("afterprint",done);
@@ -3321,10 +3345,51 @@ function taskGroups(t){
     if(!edited&&(l.s==="Demo"||l.s==="Removal")){ add("demo:"+l.g,l.g,"Remove existing",l,x.room,"demo"); continue; }
     add("ln:"+((l.item&&l.item.id)||"")+"|"+l.cdesc+"|"+(l.v||""),l.g,l.cdesc,l,x.room,"line");
   }
-  const rank={demo:0,prep:1,line:2,fin:3,prot:4}, all=order.map(k=>tasks.get(k));
+  const rank={demo:0,prep:1,line:2,fin:2,prot:4}, all=order.map(k=>tasks.get(k));
+  const pbi=new Map((JOB.items||[]).map((it,i)=>[it.id,i]));
+  for(const T of all){ T.fam=(T.kind==="line"||T.kind==="fin")?taskFam(T):""; const it=(T.lines[0]&&T.lines[0].item)||{}; T.pbi=pbi.has(it.like)?pbi.get(it.like)+0.5:pbi.has(it.id)?pbi.get(it.id):1e6; }
+  const fr=T=>T.fam?FAM_ORDER.indexOf(T.fam):-1;
   const codes=CATS.map(c=>c.c).concat(["SUB","CUS"]); for(const T of all) if(!codes.includes(T.cat)&&T.cat!=="~GEN") codes.push(T.cat); codes.push("~GEN");
-  return codes.map(c=>{ const ts=all.filter(T=>T.cat===c).sort((a,b)=>rank[a.kind]-rank[b.kind]); return ts.length?{c,label:c==="~GEN"?"General":catLabel(c),tasks:ts,total:r2(ts.reduce((a,T)=>a+T.total,0))}:null; }).filter(Boolean);
+  return codes.map(c=>{ const ts=all.filter(T=>T.cat===c).sort((a,b)=>rank[a.kind]-rank[b.kind]||fr(a)-fr(b)||(a.kind==="fin")-(b.kind==="fin")||a.pbi-b.pbi); return ts.length?{c,label:c==="~GEN"?"General":catLabel(c),tasks:ts,total:r2(ts.reduce((a,T)=>a+T.total,0))}:null; }).filter(Boolean);
 }
+// families keep related work together on the estimate & contract: all baseboard, all door work, all window trim...
+const FAM_ORDER=["walls","ceil","base","crown","doors","win","cab","wood","stair","other"];
+const FAM_LABEL={walls:"Walls",ceil:"Ceilings",base:"Baseboard",crown:"Crown & chair rail",doors:"Doors & door casing",win:"Windows & window trim",cab:"Cabinets",wood:"Wainscot, paneling & built-ins",stair:"Stairs & railings",other:"Other"};
+const FAM_HEAD_CATS=["FNC","PNT","DOR"];
+function taskFam(T){ const l=T.lines[0]||{}, it=l.item||{}, id=it.like||it.id||"";
+  const pf={base:"base",shoe:"base",crown:"crown",chair:"crown",dcase:"doors",wcase:"win",wcase3:"win",stool:"win",wains:"wood",builtin:"wood",stair:"stair",rail:"stair"};
+  const part=it.fpart||PART_OF[id];
+  if(part==="jamb") return /djamb/.test(id)?"doors":"win";
+  if(part&&pf[part]) return pf[part];
+  const G={rwall:"walls",dry:"walls",patch:"walls",rceil:"ceil",dryc:"ceil",rcab:"cab",doors:"doors",rdoor:"doors",wdoor:"doors"}; if(l.fin&&G[l.fin]) return G[l.fin];
+  const x=String(T.label||"").toLowerCase();
+  if(/window|stool|apron|\bsill|sash|skylight/.test(x)) return "win";
+  if(/door|jamb|bifold|threshold/.test(x)) return "doors";
+  if(/baseboard|\bbase\b|base shoe|quarter round/.test(x)) return "base";
+  if(/crown|chair rail/.test(x)) return "crown";
+  if(/ceiling/.test(x)) return "ceil";
+  if(/cabinet|vanity/.test(x)) return "cab";
+  if(/wainscot|panel|built-in|closet|shelv/.test(x)) return "wood";
+  if(/stair|tread|baluster|newel|handrail|railing/.test(x)) return "stair";
+  if(/\bwalls?\b/.test(x)) return "walls";
+  return "other"; }
+function famHeads(C){ if(!FAM_HEAD_CATS.includes(C.c)) return false; return new Set(C.tasks.map(T=>T.fam).filter(Boolean)).size>=2; }
+// line notes: footnote number + highlight on the line, numbered list at the end
+function noteCtx(job,priv){ const N=job.lnotes||{}, list=[], idx={};
+  return { has:lk=>{ const n=N[lk]; return !!(n&&String(n.t||"").trim()&&(priv||!n.me)); },
+    mark(lk,label,room){ if(!this.has(lk)) return ""; if(!(lk in idx)){ idx[lk]=list.length+1; list.push({lk,label,room,n:N[lk]}); } return `<sup class="fn">${idx[lk]}</sup>`; },
+    section(){ return list.length?`<div class="lnotes"><h3>Notes</h3><ol>${list.map(x=>`<li><b>${esc(x.label)}${x.room?` - ${esc(x.room)}`:""}:</b> ${esc(x.n.t)}${x.n.me?` <i>(just for me - not on the client copy)</i>`:""}</li>`).join("")}</ol></div>`:""; } }; }
+function noteBtn(lk){ const n=(JOB.lnotes||{})[lk], on=!!(n&&String(n.t||"").trim()); return `<button class="lnnote${on?" on":""}" type="button" data-act="lnnote" data-lk="${esc(lk)}" title="${on?"Edit note":"Add a note to this line"}">${on?"📝 Note":"+ Note"}</button>`; }
+function lnNoteOpen(lk){ const t=totals(JOB), f=findLine(t,lk); if(!f) return; const n=(JOB.lnotes||{})[lk]||{};
+  askModal("Note on this line",`<p class="hint"><b>${esc(f.l.cdesc||f.l.desc)}</b> - ${esc(f.x.room.name||"Room")}. The line keeps its price; it gets a footnote number and a highlight, and the note is listed under <b>Notes</b> at the end of the estimate and contract.</p>
+    <label class="f">Note<textarea data-lnn="t" rows="3" placeholder="e.g. May not be needed depending on the casing selected - will confirm before ordering.">${esc(n.t||"")}</textarea></label>
+    <label class="row" style="gap:6px"><input type="checkbox" data-lnn="me" ${n.me?"checked":""}> Just for me - only on my detailed copy, not the client estimate or contract</label>`,
+    `<button class="btn" type="button" data-act="resetcancel">Cancel</button>${n.t?`<button class="btn danger" type="button" data-act="lnnotedel" data-lk="${esc(lk)}">Delete note</button>`:""}<button class="btn primary" type="button" data-act="lnnotesave" data-lk="${esc(lk)}">Save</button>`);
+  setTimeout(()=>{ const a=document.querySelector('#pbModal [data-lnn="t"]'); if(a) a.focus(); },30); }
+function lnNoteSave(lk,del){ const M=document.getElementById("pbModal"); JOB.lnotes=JOB.lnotes||{};
+  const tx=M&&M.querySelector('[data-lnn="t"]'), me=M&&M.querySelector('[data-lnn="me"]');
+  if(del||!tx||!tx.value.trim()) delete JOB.lnotes[lk]; else JOB.lnotes[lk]={t:tx.value.trim(), ...(me&&me.checked?{me:true}:{})};
+  document.getElementById("pbModal")?.remove(); touch(); render(); }
 function taskLabel(T){ const x=taskLabel0(T); return x.charAt(0).toUpperCase()+x.slice(1); }
 function taskLabel0(T){
   const list=T.steps.map((x,i)=>i?x.toLowerCase():x.toLowerCase()).join(", ");
@@ -3346,13 +3411,16 @@ function allowTable(t,title){ const A=allowGroups(t); if(!A.length) return "";
 function clientReportHTML(job,opts={}){
   const t=totals(job);
   const eb=lk=>opts.edit?` <button class="lnedit" type="button" data-act="lnedit" data-lk="${esc(lk)}" title="Edit this room's line">✎</button>`:"";
-  const cats=taskGroups(t);
-  const body=cats.map(C=>{ const rows=C.tasks.map(T=>{
-      const one=T.kind==="line", nc=T.lines.every(l=>l.cnc), sel=taskSel(T,job);
+  const cats=taskGroups(t), NC=noteCtx(job,false);
+  const body=cats.map(C=>{ const heads=famHeads(C); let lastF=null; const rows=C.tasks.map(T=>{
+      const one=T.kind==="line", nc=T.lines.every(l=>l.cnc), sel=taskSel(T,job), lab=taskLabel(T);
+      const fh=heads&&T.fam&&T.fam!==lastF?`<tr class="famrow"><td class="desc" colspan="4">${esc(FAM_LABEL[T.fam]||"")}</td></tr>`:""; if(T.fam) lastF=T.fam;
+      let anyN=false;
       const rooms=[...T.rooms.values()].map(rm=>{ const single=rm.lines.length===1?rm.lines[0]:null;
-        return `<span>${esc(rm.name)}${one&&T.sameU?` - ${qfmt(rm.qty)} ${esc(T.u)}`:""} · ${single&&single.cnc?"no charge":money(rm.crcv)}${single?eb(single.lk):""}</span>`; }).join("");
+        const marks=rm.lines.map(l=>NC.mark(l.lk,lab,rm.name)).join(""); if(marks) anyN=true;
+        return `<span${marks?' class="hasnote"':""}>${esc(rm.name)}${one&&T.sameU?` - ${qfmt(rm.qty)} ${esc(T.u)}`:""} · ${single&&single.cnc?"no charge":money(rm.crcv)}${marks}${single?eb(single.lk):""}${opts.edit?noteBtn((single||rm.lines[0]).lk):""}</span>`; }).join("");
       const ed=T.lines.some(l=>l.ovr);
-      return `<tr class="line${ed?" ced":""}"><td class="desc"><b>${esc(taskLabel(T))}</b>${sel?` <span class="csel">${esc(sel)}</span>`:""}<div class="crooms">${rooms}</div>${T.hi>0?`<div class="callow">Plus material allowance (not included): ${money0(T.lo)} - ${money0(T.hi)}</div>`:""}</td>
+      return `${fh}<tr class="line${ed?" ced":""}"><td class="desc"><b${anyN?' class="hasnote"':""}>${esc(lab)}</b>${sel?` <span class="csel">${esc(sel)}</span>`:""}<div class="crooms">${rooms}</div>${T.hi>0?`<div class="callow">Plus material allowance (not included): ${money0(T.lo)} - ${money0(T.hi)}</div>`:""}</td>
         <td>${one&&T.sameU?`${qfmt(T.qty)} ${esc(T.u)}`:""}</td><td>${one&&T.sameU&&T.qty>0&&!nc?qfmt(r2(T.total/T.qty)):""}</td><td>${nc?"No charge":qfmt(T.total)}</td></tr>`; }).join("");
     return `<tr class="catrow"><td class="desc">${esc(C.label)}</td><td></td><td></td><td>${money(C.total)}</td></tr>${rows}`; }).join("");
   const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
@@ -3366,6 +3434,7 @@ function clientReportHTML(job,opts={}){
     ${allowTable(t,"Material allowances - not included in the total")}
     ${t.rooms.filter(x=>x.room.notes).map(x=>`<div class="rnote"><b>${esc(x.room.name||"Room")}:</b> ${esc(x.room.notes)}</div>`).join("")}
     ${job.job.notes?`<div class="rnote">${esc(job.job.notes)}</div>`:""}
+    ${NC.section()}
   </div>`;
 }
 /* ----- proposed contract ----- */
@@ -3377,10 +3446,13 @@ function payData(){ JOB.job.pay=JOB.job.pay||{on:false,rows:[{d:"Deposit at sign
 function payAmt(v,total){ v=String(v||"").trim(); if(!v) return 0; if(/%$/.test(v)) return r2(total*(parseFloat(v)||0)/100); return r2(parseFloat(v.replace(/[$,]/g,""))||0); }
 function contractScope(t,job){
   const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
-  const cats=taskGroups(t);
+  const cats=taskGroups(t), NC=job.__nc||noteCtx(job,false);
   if((t.site>0||so) && !cats.some(C=>C.c==="~GEN")) cats.push({c:"~GEN",label:"General",tasks:[]});
-  return cats.map(C=>{ const items=C.tasks.map(T=>{ const one=T.kind==="line", nc=T.lines.every(l=>l.cnc), sel=taskSel(T,job);
-      return `<li><b>${esc(taskLabel(T))}</b>${one&&T.sameU?` <span class="cq">(${qfmt(T.qty)} ${esc(T.u)})</span>`:""}${sel?` - ${esc(sel)}`:""}${T.hi>0?` <i>- material by allowance</i>`:""}${nc?` <b>- no charge</b>`:""}<div class="krooms">${[...T.rooms.values()].map(rm=>esc(rm.name)).join(", ")}</div></li>`; });
+  return cats.map(C=>{ const heads=famHeads(C); let lastF=null; const items=C.tasks.map(T=>{ const one=T.kind==="line", nc=T.lines.every(l=>l.cnc), sel=taskSel(T,job), lab=taskLabel(T);
+      const fh=heads&&T.fam&&T.fam!==lastF?`<li class="kfam">${esc(FAM_LABEL[T.fam]||"")}</li>`:""; if(T.fam) lastF=T.fam;
+      const rms=[...T.rooms.values()].map(rm=>{ const mk=rm.lines.map(l=>NC.mark(l.lk,lab,rm.name)).join(""); return mk?`<span class="hasnote">${esc(rm.name)}${mk}</span>`:esc(rm.name); });
+      const anyN=rms.some(x=>x.includes('class="hasnote"'));
+      return `${fh}<li><b${anyN?' class="hasnote"':""}>${esc(lab)}</b>${one&&T.sameU?` <span class="cq">(${qfmt(T.qty)} ${esc(T.u)})</span>`:""}${sel?` - ${esc(sel)}`:""}${T.hi>0?` <i>- material by allowance</i>`:""}${nc?` <b>- no charge</b>`:""}<div class="krooms">${rms.join(", ")}</div></li>`; });
     if(C.c==="~GEN"&&(t.site>0||so)) items.push(`<li><b>${esc(siteD)}</b>${so&&so.nc?" <b>- no charge</b>":""}</li>`);
     return `<div class="kcat"><h3>${esc(C.label)}</h3><ul>${items.join("")}</ul></div>`; }).join("");
 }
@@ -3391,9 +3463,10 @@ function contractHTML(job){
   const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
   const excl=exclText().split(/\n+/).map(x=>x.trim()).filter(Boolean);
   const fsHas=Object.values(job.fs||{}).some(e=>e&&(e.color||e.product||e.sheen));
+  const NC=noteCtx(job,false); job.__nc=NC; let scope; try{ scope=contractScope(t,job); } finally { delete job.__nc; }
   return `<div class="rp contract">${docHead(job,"PROPOSED CONTRACT","Exhibit A - Scope of Work &amp; Contract Price")}${dealBanner(t)}
     <h2 class="kh">Scope of work</h2>
-    ${contractScope(t,job)||`<p>No work listed yet.</p>`}
+    ${scope||`<p>No work listed yet.</p>`}
     <div class="kprice"><span>Contract price</span><b>${money(t.rcv)}</b>
       ${t.disc&&t.disc.total?`<div class="ksave">${esc(t.disc.note||"Special pricing")}: ${money(t.disc.total)} savings already included</div>`:""}
       <small>Includes all labor, materials, subcontractors, setup and cleanup listed above.${allowLines.length?` <strong>Does not include</strong> the material allowances below.`:""}</small></div>
@@ -3402,6 +3475,7 @@ function contractHTML(job){
     ${excl.length?`<h2 class="kh">Not included</h2><ul class="kexcl">${excl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
     ${fsHas?finishScheduleReport(job,t):""}
     ${job.job.notes?`<div class="rnote">${esc(job.job.notes)}</div>`:""}
+    ${NC.section()}
   </div>`;
 }
 function viewContract(){
@@ -3413,7 +3487,7 @@ function viewContract(){
   return `<section class="card"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
       <div style="flex:1;min-width:280px"><h2 style="margin:0">Proposed Contract <small class="hint">· Exhibit A - scope of work &amp; one contract price</small></h2>
       <p class="hint">Built from the estimate: the scope room by room, then one price with every round-up, setup line, edit and special pricing already in it. Print it and attach it to your contract. The boxes on this page (above the sheet) aren't printed.</p></div>
-      <div class="row" style="gap:6px"><button class="btn primary" type="button" data-act="printcontract">Print contract</button><button class="btn" type="button" data-act="dlcontract">Download</button></div></div></section>
+      <div class="row" style="gap:6px">${pszSelect()}<button class="btn primary" type="button" data-act="printcontract">Print contract</button><button class="btn" type="button" data-act="dlcontract">Download</button></div></div></section>
     ${byKey.size?`<section class="card warncard"><h2>⚠ ${plural(byKey.size,"item")} not selected yet</h2><p class="hint">These show on the contract with their historic range and the change-order disclosure - they're not in the contract price. Type the final price per unit to make it a firm number (it's also saved on the Finish schedule, and the range disappears).</p>
       <div class="tablewrap"><table class="pb"><thead><tr><th class="l">Item</th><th class="l">Where</th><th>Qty</th><th>Historic range</th><th>Final price per unit</th></tr></thead><tbody>
       ${[...byKey].map(([k,o])=>`<tr><td>${esc(o.l.fam.label)}${o.l.fam.sel?` <span class="tag sep">${esc(o.l.fam.sel)}</span>`:""}</td><td>${esc([...new Set(o.rooms)].join(", "))}</td><td class="r num">${qfmt(o.qty)} ${esc(o.l.u)}</td><td class="r num">${money(o.l.allow.plo)} - ${money(o.l.allow.phi)}/${esc(o.l.u)}</td>
@@ -3779,6 +3853,7 @@ function roomLines(r,job,ctx){
     if(it.trig) continue;   // priced step by step under Finishes
     if(os.opf&&os.opf!==1&&!(+sel.q>0)&&os.opn) it={...it, h:+(it.h*os.opf).toFixed(5), d:`${it.d} (${os.opn})`};   // window type / door style from the room's openings
     if(sel.ts) it=tileStyled(it,sel);   // tile style (subway, mosaic, large format...)
+    if(SALV_DEF[it.id]) it=salvStyled(it,sel);   // removal: discard or save for re-use
     if(sel.cx) it=applyCx(it,sel.cx);   // customized for this room only
     if(sel.pr) it={...it,_pr:sel.pr};
     const sp=splitAccents(sel,q0), af=!(+sel.q>0);
@@ -3915,6 +3990,45 @@ function jobProblem(j){
   try{ const t=totals(j); if(!isFinite(t.rcv)) return "the total isn't a number"; }catch(e){ return "the estimate can't be totaled"; }
   return "";
 }
+/* ---------------- version history: a snapshot every 15 minutes + the start of each day, kept for the last 2 days each job was worked on (this device) ---------------- */
+const HIST_EVERY=15*60000, HIST_DAYS=2;
+let HDB=null;
+function histDB(){ if(HDB) return HDB; HDB=new Promise(res=>{ try{ const q=indexedDB.open("delmar-history",1); q.onupgradeneeded=()=>q.result.createObjectStore("jobs"); q.onsuccess=()=>res(q.result); q.onerror=()=>res(null); }catch(e){ res(null); } }); return HDB; }
+async function histGet(id){ const db=await histDB(); if(!db) return null; return new Promise(res=>{ try{ const q=db.transaction("jobs").objectStore("jobs").get(id); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }catch(e){ res(null); } }); }
+async function histPut(id,v){ const db=await histDB(); if(!db) return; return new Promise(res=>{ try{ const tx=db.transaction("jobs","readwrite"); const st=tx.objectStore("jobs"); if(v) st.put(v,id); else st.delete(id); tx.oncomplete=()=>res(); tx.onerror=()=>res(); }catch(e){ res(); } }); }
+const dayKey=t=>{ const d=new Date(t); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+let HIST_Q=Promise.resolve();
+function histTick(prev,snap){ HIST_Q=HIST_Q.then(async()=>{ try{
+  const now=Date.now(), dk=dayKey(now), H=(await histGet(snap.id))||{days:{}}; H.days=H.days||{};
+  let D=H.days[dk], ch=false;
+  if(!D){ D=H.days[dk]=[]; if(prev&&prev.updated!==snap.updated){ D.push({t:now,kind:"start",job:clone(prev),tot:histTot(prev)}); ch=true; } }
+  const last=D[D.length-1];
+  if(!last||last.kind==="start"&&!D.some(x=>x.kind==="q")||now-last.t>=HIST_EVERY){ if(!last||last.job.updated!==snap.updated){ D.push({t:now,kind:"q",job:clone(snap),tot:histTot(snap)}); ch=true; } }
+  if(!ch) return;
+  const keep=Object.keys(H.days).sort().slice(-HIST_DAYS); for(const k of Object.keys(H.days)) if(!keep.includes(k)) delete H.days[k];
+  await histPut(snap.id,H);
+}catch(e){} }); return HIST_Q; }
+async function histAsk(id){
+  const H=await histGet(id); const m=JOBS.find(x=>x.id===id);
+  const days=H&&H.days?Object.keys(H.days).sort().reverse():[];
+  const tm=t=>new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+  const dl=k=>{ const d=new Date(k+"T12:00:00"); return k===dayKey(Date.now())?"Today":k===dayKey(Date.now()-864e5)?"Yesterday":d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}); };
+  const rows=days.map(k=>`<div class="hday"><b>${dl(k)}</b><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px">${H.days[k].map((x,i)=>`<button class="btn small${x.kind==="start"?" primary":""}" type="button" data-act="histgo" data-id="${esc(id)}" data-k="${k}" data-i="${i}" >${x.kind==="start"?`Start of day (${tm(x.t)})`:x.kind==="pre"?`Before restore ${tm(x.t)}`:tm(x.t)}${x.tot!=null?` <span class="hint" style="font-size:11px">${money0(x.tot)}</span>`:""}</button>`).join("")}</div></div>`).join("");
+  askModal("Version history",`<p>Snapshots of <b>${esc(m?m.name:"this estimate")}</b> - every 15 minutes while you work, plus how it looked at the <b>start of each day</b>. The last ${HIST_DAYS} days you worked on it are kept, on this device, until you delete the job. Each button shows that version's total.</p>
+    ${rows||`<p class="hint">No snapshots yet - they start saving as you work on this estimate.</p>`}
+    <p class="hint" style="margin-top:8px">Restoring saves what you have now as "Before restore", so you can always switch back.</p>`,
+    `<button class="btn" type="button" data-act="resetcancel">Close</button>`);
+}
+function histTot(j){ try{ return r2(totals(migrateCopy(j)).rcv); }catch(e){ return null; } }
+function migrateCopy(j){ try{ const c=clone(j); migrate(c); return c; }catch(e){ return j; } }
+async function histGo(id,k,i){
+  const H=await histGet(id); const x=H&&H.days&&H.days[k]&&H.days[k][+i]; if(!x) return;
+  document.getElementById("pbModal")?.remove();
+  if(JOB&&JOB.id===id){ flushSave(); }
+  const l=lsGet()||{jobs:{}}; const cur=(JOB&&JOB.id===id)?clone(JOB):(l.jobs&&l.jobs[id]);
+  if(cur){ const dk=dayKey(Date.now()); H.days[dk]=H.days[dk]||[]; H.days[dk].push({t:Date.now(),kind:"pre",job:cur,tot:histTot(cur)}); await histPut(id,H); }
+  const j=clone(x.job); j.updated=Date.now(); migrate(j); JOB=j; FRESH=false; ROOM_IX=0; await persist(); render();
+  toast(`Restored the version from ${new Date(x.t).toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit"})}`); }
 const BAK_EVERY=10*60000;   // keep earlier versions of each job, at least 10 minutes apart (on this device)
 let lastProblem="";
 function flushSave(){ if(saveTimer){ clearTimeout(saveTimer); saveTimer=null; persist(); } }
@@ -3931,6 +4045,7 @@ async function persist(){
   const local=lsGet()||{jobs:{}}; local.jobs=local.jobs||{};
   const prev=local.jobs[snap.id]; local.bak=local.bak||{};
   const list=local.bak[snap.id]||[];
+  histTick(prev,snap);
   if(prev && prev.updated!==snap.updated && (!list[0] || Date.now()-(list[0].t||0)>=BAK_EVERY)){ list.unshift({t:Date.now(),at:prev.updated,job:prev}); local.bak[snap.id]=list.slice(0,2); }
   local.jobs[snap.id]=snap; local.current=snap.id; if(DEFS) local.defs=DEFS;
   if(!lsSet(local)){ local.bak={}; if(!lsSet(local)){ setSaveState("⚠ This device's storage is full - delete old jobs"); } }
@@ -3947,7 +4062,7 @@ async function loadJob(id){
   if(!j){const l=lsGet(); j=l&&l.jobs&&l.jobs[id]?l.jobs[id]:null;}
   if(j){migrate(j); syncCustoms(j); JOB=j; FRESH=false; ROOM_IX=0; render(); setSaveState("Opened"); const l=lsGet()||{jobs:{}}; l.current=id; lsSet(l);}
 }
-async function deleteJob(id){
+async function deleteJob(id){ histPut(id,null);
   JOBS=JOBS.filter(x=>x.id!==id);
   const l=lsGet()||{jobs:{}}; if(l.jobs) delete l.jobs[id]; if(l.bak) delete l.bak[id]; if(l.current===id) delete l.current; lsSet(l);
   if(DB&&UID){try{await DB.collection("data/users/"+UID).doc(id).delete();}catch(e){}}
@@ -3993,6 +4108,7 @@ const TUT=[
   <ul><li><b>Check</b> an item to include it. A grey number in the quantity box is the <b>automatic</b> quantity from the room - type your own to replace it.</li>
   <li><b>Difficulty</b> on every line: Standard, Complicated or Custom (slowest). The room difficulty sets the starting point.</li>
   <li><b>✎</b> customizes a line's wording, hours or price for just this room. Material not picked yet? Tick <b>Price range</b> there: labor stays in the price and the material shows as a low-high range, out of the total (you choose whether the range already includes your markup). Paint has the same choice in its product list.</li>
+  <li>Removal lines have <b>Discard</b> (the default) or <b>Save for re-use</b> right under the item name - saving takes longer and works with any difficulty. Doors also have a <b>Remove, store &amp; rehang</b> choice that checks both lines for you.</li>
   <li>Tile lines have a <b>style</b> under Difficulty - subway, mosaic, small, medium, large format or pattern - each with its own install time and extras.</li>
   <li>Lines marked <b>from doors &amp; windows</b> were checked by your openings - uncheck one and it stays off.</li></ul>`},
  {g:"The basics", id:"t_auto", t:"6. Painting & finishing", img:"paint", body:`
@@ -4011,7 +4127,9 @@ const TUT=[
   <ul><li><b>View client estimate</b> to see exactly what the client gets - no hours, rates or markup.</li>
   <li><b>Print</b> or <b>download</b> the client copy or a detailed copy for yourself.</li>
   <li><b>✎</b> on any line changes its wording, quantity or price on the client copy only.</li>
-  <li><b>Special pricing</b> adds a labor or material discount that shows clearly near the top of the client copy.</li></ul>`},
+  <li><b>Special pricing</b> adds a labor or material discount that shows clearly near the top of the client copy.</li>
+  <li>Made a mess and not sure where? <b>Jobs → Version history</b> keeps a snapshot every 15 minutes plus the <b>start of each day</b> for the last 2 days you worked on each estimate - restore any of them (what you have now is kept too).</li>
+  <li><b>+ Note</b> on any line adds a note: the line gets a footnote number and a yellow highlight, and the note is listed under <b>Notes</b> at the end of the estimate and contract. Tick "just for me" to keep it off the client copy.</li></ul>`},
  {g:"The basics", id:"t_con", t:"10. Contract", img:"contract", body:`
   <p>Tab <b>8 · Contract</b> turns the estimate into a proposed contract, organized by task with the rooms listed under each - plus what's not included, the payment schedule and signatures. Allowances can be finalized here once the client picks their materials.</p>
   <p>Tab <b>9 · Schedule</b> lists the projected hours - no prices - by trade (in a rough order of work) or by room, with subtotals and totals. Enter your crew size and hours per day to see working days, then print it for the crew.</p>`},
@@ -4240,7 +4358,7 @@ function itemRow(r,it,dims,t,ix){
   const s=r.sel[it.id]||{on:false,q:""};
   const d=lineDiff(r,s);
   const pit = it.ia ? insItem(it,s,JOB.settings) : it;
-  const pal = !it.ia && (s.cx||s.ts) ? applyCx(tileStyled(it,s),s.cx) : pit;   // this room's version (price range, tile style)
+  const pal = !it.ia && (s.cx||s.ts||SALV_DEF[it.id]) ? applyCx(salvStyled(tileStyled(it,s),s),s.cx) : pit;   // this room's version (price range, tile style)
   const p=unitParts(pit,JOB.settings,d);
   const lines=t.rooms[ix].lines.filter(l=>l.item.id===it.id||l.parent===it.id), line=lines.find(l=>l.item.id===it.id);
   const sumH=r2(lines.reduce((a,l)=>a+(l.hrs||0),0)), sumT=r2(lines.reduce((a,l)=>a+l.rcv,0));
@@ -4271,7 +4389,7 @@ function itemRow(r,it,dims,t,ix){
     <td class="t num" data-tot="${it.id}">${s.on&&gt?money(gt):""}</td></tr>`; }
   return `<tr class="${s.on?"on":""}">
     <td class="cb"><input type="checkbox" id="cb_${r.id}_${it.id}" data-item="${it.id}" ${s.on?"checked":""} aria-label="${esc(it.d)}"></td>
-    <td class="d"><label for="cb_${r.id}_${it.id}">${esc(s.cx&&ovSet(s.cx.d)?s.cx.d:it.d)}</label>${it.ia?"":cxBtn("i",it.id,"")}${cxTag(s.cx,it)}${itemNote(it)?`<small>${esc(itemNote(it))}</small>`:""}${insTxt}${allowTxt}${fixTxt}${netTxt}${ov}${s.on&&TEX_ITEMS[it.id]?texSelect(it.id,s.tx):""}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products <span class="tipi">ⓘ</span></small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
+    <td class="d"><label for="cb_${r.id}_${it.id}">${esc(s.cx&&ovSet(s.cx.d)?s.cx.d:it.d)}</label>${it.ia?"":cxBtn("i",it.id,"")}${cxTag(s.cx,it)}${itemNote(it)?`<small>${esc(itemNote(it))}</small>`:""}${insTxt}${allowTxt}${fixTxt}${netTxt}${ov}${SALV_DEF[it.id]?`<div class="salv" role="radiogroup" aria-label="Discard or save for re-use"><label><input type="radio" name="sv_${r.id}_${it.id}" data-salv="${it.id}" value="d" ${svOf(s)==="d"?"checked":""}> Discard</label><label><input type="radio" name="sv_${r.id}_${it.id}" data-salv="${it.id}" value="s" ${svOf(s)==="s"?"checked":""}> Save for re-use <span class="hint">(label &amp; store - ×${salvFac()} time)</span></label></div>`:""}${s.on&&TEX_ITEMS[it.id]?texSelect(it.id,s.tx):""}${s.on&&usesRecipe(it)&&primerSlot(it.id)?primerSelect(primerSlot(it.id),s.pr,`data-prsel="${it.id}" aria-label="Primer or undercoat"`):""}${usesRecipe(it)?`<small class="hint rxnote" title="${esc(recipeParts(it,JOB.settings).map(c=>`${MATS[c.k][0]}: ${+(c.use).toFixed(4)} per ${it.u}`).join("\n"))}">price built from store products <span class="tipi">ⓘ</span></small>`:RECIPES[it.id]&&it.rx===false?`<small class="hint">your own material price · <button class="btn small" type="button" data-act="rxreset" data-id="${it.id}">use store-product price</button></small>`:""}${isDesigner(it)?varietyHTML(`v_${r.id}_${it.id}`,`data-vsel="${it.id}"`,`data-vname="${it.id}"`,s,"",{kind:"i",key:it.id,paint:it.g==="PNT",u:it.u}):""}${isAuto?`<small data-autonote="${it.id}">${autoNote}</small>`:""}${s.on&&APP_PLM[it.id]&&!(r.sel[APP_PLM[it.id]]&&r.sel[APP_PLM[it.id]].on)?`<div class="unconf" style="margin-top:4px">Water / gas hookup is a plumbing line. <button class="btn small" type="button" data-act="addhook" data-item="${APP_PLM[it.id]}">Add plumbing hookup</button></div>`:""}</td>
     <td class="q"><div class="qwrap"><input type="number" step="any" min="0" id="q_${r.id}_${it.id}" data-qty="${it.id}"${r.cpy&&r.cpy[it.id]?' class="cpyq" title="Copied from another room - check this quantity"':""} value="${esc(isAuto&&s.auto?"":s.q)}" placeholder="${isAuto?"auto":it.ia&&insAuto(it,r)>0?Math.round(insAuto(it,r))+" auto":(ifl||fromOp)&&fv>0?Math.round(fv)+" auto":""}" aria-label="Quantity">${fillBtn}</div></td>
     <td class="u">${unitCell(it.u)}</td>
     <td class="df">${diffSelect(`df_${r.id}_${it.id}`, d, `data-diff="${it.id}" aria-label="Difficulty"`)}${TILE_DEF_STY[it.id]?`<select class="tsty" data-tsty="${it.id}" aria-label="Tile style" title="Tile style - changes install time (and mortar, clips & grout)">${Object.entries(TILE_STY).map(([k,v])=>`<option value="${k}" ${(s.ts||TILE_DEF_STY[it.id])===k?"selected":""}>${esc(v[0].replace(/ \(.*$/,"").replace(/^(Small|Medium)$/,"$1 tile"))}</option>`).join("")}</select>`:""}</td>
@@ -4323,6 +4441,7 @@ function inScope(it,sc){
 }
 function itemVisible(it,r,sc){ if(it.fin||it.prot) return false; if(it.tk) return testOn(it.tk);
   if(it.id==="pnt_lead" && testOn("lead")) return true; const sl=r.sel[it.id]; if(sl&&sl.on) return true;
+  if(it.g==="DOR"&&(it.s==="Remove"||it.s==="Rehang")&&(r.dr||[]).some(x=>+x.n>0&&!x.co)) return true;   // door removal & rehang show in any room with doors
   if(it.cst&&it.like){ const L=JOB.items.find(i=>i.id===it.like); return L?itemVisible(L,r,sc):true; } if(it.cst) return true; if(SHOW.all||scopeEmpty()) return true; return inScope(it,sc); }
 function viewScope(){
   const all=JOB.scopeAll||{};
@@ -4635,7 +4754,9 @@ function reportHTML(job, opts={}){
   const cols = hasTax ? 10 : 9;
   const head = `<thead><tr><th class="l">Description</th><th>Qty</th><th class="hr">Hours</th><th>Unit price</th><th>Labor</th><th>Material</th><th>Subs /<br>other</th>${hasTax?"<th>Tax</th>":""}<th>O&amp;P<br><span style="font-weight:normal;text-transform:none">(excl. our labor)</span></th><th>Total</th></tr></thead>`;
   const colg = `<colgroup><col><col style="width:10%"><col style="width:6%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8%">${hasTax?'<col style="width:6%">':""}<col style="width:8%"><col style="width:10%"></colgroup>`;
+  const NC=noteCtx(job,true);
   const lineRow = l => {
+    const nmk = l.lk ? NC.mark(l.lk,l.cdesc||l.desc,(l.__room||"")) : "";
     const tag = l.d && l.d!=="std" ? `<span class="tag">${diffLabel(l.d)} ×${dfac(s,l.d)}</span>` : "";
     const det = opts.detail && !l.custom && !l.sub ? `<div class="detail">Production ${pfmt(l.prod)} ${esc(l.u)}/hr${l.d!=="std"?` (${diffLabel(l.d).toLowerCase()})`:""} · labor ${money(tradeRate(l.item,s))}/hr = ${money(l.lab)}/${esc(l.u)} · material ${money(+l.item.m)}${l.item.nw?"":` + ${s.waste}% waste`} = ${money(l.mat)}/${esc(l.u)}</div>`
       : opts.detail && l.sub ? `<div class="detail">Subcontractor price ${money(l.base)}; O&P ${l.subPct}% = ${money(l.opSub)}</div>` : "";
@@ -4648,10 +4769,10 @@ function reportHTML(job, opts={}){
     const edt = opts.edit ? ` <button class="lnedit" type="button" data-act="lnedit" data-lk="${esc(l.lk||"")}" title="Edit this line on the client estimate & contract">✎</button>` : "";
     const ov = l.ovr ? `<div class="edited">✎ Client copy: ${l.cnc?"<b>No charge</b>":`${esc(l.cdesc!==l.desc?"“"+l.cdesc+"” · ":"")}${qfmt(l.cq)} ${esc(l.u)} × ${money(l.cunit)} = <b>${money(l.crcv)}</b>`} <span>(was ${money(l.rcv)})</span>${l.stale?` <b class="oldtxt">· room changed since you edited this - check it</b>`:""}</div>` : "";
     const nm = l.nomk ? `<span class="tag">at cost - no markup</span>` : "";
-    return `<tr class="line"><td class="desc">${esc(l.desc)}${edt}${tag}${nm}${vtag}${det}${autoTxt}${alw}${ov}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${l.hrs?hfmt(l.hrs):"-"}</td><td>${qfmt(l.unit)}</td>${lm}${hasTax?`<td>${qfmt(l.tax)}</td>`:""}<td>${qfmt(l.op)}</td><td>${qfmt(l.rcv)}</td></tr>`;
+    return `<tr class="line"><td class="desc"><span${nmk?' class="hasnote"':""}>${esc(l.desc)}${nmk}</span>${edt}${opts.edit&&l.lk?noteBtn(l.lk):""}${tag}${nm}${vtag}${det}${autoTxt}${alw}${ov}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${l.hrs?hfmt(l.hrs):"-"}</td><td>${qfmt(l.unit)}</td>${lm}${hasTax?`<td>${qfmt(l.tax)}</td>`:""}<td>${qfmt(l.op)}</td><td>${qfmt(l.rcv)}</td></tr>`;
   };
   const rooms=t.rooms.filter(x=>x.lines.length).map(x=>{
-    const r=x.room, d=roomDims(r);
+    const r=x.room, d=roomDims(r); for(const l of x.lines) l.__room=r.name||"Room";
     const groups=groupLines(x.lines).map(G=>{
       const subRows=G.subs.map(S=>{ const st=sumLines(S.lines);
         return `${S.s?`<tr class="subrow"><td class="desc">${esc(S.s)}</td><td></td><td>${st.hrs+st.plmHrs?hfmt(st.hrs+st.plmHrs):""}</td><td colspan="${cols-4}"></td><td>${qfmt(st.rcv)}</td></tr>`:""}${S.lines.map(lineRow).join("")}`; }).join("");
@@ -4733,6 +4854,7 @@ function reportHTML(job, opts={}){
       </tbody></table></div>
       ${subRecapReport(job,t)}
       ${finishScheduleReport(job,t)}
+      ${NC.section()}
       <div class="sign"><div>${esc(c.name)} - ${esc(c.estimator)}</div><div>${ins?"Insured / adjuster acknowledgment":"Client acceptance"}</div></div>
       <div class="foot">Quantities based on field measurement. Hours are estimates. Hidden conditions found after work begins (damaged subfloor, framing, etc.) will be priced as a change order${ins?" / supplement":""}.</div>
     </div></div>`;
@@ -4746,7 +4868,7 @@ function viewReport(){
         <label class="row" for="plmMinOn" style="gap:6px;font-size:13px"><input id="plmMinOn" type="checkbox" ${JOB.settings.plmMinOn!==false?"checked":""}> Apply subcontractor minimum charges</label>
         <label class="row" for="haulMinOn" style="gap:6px;font-size:13px"><input id="haulMinOn" type="checkbox" ${JOB.settings.haulMinOn!==false?"checked":""}> Apply haul-off minimum (${+JOB.settings.haulMinHrs} hrs + ${money(JOB.settings.haulMinFee)} dump fee)</label>
         <button class="btn ${SHOW.client?"":"primary"}" type="button" data-act="viewclient">${SHOW.client?"← Back to full estimate":"View client estimate"}</button>
-        <button class="btn primary" type="button" data-act="printest" data-kind="client">Print client estimate</button>
+        ${pszSelect()}<button class="btn primary" type="button" data-act="printest" data-kind="client">Print client estimate</button>
         <button class="btn" type="button" data-act="download" data-kind="client">Download client estimate</button>
         <button class="btn" type="button" data-act="printest" data-kind="detail">Print detailed copy</button>
         <button class="btn" type="button" data-act="download" data-kind="detail">Download detailed copy</button>
@@ -4872,6 +4994,8 @@ function viewPrices(){
     <div class="grid g4" style="margin-top:6px">${Object.entries(DOOR_STY).map(([k,l])=>{ const v=(s.dsty||{})[k]??DSTY_DEF[k]; return `<label class="f">Door: ${esc(l)}<input type="number" step="0.05" min="0.1" data-fac="dsty:${k}" value="${v}"${+v!==DSTY_DEF[k]?' class="chg"':""}></label>`; }).join("")}</div>
     <h3 style="margin:14px 0 2px;font-size:14px">Tile styles <small class="hint" style="font-weight:400">· install time vs a standard 12×12 tile (1 = base). Each tile line keeps its usual style's price - backsplash = subway, shower floor = mosaic, others = medium - so only a different style changes it.</small></h3>
     <div class="grid g4" style="margin-top:4px">${Object.entries(TILE_STY).map(([k,v])=>{ const x=(s.tsty||{})[k]??v[1]; return `<label class="f">${esc(v[0])}<input type="number" step="0.05" min="0.1" data-fac="tsty:${k}" value="${x}"${+x!==v[1]?' class="chg"':""}></label>`; }).join("")}</div>
+    <h3 style="margin:14px 0 2px;font-size:14px">Removal: salvage vs discard <small class="hint" style="font-weight:400">· salvaging (remove carefully, label &amp; store for reuse) takes this many times as long as removing &amp; discarding</small></h3>
+    <div class="grid g4" style="margin-top:4px"><label class="f">Salvage time ×<input type="number" step="0.05" min="1" data-salvf="1" value="${salvFac()}"${salvFac()!==1.6?' class="chg"':""}></label></div>
     <p class="hint" style="margin-top:4px">Extras added for you: large format uses large-tile mortar instead of thinset plus leveling clips &amp; wedges (about $0.75/SF more), mosaic and small tile use more grout, and patterns add 10% more tile for cuts.</p>
     <div class="grid g4" style="margin-top:8px">${Object.entries(WIN_OP).map(([k,l])=>{ const v=(s.wop||{})[k]??WOP_DEF[k]; return `<label class="f">Window: ${esc(l)} <small class="hint">(${WOP_SASH[k]} sash${WOP_SASH[k]>1?"es":""})</small><input type="number" step="0.05" min="0.1" data-fac="wop:${k}" value="${v}"${+v!==WOP_DEF[k]?' class="chg"':""}></label>`; }).join("")}</div>
   </section>
@@ -4883,7 +5007,7 @@ function viewMatPricing(){ return `${pricebookBar("mat")}${matCatalogCard()}`; }
 function viewJobs(){
   const list=JOBS.slice().sort((a,b)=>b.updated-a.updated).map(m=>`<div class="jobrow" aria-current="${m.id===JOB.id}">
     <div><b>${esc(m.name)}</b><div class="hint">Last edited ${new Date(m.updated).toLocaleString()}</div></div>
-    <div class="row">${((lsGet()||{}).bak||{})[m.id]?.length?`<button class="btn small" type="button" data-act="restoreask" data-id="${m.id}">Restore an earlier version</button>`:""}<button class="btn small" type="button" data-act="open" data-id="${m.id}">Open</button>
+    <div class="row"><button class="btn small" type="button" data-act="histask" data-id="${m.id}" title="Snapshots every 15 minutes and the start of each day">Version history</button>${((lsGet()||{}).bak||{})[m.id]?.length?`<button class="btn small" type="button" data-act="restoreask" data-id="${m.id}">Last saves</button>`:""}<button class="btn small" type="button" data-act="open" data-id="${m.id}">Open</button>
     <button class="btn small danger" type="button" data-act="deljob" data-id="${m.id}">Delete</button></div></div>`).join("");
   return `<section class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Your estimates</h2>
       <button class="btn primary" type="button" data-act="newjob">Start a new estimate</button></div>
@@ -4951,6 +5075,9 @@ document.addEventListener("click", async e=>{
   else if(a==="setdelgo"){ putSets(getSets().filter(x=>x.id!==b.dataset.id)); document.getElementById("pbModal")?.remove(); render(); toast("Set deleted"); }
   else if(a==="viewclient"){ SHOW.client=!SHOW.client; render(); window.scrollTo(0,0); }
   else if(a==="lnsave"){ lnEditSave(b.dataset.lk); }
+  else if(a==="lnnote"){ lnNoteOpen(b.dataset.lk); }
+  else if(a==="lnnotesave"){ lnNoteSave(b.dataset.lk,false); }
+  else if(a==="lnnotedel"){ lnNoteSave(b.dataset.lk,true); }
   else if(a==="lnreset"){ lnEditReset(b.dataset.lk); }
   else if(a==="exclsave"){ exclDefault(); }
   else if(a==="payadd"){ const P=payData(); P.rows.push({d:"Payment",v:""}); touch(); render(); }
@@ -4958,6 +5085,8 @@ document.addEventListener("click", async e=>{
   else if(a==="resumego"){ document.getElementById("pbModal")?.remove(); await loadJob(b.dataset.id); }
   else if(a==="resumenew"){ document.getElementById("pbModal")?.remove(); const lc=lsGet(); if(lc){ delete lc.current; lsSet(lc); } }
   else if(a==="restoreask"){ restoreAsk(b.dataset.id); }
+  else if(a==="histask"){ histAsk(b.dataset.id); }
+  else if(a==="histgo"){ histGo(b.dataset.id,b.dataset.k,b.dataset.i); }
   else if(a==="restorego"){ restoreGo(b.dataset.id,b.dataset.i); }
   else if(a==="rxreset"){ const it=JOB.items.find(i=>i.id===b.dataset.id); if(it){ delete it.rx; syncRecipePrices(JOB); touch(); render(); toast("Material price follows the store products again"); } }
   else if(a==="addacc"){ const h=accHost(b.dataset.acc); h.a.push({n:"",q:""}); touch(); render(); }
@@ -5092,6 +5221,8 @@ document.addEventListener("change", e=>{
   if(el.dataset.fdiff||el.dataset.pdiff){ const r=JOB.rooms[ROOM_IX], k=el.dataset.fdiff?"fin":"prot", id=el.dataset.fdiff||el.dataset.pdiff; r[k]=r[k]||{};
     const c=r[k][el.dataset.g]=r[k][el.dataset.g]||{}; c.st=c.st||{}; const st=c.st[id]=c.st[id]||{};
     if(el.value===(r.diff||"std")) delete st.d; else st.d=el.value; touch(); render(); return; }
+  if(el.dataset.salv){ const r=JOB.rooms[ROOM_IX]; const id=el.dataset.salv; const cur=r.sel[id]||{on:false,q:""};
+    r.sel[id]={...cur, sv: el.value==="s" ? "s" : undefined}; if(r.sel[id].sv===undefined) delete r.sel[id].sv; touch(); render(); return; }
   if(el.dataset.tsty){ const r=JOB.rooms[ROOM_IX]; const id=el.dataset.tsty; const cur=r.sel[id]||{on:false,q:""};
     r.sel[id]={...cur, ts: el.value===TILE_DEF_STY[id] ? undefined : el.value}; if(r.sel[id].ts===undefined) delete r.sel[id].ts; touch(); render(); return; }
   if(el.dataset.diff){ const r=JOB.rooms[ROOM_IX]; const id=el.dataset.diff; const cur=r.sel[id]||{on:false,q:""};
@@ -5114,6 +5245,8 @@ document.addEventListener("change", e=>{
     else if(k==="val"){ CAL.vals[+i]=el.value; }
     else if(k==="ex"){ CAL.ex[+i]=el.checked; }
     setTimeout(()=>{ const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.cal; render(); if(f){ const n=document.querySelector(`[data-cal="${f}"]`); if(n) n.focus(); } },0); return; }
+  if(el.dataset.psz){ JOB.settings.psz=+el.value; touch(); toast(`Print size ${el.value}%`); return; }
+  if(el.dataset.salvf){ const v=+el.value; if(v>0&&Math.abs(v-1.6)>1e-9) JOB.settings.salvF=v; else delete JOB.settings.salvF; touch(); render(); return; }
   if(el.dataset.fac){ const [o,k]=el.dataset.fac.split(":"), S=JOB.settings, D=o==="dsty"?DSTY_DEF:o==="tsty"?Object.fromEntries(Object.entries(TILE_STY).map(([a,b])=>[a,b[1]])):WOP_DEF; S[o]=S[o]||{}; const v=+el.value;
     if(!(v>0)||v===D[k]) delete S[o][k]; else S[o][k]=v; for(const r of JOB.rooms) applyOpenings(r); touch(); render(); return; }
   if(el.dataset.matd){ const k=el.dataset.matd, f=el.dataset.f, S=JOB.settings; S.matD=S.matD||{}; const d=S.matD[k]=S.matD[k]||{}, v=el.value.trim(), F=MAT_DEF[k]||[];
@@ -5263,6 +5396,9 @@ function downloadReport(){
 /* ---------------- startup / upgrades ---------------- */
 function migrate(j){
   j.job=j.job||{}; j.settings=j.settings||{};
+  if(!j.svMig){   // door removal lines were priced as "remove, label & store": keep that on saved estimates (new lines start on Discard)
+    for(const r of j.rooms||[]) for(const id of ["dor_int_rem","dor_ext_rem","dor_bi_rem"]){ const sl=r.sel&&r.sel[id]; if(sl&&sl.sv==null&&(sl.on||+sl.q>0)) sl.sv="s"; }
+    j.svMig=1; }
   if((j.priceVer||1) < 3){
     j.settings = Object.assign(clone(DEFAULT_SETTINGS), j.settings, {diff:clone(DEFAULT_SETTINGS.diff), waste:15});
     if(!j.job.type) j.job.type = (j.job.claim||j.job.carrier) ? "insurance" : "remodel";
