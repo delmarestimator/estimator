@@ -224,11 +224,11 @@ input.cpyq{background:#fff1cc!important;border-color:#e0a84a!important}
 }
 .viewbar{background:#eaf3fb;border:1px solid #bcd6ec;border-radius:8px;padding:8px 12px;margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
 .alwh{font-size:9.5px;color:#7a8794;margin-top:1px;white-space:nowrap}
-.lnedit{border:1px solid #c9d4de;background:#fff;border-radius:4px;font-size:11px;padding:0 5px;cursor:pointer;color:#2a6fb0;margin-left:4px}
+.lnedit{border:1px solid #c9d4de;background:#fff;border-radius:4px;font-size:11px;padding:0 5px;cursor:pointer;color:#2a6fb0;margin-left:4px}.lndel{border:1px solid #e3c6c3;background:#fff;border-radius:4px;font-size:11px;padding:0 5px;cursor:pointer;color:#b3261e;margin-left:4px}.lndel.go{border-color:#c9d4de;color:#2a6fb0}.lndel.sure{background:#b3261e;color:#fff;border-color:#b3261e}.lnadd{border:1px solid #fff;background:transparent;color:#fff;border-radius:4px;font-size:11px;padding:0 6px;cursor:pointer;margin-left:8px;font-weight:normal}.allist{max-height:280px;overflow:auto;border:1px solid var(--line,#ddd);border-radius:6px;margin-top:6px}.alrow{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line,#eee);background:transparent;padding:6px 8px;cursor:pointer;font:inherit;color:inherit}.alrow small{opacity:.7}.alrow:hover{background:rgba(42,111,176,.08)}.alrow.pick{background:rgba(42,111,176,.16)}.alpick{margin-top:10px;padding:8px;border:1px solid #2a6fb0;border-radius:6px}tr.lnflash>td{background:#fff3b0!important;transition:background .3s}
 .rp .edited{font-size:9.5px;color:#2a6fb0;margin-top:2px}.rp .edited span{color:#888}
 .rp tr.ced td{background:#f2f8ff}
 .warncard{border-left:4px solid #c4781e}
-@media print{.lnedit{display:none}}
+@media print{.lnedit,.lndel,.lnadd{display:none}}
 .fixp{display:block;font-size:12.5px;margin-top:3px;color:#33475b}.fixp input{width:90px;padding:2px 6px;font-size:12.5px}.fixp small{display:inline;color:#5a6b7b}
 .mbox.wide{max-width:760px;max-height:90vh;overflow:auto}
 .wzsteps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
@@ -479,7 +479,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 <main id="app"></main>
 <div id="tipPop" class="tippop" role="tooltip" hidden></div>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261222-155436";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261230-193337";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -3326,6 +3326,127 @@ function applyEdits(job,rooms,gl,minTot){
   if(so){ if(so.nc) site=0; else if(ovSet(so.p)) site=+so.p; delta+=site-siteBase; }
   return {delta:r2(delta), site:r2(site), siteBase};
 }
+/* ---------------- add or delete a line right from the Estimate tab (writes to the room, same as the Rooms tab) ---------------- */
+// what deleting this line does: "sel" = uncheck it in the room, "cus" = remove the one-time line, "sub" = remove the Subs line; null = can't, go to it instead
+function lnDelInfo(l){ const r=l&&l.room; if(!r) return null;
+  if(l.sub) return (r.subs||[])[l.subIx]?{kind:"sub"}:null;
+  if(l.custom) return (r.custom||[])[l.cusIx]?{kind:"cus"}:null;
+  if(l.accent||l.parent||!l.item||!l.item.id) return null;
+  if(l.fin) return FIN_GROUPS[l.fin]&&finSteps(JOB,l.fin).some(i=>i.id===l.item.id)?{kind:"fin", g:l.fin, id:l.item.id}:null;   // a painting step: switch that step off, same as its box under Painting & finishing
+  if(l.prot) return PROT[l.prot]?{kind:"prot", g:l.prot, id:l.item.id}:null;   // a prep & protection step: switch it off
+  const sl=r.sel&&r.sel[l.item.id]; if(!sl||!sl.on||!JOB.items.some(i=>i.id===l.item.id)) return null;
+  return {kind:"sel", id:l.item.id};
+}
+function lnDelBtn(l){ if(!l||!l.lk) return "";
+  return lnDelInfo(l) ? ` <button class="lndel" type="button" data-act="lndel" data-lk="${esc(l.lk)}" title="Delete this line from the estimate (same as unchecking it in the room)">🗑</button>`
+    : ` <button class="lndel go" type="button" data-act="lngo" data-lk="${esc(l.lk)}" title="This line comes from other settings in the room - open the room to change it">Go to it</button>`; }
+let LN_UNDO=null;
+function toastUndo(msg,undo){ const t=$("#toast"); LN_UNDO=undo; t.innerHTML=`${esc(msg)} <button class="btn small" type="button" data-act="lnundo" style="margin-left:8px">Undo</button>`; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>{ t.hidden=true; LN_UNDO=null; },9000); }
+function roomSnap(r){ return {r, sel:clone(r.sel||{}), custom:clone(r.custom||[]), subs:clone(r.subs||[]), fin:r.fin?clone(r.fin):undefined, prot:r.prot?clone(r.prot):undefined}; }
+function roomUnsnap(S){ const r=S.r; r.sel=S.sel; r.custom=S.custom; r.subs=S.subs; if(S.fin) r.fin=S.fin; else delete r.fin; if(S.prot) r.prot=S.prot; else delete r.prot; }
+function lnDel(lk,b){
+  const t=totals(JOB), f=findLine(t,lk); if(!f){ toast("That line isn't on the estimate any more"); render(); return; }
+  const l=f.l, r=f.x.room, info=lnDelInfo(l); if(!info){ lnGo(lk); return; }
+  if(b&&b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="Click again to remove"; b.classList.add("sure"); setTimeout(()=>{ if(b.isConnected&&b.dataset.sure==="1"){ b.dataset.sure=""; b.textContent="🗑"; b.classList.remove("sure"); } },4000); return; }
+  const name=l.desc, rn=r.name||"Room"; let snaps=[roomSnap(r)], where=`from ${rn}`;
+  if(info.kind==="sub") r.subs.splice(l.subIx,1);
+  else if(info.kind==="cus") r.custom.splice(l.cusIx,1);
+  else if(info.kind==="fin"||info.kind==="prot"){ const k=info.kind; r[k]=r[k]||{}; const c=r[k][info.g]=r[k][info.g]||{}; c.st=c.st||{}; const st=c.st[info.id]=c.st[info.id]||{}; st.off=true; }
+  else { const id=info.id;
+    const off=x=>{ const cur=x.sel[id]||{q:""}; x.sel[id]={...cur,on:false,q:cur.q};
+      if(cur.byScope) x.sel[id].scOff=true;
+      if(cur.op!=null){ x.sel[id].opOff=true; delete x.sel[id].byOp; } };
+    if(AUTO[id]&&l.autoQ){   // a calculated whole-job line counts once: turn it off everywhere, or it would just move to the next room
+      const rs=JOB.rooms.filter(x=>x.sel&&x.sel[id]&&x.sel[id].on&&x.sel[id].auto); snaps=rs.map(roomSnap); rs.forEach(off); if(rs.length>1) where="from the estimate"; }
+    else off(r);
+  }
+  touch(); render();
+  toastUndo(`Removed "${name.length>60?name.slice(0,57)+"…":name}" ${where}`, ()=>{ snaps.forEach(roomUnsnap); touch(); render(); toast("Put back"); });
+}
+function lnGoRoom(r,ids){ const ix=JOB.rooms.indexOf(r); if(ix<0) return; ROOM_IX=ix; VIEW="rooms"; render(); window.scrollTo(0,0);
+  setTimeout(()=>{ let el=null; for(const id of ids){ el=id&&document.getElementById(`cb_${r.id}_${id}`); if(el) break; } if(!el) return;
+    let box=el.closest(".cbox"); while(box){ cSetBox(box,true); box=box.parentElement&&box.parentElement.closest(".cbox"); }
+    const tr=el.closest("tr")||el; setTimeout(()=>{ const top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdrH"))||0)+(document.querySelector(".jumpbar")?.getBoundingClientRect().height||0)+8;
+      window.scrollTo({top:Math.max(0,tr.getBoundingClientRect().top+window.scrollY-top-20), behavior:"smooth"}); tr.classList.add("lnflash"); setTimeout(()=>tr.classList.remove("lnflash"),2500); },30); },0); }
+function lnGo(lk){
+  if(lk==="__site"){ VIEW="cover"; render(); window.scrollTo(0,0); return; }
+  const f=findLine(totals(JOB),lk); if(!f) return; const l=f.l, r=f.x.room;
+  let ids=[l.item&&l.item.id, l.parent];
+  if(l.fin) ids=ids.concat(JOB.items.filter(i=>i.trig&&TRIG_GROUP[i.id]===l.fin&&r.sel[i.id]&&r.sel[i.id].on).map(i=>i.id));
+  lnGoRoom(r,ids);
+}
+// the price-book items you can add to a room (the same ones the Rooms tab lists)
+function addableItems(){ return JOB.items.filter(it=>!it.fin&&!it.prot&&!(it.tk&&!testOn(it.tk,JOB))&&it.d); }
+function itemSelfQty(it,r){ const sl=r&&r.sel[it.id]; return !!(AUTO[it.id]||it.ia||itemFill(it.id)||it.fill||it.trig||(sl&&sl.op!=null)); }
+let ADDLN={room:null,id:null,tab:"pb"};
+function addLnOpen(roomId){
+  ADDLN={room:roomId||(JOB.rooms[ROOM_IX]||JOB.rooms[0]).id, id:null, tab:"pb"};
+  const roomOpts=JOB.rooms.map(r=>`<option value="${esc(r.id)}"${r.id===ADDLN.room?" selected":""}>${esc(r.name||"Room")}</option>`).join("");
+  const m=askModal("Add a line",`
+    <label class="f">Room<select id="al_room">${roomOpts}</select></label>
+    <div class="row" style="gap:6px;margin:8px 0"><button class="btn small primary" type="button" data-act="addlntab" data-t="pb" id="al_tpb">From my price book</button><button class="btn small" type="button" data-act="addlntab" data-t="cus" id="al_tcus">Custom line</button></div>
+    <div id="al_pb">
+      <label class="f">Search<input type="text" id="al_q" placeholder="Type a few letters - e.g. casing, drywall patch" autocomplete="off"></label>
+      <div id="al_list" class="allist"></div>
+      <div id="al_pick" class="alpick" hidden></div>
+    </div>
+    <div id="al_cus" hidden>
+      <label class="f">Description<input type="text" id="al_cd"></label>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <label class="f" style="flex:1">Quantity<input type="number" step="any" min="0" id="al_cq"></label>
+        <label class="f" style="flex:1">Unit<select id="al_cu">${UNITS.map(u=>`<option${u==="EA"?" selected":""}>${u}</option>`).join("")}</select></label>
+        <label class="f" style="flex:1">Price per unit<input type="number" step="0.01" min="0" id="al_cp"></label>
+      </div>
+      <label class="f">Section on the estimate<select id="al_cg"><option value="">Other items</option>${CATS.map(c=>`<option value="${c.c}">${esc(c.label)}</option>`).join("")}</select></label>
+      <p class="hint">Saved as a one-time line in this room (the "Other items" box on the Rooms tab). Your markup is added the same way.</p>
+    </div>
+    <p class="hint" id="al_err" style="color:#b3261e" hidden></p>`,
+    `<button class="btn" type="button" data-act="resetcancel">Cancel</button><button class="btn primary" type="button" data-act="addlnsave">Add to estimate</button>`);
+  m.querySelector("#al_room").onchange=e=>{ ADDLN.room=e.target.value; addLnList(); if(ADDLN.id) addLnPick(ADDLN.id); };
+  m.querySelector("#al_q").oninput=()=>addLnList();
+  addLnList(); setTimeout(()=>m.querySelector("#al_q")?.focus(),30);
+}
+function addLnRoom(){ return JOB.rooms.find(r=>r.id===ADDLN.room)||JOB.rooms[0]; }
+function addLnList(){ const box=document.getElementById("al_list"); if(!box) return; const r=addLnRoom();
+  const q=(document.getElementById("al_q").value||"").trim().toLowerCase(), words=q.split(/\s+/).filter(Boolean);
+  if(!words.length){ box.innerHTML=`<p class="hint">Start typing to find an item.</p>`; return; }
+  const hits=addableItems().filter(it=>{ const h=(it.d+" "+catLabel(it.g)+" "+(it.s||"")).toLowerCase(); return words.every(w=>h.includes(w)); }).slice(0,40);
+  box.innerHTML=hits.length?hits.map(it=>{ const on=r.sel[it.id]&&r.sel[it.id].on;
+    return `<button type="button" class="alrow${ADDLN.id===it.id?" pick":""}" data-act="addlnpick" data-id="${esc(it.id)}"><span>${esc(it.d)}${on?` <span class="tag">already in this room</span>`:""}</span><small>${esc(catLabel(it.g))}${it.s?" · "+esc(it.s):""} · ${esc(it.u)}</small></button>`; }).join("")
+    : `<p class="hint">Nothing in your price book matches. Try another word, or use "Custom line".</p>`; }
+function addLnPick(id){ const it=JOB.items.find(i=>i.id===id); if(!it) return; ADDLN.id=id; const r=addLnRoom(), sl=r.sel[id], on=sl&&sl.on, self=itemSelfQty(it,r);
+  document.querySelectorAll("#al_list .alrow").forEach(x=>x.classList.toggle("pick",x.dataset.id===id));
+  const p=document.getElementById("al_pick"); p.hidden=false;
+  p.innerHTML=`<b>${esc(it.d)}</b> <span class="hint">(${esc(catLabel(it.g))})</span>
+    <label class="f">Quantity (${esc(it.u)})<input type="number" step="any" min="0" id="al_iq" value="${on&&+sl.q>0?esc(sl.q):""}" placeholder="${self?"blank = figure it from the room":""}"></label>
+    <p class="hint">${on?"This item is already checked in this room - a quantity here replaces the one there.":self?"Leave the quantity blank and it's figured from the room's size and openings, the same as checking it on the Rooms tab.":"Enter how many - this item doesn't figure its own quantity."}</p>`;
+  setTimeout(()=>document.getElementById("al_iq")?.focus(),20); }
+function addLnTab(tb){ ADDLN.tab=tb; document.getElementById("al_pb").hidden=tb!=="pb"; document.getElementById("al_cus").hidden=tb!=="cus";
+  document.getElementById("al_tpb").classList.toggle("primary",tb==="pb"); document.getElementById("al_tcus").classList.toggle("primary",tb==="cus");
+  document.getElementById(tb==="pb"?"al_q":"al_cd")?.focus(); }
+function addLnErr(t){ const e=document.getElementById("al_err"); e.textContent=t; e.hidden=false; }
+function addLnSave(){
+  const r=addLnRoom(); if(!r) return; const rn=r.name||"Room";
+  if(ADDLN.tab==="cus"){
+    const d=document.getElementById("al_cd").value.trim(), q=document.getElementById("al_cq").value, u=document.getElementById("al_cu").value, pr=document.getElementById("al_cp").value, g=document.getElementById("al_cg").value;
+    if(!d) return addLnErr("Type a description."); if(!(+q>0)) return addLnErr("Enter a quantity."); if(pr===""||!(+pr>=0)) return addLnErr("Enter a price per unit.");
+    const snap=roomSnap(r); (r.custom=r.custom||[]).push(Object.assign({on:true,d,q,u,p:pr},g?{g}:{}));
+    document.getElementById("pbModal")?.remove(); touch(); render();
+    toastUndo(`Added "${d}" to ${rn}`,()=>{ r.custom=snap.custom; touch(); render(); toast("Removed again"); }); return;
+  }
+  const it=JOB.items.find(i=>i.id===ADDLN.id); if(!it) return addLnErr("Pick an item from the list first.");
+  const qv=(document.getElementById("al_iq")||{}).value||"", self=itemSelfQty(it,r);
+  if(qv!==""&&!(+qv>0)) return addLnErr("The quantity has to be more than 0."); if(qv===""&&!self&&!(r.sel[it.id]&&+r.sel[it.id].q>0)) return addLnErr(`Enter a quantity (${it.u}).`);
+  const snap=roomSnap(r), id=it.id, cur=r.sel[id]||{q:""};
+  if(AUTO[id]) r.sel[id]= qv!=="" ? {...cur,on:true,q:qv,auto:false} : {...cur,on:true,q:cur.q,auto: cur.auto!==false || !(+cur.q>0)};
+  else { r.sel[id]={...cur,on:true,q:qv!==""?qv:cur.q}; if(cur.op!=null){ delete r.sel[id].opOff; delete r.sel[id].byOp; } }
+  delete r.sel[id].scOff;
+  document.getElementById("pbModal")?.remove(); touch(); render();
+  const shows=totals(JOB).rooms.find(x=>x.room===r)?.lines.some(l=>l.item&&(l.item.id===id||l.parent===id)||(it.trig&&l.fin===TRIG_GROUP[id]));
+  const undo=()=>{ r.sel=snap.sel; touch(); render(); toast("Removed again"); };
+  if(shows||(AUTO[id]&&r.sel[id].auto)) toastUndo(`Added "${it.d}" to ${rn}`,undo);
+  else toastUndo(`"${it.d}" is checked in ${rn}, but there's no quantity yet - enter the room size or a quantity on the Rooms tab`,undo);
+}
 function findLine(t,lk){ for(const x of t.rooms) for(const l of x.lines) if(l.lk===lk) return {x,l}; return null; }
 function lnEditOpen(lk){
   const t=totals(JOB), o=(JOB.ovr||{})[lk]||{};
@@ -3462,7 +3583,7 @@ function clientReportHTML(job,opts={}){
       let anyN=false;
       const rooms=[...T.rooms.values()].map(rm=>{ const single=rm.lines.length===1?rm.lines[0]:null;
         const marks=rm.lines.map(l=>NC.mark(l.lk,lab,rm.name)).join(""); if(marks) anyN=true;
-        return `<span${marks?' class="hasnote"':""}>${esc(rm.name)}${one&&T.sameU?` - ${qfmt(rm.qty)} ${esc(T.u)}`:""} · ${single&&single.cnc?"no charge":money(rm.crcv)}${marks}${single?eb(single.lk):""}${opts.edit?noteBtn((single||rm.lines[0]).lk):""}</span>`; }).join("");
+        return `<span${marks?' class="hasnote"':""}>${esc(rm.name)}${one&&T.sameU?` - ${qfmt(rm.qty)} ${esc(T.u)}`:""} · ${single&&single.cnc?"no charge":money(rm.crcv)}${marks}${single?eb(single.lk):""}${opts.edit?(single?lnDelBtn(single):lnDelBtn(rm.lines[0]).replace(/data-act="lndel"/,'data-act="lngo"').replace(/>🗑</,">Go to it<").replace(/class="lndel"/,'class="lndel go"')):""}${opts.edit?noteBtn((single||rm.lines[0]).lk):""}</span>`; }).join("");
       const ed=T.lines.some(l=>l.ovr);
       return `${fh}<tr class="line${ed?" ced":""}"><td class="desc"><b${anyN?' class="hasnote"':""}>${esc(lab)}</b>${sel?` <span class="csel">${esc(sel)}</span>`:""}<div class="crooms">${rooms}</div>${T.hi>0?`<div class="callow">Plus material allowance (not included): ${money0(T.lo)} - ${money0(T.hi)}</div>`:""}</td>
         <td>${one&&T.sameU?`${qfmt(T.qty)} ${esc(T.u)}`:""}</td><td>${one&&T.sameU&&T.qty>0&&!nc?qfmt(r2(T.total/T.qty)):""}</td><td>${nc?"No charge":qfmt(T.total)}</td></tr>`; });
@@ -3923,7 +4044,7 @@ function roomLines(r,job,ctx){
   for(const c of (r.custom||[])){
     if(c.on && +c.q>0 && c.d){
       const base=r2(+c.q * (+c.p||0)), op=r2(base*((s.op||0)/100));
-      out.push({item:{h:0,m:0},g:c.g||"CUS",s:c.g?"Custom":"",desc:c.d,u:c.u||"EA",qty:+c.q,d:"std",hrs:0,unit:+c.p||0,lab:0,mat:0,labT:0,matT:0,subT:0,base,tax:0,opMat:0,opSub:0,opGen:op,op,rcv:r2(base+op),custom:true});
+      out.push({item:{h:0,m:0},g:c.g||"CUS",s:c.g?"Custom":"",desc:c.d,u:c.u||"EA",qty:+c.q,d:"std",hrs:0,unit:+c.p||0,lab:0,mat:0,labT:0,matT:0,subT:0,base,tax:0,opMat:0,opSub:0,opGen:op,op,rcv:r2(base+op),custom:true,cusIx:(r.custom||[]).indexOf(c)});
     }
   }
   for(const c of (r.subs||[])){
@@ -4839,7 +4960,7 @@ function reportHTML(job, opts={}){
     const edt = opts.edit ? ` <button class="lnedit" type="button" data-act="lnedit" data-lk="${esc(l.lk||"")}" title="Edit this line on the client estimate & contract">✎</button>` : "";
     const ov = l.ovr ? `<div class="edited">✎ Client copy: ${l.cnc?"<b>No charge</b>":`${esc(l.cdesc!==l.desc?"“"+l.cdesc+"” · ":"")}${qfmt(l.cq)} ${esc(l.u)} × ${money(l.cunit)} = <b>${money(l.crcv)}</b>`} <span>(was ${money(l.rcv)})</span>${l.stale?` <b class="oldtxt">· room changed since you edited this - check it</b>`:""}</div>` : "";
     const nm = l.nomk ? `<span class="tag">at cost - no markup</span>` : "";
-    return `<tr class="line"><td class="desc"><span${nmk?' class="hasnote"':""}>${esc(l.desc)}${nmk}</span>${edt}${opts.edit&&l.lk?noteBtn(l.lk):""}${tag}${nm}${vtag}${det}${autoTxt}${alw}${ov}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${l.hrs?hfmt(l.hrs):"-"}</td><td>${qfmt(l.unit)}</td>${lm}${hasTax?`<td>${qfmt(l.tax)}</td>`:""}<td>${qfmt(l.op)}</td><td>${qfmt(l.rcv)}</td></tr>`;
+    return `<tr class="line"><td class="desc"><span${nmk?' class="hasnote"':""}>${esc(l.desc)}${nmk}</span>${edt}${opts.edit?lnDelBtn(l):""}${opts.edit&&l.lk?noteBtn(l.lk):""}${tag}${nm}${vtag}${det}${autoTxt}${alw}${ov}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${l.hrs?hfmt(l.hrs):"-"}</td><td>${qfmt(l.unit)}</td>${lm}${hasTax?`<td>${qfmt(l.tax)}</td>`:""}<td>${qfmt(l.op)}</td><td>${qfmt(l.rcv)}</td></tr>`;
   };
   const rooms=t.rooms.filter(x=>x.lines.length).map(x=>{
     const r=x.room, d=roomDims(r); for(const l of x.lines) l.__room=r.name||"Room";
@@ -4850,7 +4971,7 @@ function reportHTML(job, opts={}){
     }).join("");
     const ot=openText(r);
     const dims = (d.has ? `<div class="rdims"><span>${qfmt(d.floor)} SF floor</span><span>${qfmt(d.sy)} SY</span><span>${qfmt(d.perim)} LF perimeter</span><span>${qfmt(d.wall)} SF walls${d.op.list&&d.gross>d.wall?" (net of openings)":""}</span></div>` : "")+(ot?`<div class="rdims"><span>${esc(ot)}</span></div>`:"");
-    return `<div class="room"><div class="rhead"><b>${esc(r.name||"Room")}</b><span>${d.rect && !d.over?`${+r.l}' × ${+r.w}'${r.h?` × ${+r.h}' ceiling`:""}`:(r.h?`${+r.h}' ceiling`:"")}</span></div>${dims}
+    return `<div class="room"><div class="rhead"><b>${esc(r.name||"Room")}${opts.edit?` <button class="lnadd" type="button" data-act="addln" data-room="${esc(r.id)}">+ Add line</button>`:""}</b><span>${d.rect && !d.over?`${+r.l}' × ${+r.w}'${r.h?` × ${+r.h}' ceiling`:""}`:(r.h?`${+r.h}' ceiling`:"")}</span></div>${dims}
       <table>${colg}${head}<tbody>${groups}
       <tr class="rtot"><td class="desc">Column totals</td><td></td><td>${hfmt(x.hrs+x.plmHrs)}</td><td></td><td>${qfmt(x.lab)}</td><td>${qfmt(x.mat)}</td><td>${qfmt(x.sub+x.cus)}</td>${hasTax?`<td>${qfmt(x.tax)}</td>`:""}<td>${qfmt(x.op)}</td><td>${qfmt(x.rcv)}</td></tr></tbody></table>
       <div class="rsum"><table class="rbreak"><tbody>
@@ -4939,13 +5060,14 @@ function viewReport(){
         <label class="row" for="plmMinOn" style="gap:6px;font-size:13px"><input id="plmMinOn" type="checkbox" ${JOB.settings.plmMinOn!==false?"checked":""}> Apply subcontractor minimum charges</label>
         <label class="row" for="haulMinOn" style="gap:6px;font-size:13px"><input id="haulMinOn" type="checkbox" ${JOB.settings.haulMinOn!==false?"checked":""}> Apply haul-off minimum (${+JOB.settings.haulMinHrs} hrs + ${money(JOB.settings.haulMinFee)} dump fee)</label>
         <button class="btn ${SHOW.client?"":"primary"}" type="button" data-act="viewclient">${SHOW.client?"← Back to full estimate":"View client estimate"}</button>
+        <button class="btn" type="button" data-act="addln">+ Add a line</button>
         ${pszSelect()}<button class="btn primary" type="button" data-act="printest" data-kind="client">Print client estimate</button>
         <button class="btn" type="button" data-act="download" data-kind="client">Download client estimate</button>
         <button class="btn" type="button" data-act="printest" data-kind="detail">Print detailed copy</button>
         <button class="btn" type="button" data-act="download" data-kind="detail">Download detailed copy</button>
       </div>
     </div>
-    <p class="hint" style="margin-top:6px"><b>The client copy</b> shows only the work and the prices - no hours, rates, markup or round-ups (those are in one "Jobsite setup" line). <b>✎ on any line</b> changes its text, quantity or price on the client copy and the contract only - rooms, hours and the material order don't change.</p>
+    <p class="hint" style="margin-top:6px"><b>The client copy</b> shows only the work and the prices - no hours, rates, markup or round-ups (those are in one "Jobsite setup" line). <b>+ Add line / 🗑</b> add or delete a line for real - the same as checking or unchecking it on the Rooms tab (hours, materials and the schedule follow). <b>✎ on any line</b> changes its text, quantity or price on the client copy and the contract only - rooms, hours and the material order don't change.</p>
     <p class="hint" style="margin-top:6px">The download is a web page file. Open it, press Ctrl+P, and print it or choose "Save as PDF". Turn on "Background graphics" in the print settings if the colored bands don't show.</p>
   </section>
   ${checksCard()}
@@ -5146,6 +5268,13 @@ document.addEventListener("click", async e=>{
   else if(a==="setdelgo"){ putSets(getSets().filter(x=>x.id!==b.dataset.id)); document.getElementById("pbModal")?.remove(); render(); toast("Set deleted"); }
   else if(a==="viewclient"){ SHOW.client=!SHOW.client; render(); window.scrollTo(0,0); }
   else if(a==="lnsave"){ lnEditSave(b.dataset.lk); }
+  else if(a==="lndel"){ lnDel(b.dataset.lk,b); }
+  else if(a==="lngo"){ lnGo(b.dataset.lk); }
+  else if(a==="lnundo"){ const u=LN_UNDO; LN_UNDO=null; $("#toast").hidden=true; if(u) u(); }
+  else if(a==="addln"){ addLnOpen(b.dataset.room||""); }
+  else if(a==="addlnpick"){ addLnPick(b.dataset.id); }
+  else if(a==="addlntab"){ addLnTab(b.dataset.t); }
+  else if(a==="addlnsave"){ addLnSave(); }
   else if(a==="lnnote"){ lnNoteOpen(b.dataset.lk); }
   else if(a==="lnnotesave"){ lnNoteSave(b.dataset.lk,false); }
   else if(a==="lnnotedel"){ lnNoteSave(b.dataset.lk,true); }
