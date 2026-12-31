@@ -224,11 +224,12 @@ input.cpyq{background:#fff1cc!important;border-color:#e0a84a!important}
 }
 .viewbar{background:#eaf3fb;border:1px solid #bcd6ec;border-radius:8px;padding:8px 12px;margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
 .alwh{font-size:9.5px;color:#7a8794;margin-top:1px;white-space:nowrap}
+.bktag{display:inline-block;background:#f2b705;color:#3b2a00;font-size:10px;font-weight:700;padding:0 5px;border-radius:3px;margin-left:6px;vertical-align:middle}
 .lnedit{border:1px solid #c9d4de;background:#fff;border-radius:4px;font-size:11px;padding:0 5px;cursor:pointer;color:#2a6fb0;margin-left:4px}.lndel{border:1px solid #e3c6c3;background:#fff;border-radius:4px;font-size:11px;padding:0 5px;cursor:pointer;color:#b3261e;margin-left:4px}.lndel.go{border-color:#c9d4de;color:#2a6fb0}.lndel.sure{background:#b3261e;color:#fff;border-color:#b3261e}.lnadd{border:1px solid #fff;background:transparent;color:#fff;border-radius:4px;font-size:11px;padding:0 6px;cursor:pointer;margin-left:8px;font-weight:normal}.allist{max-height:280px;overflow:auto;border:1px solid var(--line,#ddd);border-radius:6px;margin-top:6px}.alrow{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line,#eee);background:transparent;padding:6px 8px;cursor:pointer;font:inherit;color:inherit}.alrow small{opacity:.7}.alrow:hover{background:rgba(42,111,176,.08)}.alrow.pick{background:rgba(42,111,176,.16)}.alpick{margin-top:10px;padding:8px;border:1px solid #2a6fb0;border-radius:6px}tr.lnflash>td{background:#fff3b0!important;transition:background .3s}
 .rp .edited{font-size:9.5px;color:#2a6fb0;margin-top:2px}.rp .edited span{color:#888}
 .rp tr.ced td{background:#f2f8ff}
 .warncard{border-left:4px solid #c4781e}
-@media print{.lnedit,.lndel,.lnadd{display:none}}
+@media print{.lnedit,.lndel,.lnadd,.tmcb{display:none}}
 .fixp{display:block;font-size:12.5px;margin-top:3px;color:#33475b}.fixp input{width:90px;padding:2px 6px;font-size:12.5px}.fixp small{display:inline;color:#5a6b7b}
 .mbox.wide{max-width:760px;max-height:90vh;overflow:auto}
 .wzsteps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
@@ -345,6 +346,14 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 </style>
 <style id="reportcss">
+.tmb{display:inline-block;background:#f2b705;color:#3b2a00;font-weight:700;font-size:9px;line-height:1.5;padding:0 4px;border-radius:3px;letter-spacing:.3px;vertical-align:middle;margin:0 4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp tr.tm>td{background:#fff3cf!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tmkey{display:inline-flex;align-items:center;gap:2px;border:1px solid #e0a800;background:#fff3cf;color:#3b2a00;padding:2px 8px 2px 2px;border-radius:4px;font-size:10px;margin:6px 0 2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp tr.tmhead td{background:#fff3cf;color:#3b2a00;font-weight:700;text-transform:uppercase;font-size:11px;padding:6px;border-top:2px solid #e0a800;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp tr.tmrow td{background:#fff3cf;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp .tmterms{font-size:10px;margin:6px 0;padding:5px 8px;border-left:3px solid #e0a800;background:#fffaf0}
+.rp .kprice.tmprice{border-color:#e0a800;background:#fffaf0}
+.tmcb{margin:0 6px 0 0;vertical-align:middle;width:15px;height:15px;cursor:pointer}
 .rp.client .ctab,.rp .ktab{width:100%;border-collapse:collapse;margin-top:4px}
 .rp.client .ctab th,.rp .ktab th{background:#173a57;color:#fff;font-size:9px;text-transform:uppercase;letter-spacing:.04em;padding:4px 6px;text-align:right}
 .rp.client .ctab th.l,.rp .ktab th.l{text-align:left}
@@ -458,7 +467,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand"><b id="brandName">Estimator</b><span id="jobLine">Loading…</span><div class="topbtns"><button class="step" data-view="jobs" type="button" title="Open, save or start an estimate"><span class="n">≡</span>Jobs</button><button class="btn small tipsbtn" type="button" data-act="tips" aria-pressed="false">Tips: on</button></div></div>
+    <div class="brand"><b id="brandName">Estimator</b><span id="jobLine">Loading…</span><div class="topbtns"><button class="step" data-view="jobs" type="button" title="Open, save or start an estimate"><span class="n">≡</span>Jobs</button><button class="btn small" type="button" data-act="bkask" title="Save a frozen copy of this estimate under its own name - you keep working here">Save backup copy</button><button class="btn small tipsbtn" type="button" data-act="tips" aria-pressed="false">Tips: on</button></div></div>
     <nav class="steps" aria-label="Steps">
       <button class="step" data-view="cover" type="button"><span class="n">1</span>Cover page</button>
       <button class="step" data-view="scope" type="button"><span class="n">2</span>General scope</button>
@@ -479,7 +488,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 <main id="app"></main>
 <div id="tipPop" class="tippop" role="tooltip" hidden></div>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261230-193337";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261230-205355";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -3326,6 +3335,55 @@ function applyEdits(job,rooms,gl,minTot){
   if(so){ if(so.nc) site=0; else if(ovSet(so.p)) site=+so.p; delta+=site-siteBase; }
   return {delta:r2(delta), site:r2(site), siteBase};
 }
+/* ---------------- Time & Material work: picked line by line (room by room); priced in the bid as usual, then shown on the client copy & contract as T&M ---------------- */
+const TMI_BT=I=>TM_BILL[I.T.bill]||TM_BILL.prog;
+const TM_BILL={prog:"billed with each progress payment", wk2:"billed every two weeks", done:"billed at completion"};
+function lineDisc(t,l){ const D=t.disc; if(!D||!(D.total>0)) return 0; const it=l.item||{}, f=l.cnc?0:(l.rcv>0?(l.crcv??l.rcv)/l.rcv:1), crew=!it.r&&!l.sub&&!l.custom; if(!crew) return 0;
+  const lab=(+l.labT||0)*f, mat=((+l.matT||0)+(+l.tax||0)+(+l.op||0))*f;
+  return (D.labBase>0?D.lab*lab/D.labBase:0)+(D.matBase>0?D.mat*mat/D.matBase:0); }
+function tmTerms(I){ const T=I.T, bt=TM_BILL[T.bill]||TM_BILL.prog;
+  if(String(T.txt||"").trim()) return String(T.txt).trim();
+  return I.nte ? `Billed at ${money(I.rate)}/hr labor plus materials at cost + ${+I.mk}%, ${bt}. Contractor agrees to perform this work without exceeding ${money(I.cap)}. This amount changes only by signed change order if the scope of work changes.`
+    : `Billed at actual time and materials: ${money(I.rate)}/hr labor plus materials at cost + ${+I.mk}%, ${bt}. ${money(I.est)} is an estimate, not a fixed price.`; }
+function tmInfo(t,job){ const T=job.tm||{}, L=T.lines||{}; if(!Object.keys(L).length) return null;
+  const lines=[]; for(const x of t.rooms) for(const l of x.lines) if(l.lk&&L[l.lk]) lines.push(l); if(!lines.length) return null;
+  const s=job.settings, rate=ovSet(T.rate)?+T.rate:+s.rate, mk=ovSet(T.mk)?+T.mk:+s.markup;
+  const bid=r2(lines.reduce((a,l)=>a+(l.cnc?0:(l.crcv??l.rcv)),0)), disc=r2(lines.reduce((a,l)=>a+lineDisc(t,l),0)), est=r2(bid-disc);
+  const nte=T.nte!==false, capSet=nte&&ovSet(T.cap), cap=capSet?r2(+T.cap):est;
+  let hrs=0, bill=0; for(const l of lines){ const crew=!(l.item&&l.item.r)&&!l.sub&&!l.custom;
+    if(crew&&!l.cnc){ hrs+=+l.hrs||0; bill+=(+l.hrs||0)*rate+((+l.matT||0)+(+l.tax||0))*(1+mk/100); } else bill+=l.cnc?0:(l.crcv??l.rcv); }
+  const only=keep=>({...t, rooms:t.rooms.map(x=>({...x, lines:x.lines.filter(l=>!!(l.lk&&L[l.lk])===keep)}))});
+  const fixed=r2(t.rcv-est), I={T,lines,rate,mk,bid,disc,est,nte,cap,capSet,fixed,top:r2(fixed+(nte?cap:est)),hrs:r2(hrs),bill:r2(bill),fixedT:only(false),tmT:only(true)};
+  I.terms=tmTerms(I); return I; }
+const tmB=`<span class="tmb">T&amp;M</span>`;
+const tmKey=I=>I?`<div class="tmkey">${tmB} = Billed as Time &amp; Material</div>`:"";
+const isTM=(job,l)=>!!(l&&l.lk&&job.tm&&job.tm.lines&&job.tm.lines[l.lk]);
+function payBase(t,job){ const I=tmInfo(t,job); return I?I.fixed:t.rcv; }
+function tmGroupBox(lines,key,label){ if(!lines.length) return ""; const n=lines.filter(l=>isTM(JOB,l)).length;
+  return `<input type="checkbox" class="tmcb" data-tmg="${esc(key)}" ${n===lines.length?"checked":""} ${n&&n<lines.length?'data-tmind="1"':""} aria-label="Bill all ${esc(label)} as Time & Material">`; }
+function tmCard(t){ const I=tmInfo(t,JOB), T=JOB.tm||{}, s=JOB.settings; if(!I&&!SHOW.tmPick) return "";
+  if(!I) return `<section class="card tmcard"><h2>${tmB} Time &amp; Material work</h2><p class="hint">Nothing ticked yet. Tick lines on the estimate below - the settings for the T&amp;M work show here once you do.</p></section>`;
+  return `<section class="card tmcard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${tmB} Time &amp; Material work <small class="hint">· ${plural(I.lines.length,"line")}, this estimate only</small></h2><button class="btn small" type="button" data-act="tmclear">Untick all T&amp;M</button></div>
+    <div class="grid g3" style="align-items:end;margin-top:8px">
+      <label class="f">T&amp;M labor rate ($/hr)<input type="number" step="0.01" min="0" data-tm="rate" value="${esc(T.rate??"")}" placeholder="${+s.rate}"></label>
+      <label class="f">Material markup (%)<input type="number" step="any" min="0" data-tm="mk" value="${esc(T.mk??"")}" placeholder="${+s.markup}"></label>
+      <label class="f">Billing<select data-tm="bill">${Object.entries({prog:"With each progress payment",wk2:"Every two weeks",done:"At completion"}).map(([k,v])=>`<option value="${k}"${(T.bill||"prog")===k?" selected":""}>${v}</option>`).join("")}</select></label>
+      <label class="f"><span class="row" style="gap:6px"><input type="checkbox" data-tm="nte" ${I.nte?"checked":""}> Not to exceed</span><input type="number" step="0.01" min="0" data-tm="cap" value="${esc(T.cap??"")}" placeholder="${I.est.toFixed(2)}" ${I.nte?"":"disabled"} aria-label="Not-to-exceed amount"></label>
+      <label class="f" style="grid-column:span 2">Wording on the estimate &amp; contract <small class="hint">(blank = standard, keeps the numbers up to date)</small><textarea data-tm="txt" rows="2" placeholder="${esc(tmTerms({...I,T:{...T,txt:""}}))}">${esc(T.txt||"")}</textarea></label>
+    </div>
+    <p class="hint" style="margin-top:6px">In the bid: ${money(I.bid)}${I.disc?` − ${money(I.disc)} special pricing = <b>${money(I.est)}</b>`:""}${I.nte?` → not to exceed <b>${money(I.cap)}</b>${I.capSet?" (your amount)":""}`:" (estimate only)"}.
+      At ${money(I.rate)}/hr + ${+I.mk}% on materials, the estimated ${hfmt(I.hrs)} hrs would bill about <b>${money(I.bill)}</b>${I.nte?` - ${I.cap-I.bill>=0?`${money(I.cap-I.bill)} of room under the cap`:`<b style="color:#b3261e">${money(I.bill-I.cap)} over the cap</b>`}`:""}. Fixed contract price: <b>${money(I.fixed)}</b>.</p>
+  </section>`; }
+function tmSummaryInternal(I){ if(!I) return "";
+  return `<div class="recap"><h2>${tmB} Time &amp; Material work</h2><table><tbody>
+    <tr><td class="desc">${plural(I.lines.length,"line")} marked T&amp;M - in the bid (client prices)</td><td>${hfmt(I.hrs)} h</td><td>${qfmt(I.bid)}</td></tr>
+    ${I.disc?`<tr><td class="desc">Their share of the special pricing</td><td></td><td>−${qfmt(I.disc)}</td></tr>`:""}
+    <tr class="rtot"><td class="desc">${I.nte?"Not to exceed":"T&amp;M estimate"}${I.capSet?" (your amount)":""}</td><td></td><td>${qfmt(I.nte?I.cap:I.est)}</td></tr>
+    <tr><td class="desc">Billed at ${money(I.rate)}/hr + materials at cost + ${+I.mk}%, the estimated hours come to</td><td></td><td>${qfmt(I.bill)}</td></tr>
+    ${I.nte?`<tr><td class="desc">${I.cap-I.bill>=0?"Room under the cap":"Over the cap by"}</td><td></td><td>${qfmt(Math.abs(I.cap-I.bill))}</td></tr>`:""}
+    <tr class="rtot"><td class="desc">Fixed contract price (everything else)</td><td></td><td>${qfmt(I.fixed)}</td></tr>
+    <tr><td class="desc" colspan="3"><small>${esc(I.terms)}</small></td></tr></tbody></table></div>`; }
+
 /* ---------------- add or delete a line right from the Estimate tab (writes to the room, same as the Rooms tab) ---------------- */
 // what deleting this line does: "sel" = uncheck it in the room, "cus" = remove the one-time line, "sub" = remove the Subs line; null = can't, go to it instead
 function lnDelInfo(l){ const r=l&&l.room; if(!r) return null;
@@ -3576,8 +3634,8 @@ function allowTable(t,title){ const A=allowGroups(t); if(!A.length) return "";
 function clientReportHTML(job,opts={}){
   const t=totals(job);
   const eb=lk=>opts.edit?` <button class="lnedit" type="button" data-act="lnedit" data-lk="${esc(lk)}" title="Edit this room's line">✎</button>`:"";
-  const cats=taskGroups(t), NC=noteCtx(job,false);
-  const body=cats.map(C=>{ const heads=famHeads(C); let lastF=null; const rows=C.tasks.map(T=>{
+  const TMI=tmInfo(t,job), cats=taskGroups(TMI?TMI.fixedT:t), NC=noteCtx(job,false);
+  const renderCats=list=>list.map(C=>{ const heads=famHeads(C); let lastF=null; const rows=C.tasks.map(T=>{
       const one=T.kind==="line", nc=T.lines.every(l=>l.cnc), sel=taskSel(T,job), lab=taskLabel(T);
       const fh=heads&&T.fam&&T.fam!==lastF?`<tr class="famrow"><td class="desc" colspan="4">${esc(FAM_LABEL[T.fam]||"")}</td></tr>`:""; if(T.fam) lastF=T.fam;
       let anyN=false;
@@ -3592,17 +3650,21 @@ function clientReportHTML(job,opts={}){
     let out=`<tbody class="keep">${head}${rows[0]||""}</tbody>`, run="";
     for(const r of rows.slice(1)){ if(r.startsWith('<tr class="famrow"')){ if(run) out+=`<tbody>${run}</tbody>`; run=""; out+=`<tbody class="keep">${r}</tbody>`; } else run+=r; }
     return out+(run?`<tbody>${run}</tbody>`:""); }).join("");
+  const body=renderCats(cats);
+  const tmBody=TMI?`<tbody class="keep"><tr class="tmhead"><td class="desc" colspan="4">${tmB} Time &amp; Material work</td></tr></tbody>${renderCats(taskGroups(TMI.tmT)).replace(/<tr class="line/g,'<tr class="tm line')}`:"";
   const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
   const site=t.site>0||t.siteBase>0||so?`<tr class="line${so?" ced":""}"><td class="desc"><b>${esc(siteD)}</b>${eb("__site")}</td><td></td><td></td><td>${so&&so.nc?"No charge":qfmt(t.site)}</td></tr>`:"";
   const D=t.disc;
   // each section once, adding straight down to the subtotal
-  const recap=[...cats.filter(C=>C.tasks.length).map(C=>[C.label,C.total]), ...(site?[[siteD,so&&so.nc?0:t.site]]:[])];
+  const recap=[...cats.filter(C=>C.tasks.length).map(C=>[C.label,C.total]), ...(TMI?[["T&M · Time & Material work",TMI.bid]]:[]), ...(site?[[siteD,so&&so.nc?0:t.site]]:[])];
   const recapRows=recap.length>1?`<tr class="crh"><td class="desc" colspan="2">Summary by section</td></tr>${recap.map(([l,v])=>`<tr class="crs"><td class="desc">${esc(l)}</td><td>${money(v)}</td></tr>`).join("")}${D&&D.total?"":`<tr class="crsub"><td class="desc">Subtotal</td><td>${money(t.rcv)}</td></tr>`}`:"";
-  return `<div class="rp client">${docHead(job,"ESTIMATE")}${dealBanner(t)}
-    ${body||site?`<table class="ctab"><colgroup><col><col style="width:13%"><col style="width:13%"><col style="width:14%"></colgroup><thead><tr><th class="l">Work</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead>${body}${site?`<tbody class="keep">${site}</tbody>`:""}</table>`:`<p>No line items yet.</p>`}
+  return `<div class="rp client">${docHead(job,"ESTIMATE")}${dealBanner(t)}${tmKey(TMI)}
+    ${body||site?`<table class="ctab"><colgroup><col><col style="width:13%"><col style="width:13%"><col style="width:14%"></colgroup><thead><tr><th class="l">Work</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead>${body}${site?`<tbody class="keep">${site}</tbody>`:""}${tmBody}</table>`:`<p>No line items yet.</p>`}
     <div class="ctot"><table><tbody>${recapRows}
       ${D&&D.total?`<tr class="crsub"><td class="desc">Subtotal</td><td>${money(t.rcv+D.total)}</td></tr><tr><td class="desc" colspan="2"><b>${esc(D.note||"Special pricing")}</b></td></tr>${D.lab?`<tr><td class="desc">Labor discount (${dealDesc(D.labT,D.labV)})</td><td>−${money(D.lab)}</td></tr>`:""}${D.mat?`<tr><td class="desc">Material discount (${dealDesc(D.matT,D.matV)})</td><td>−${money(D.mat)}</td></tr>`:""}`:""}
-      <tr class="tot"><td class="desc">Estimate total</td><td>${money(t.rcv)}</td></tr></tbody></table></div>
+      <tr class="tot"><td class="desc">Estimate total</td><td>${money(t.rcv)}</td></tr>
+      ${TMI?`<tr class="crsub"><td class="desc">Fixed contract price</td><td>${money(TMI.fixed)}</td></tr><tr class="tmrow"><td class="desc">${tmB} Time &amp; Material - ${TMI.nte?"not to exceed":"estimated"}</td><td>${money(TMI.nte?TMI.cap:TMI.est)}</td></tr>${TMI.nte&&TMI.capSet&&Math.abs(TMI.cap-TMI.est)>0.005?`<tr class="tot"><td class="desc">Total if T&amp;M reaches the cap</td><td>${money(TMI.top)}</td></tr>`:""}`:""}</tbody></table>
+      ${TMI?`<p class="tmterms">${tmB} ${esc(TMI.terms)}</p>`:""}</div>
     ${allowTable(t,"Material allowances - not included in the total")}
     ${t.rooms.filter(x=>x.room.notes).map(x=>`<div class="rnote"><b>${esc(x.room.name||"Room")}:</b> ${esc(x.room.notes)}</div>`).join("")}
     ${job.job.notes?`<div class="rnote">${esc(job.job.notes)}</div>`:""}
@@ -3616,8 +3678,9 @@ function exclText(){ return JOB.job.excl!=null&&JOB.job.excl!==""?JOB.job.excl:(
 function exclDefault(){ const v=exclText(); JOB.settings.excl=v; ensureDefs(); DEFS.settings.excl=v; pbQueue(); touch(); toast("Saved as your default exclusions for new estimates"); }
 function payData(){ JOB.job.pay=JOB.job.pay||{on:false,rows:[{d:"Deposit at signing",v:"30%"},{d:"Progress payment at rough-in / midpoint",v:"40%"},{d:"Final payment at completion",v:"30%"}]}; return JOB.job.pay; }
 function payAmt(v,total){ v=String(v||"").trim(); if(!v) return 0; if(/%$/.test(v)) return r2(total*(parseFloat(v)||0)/100); return r2(parseFloat(v.replace(/[$,]/g,""))||0); }
-function contractScope(t,job){
-  const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
+function contractScope(t,job,noSite){
+  const so=noSite?null:(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
+  if(noSite) t={...t,site:0};
   const cats=taskGroups(t), NC=job.__nc||noteCtx(job,false);
   if((t.site>0||so) && !cats.some(C=>C.c==="~GEN")) cats.push({c:"~GEN",label:"General",tasks:[]});
   return cats.map(C=>{ const heads=famHeads(C); let lastF=null; const items=C.tasks.map(T=>{ const one=T.kind==="line", nc=T.lines.every(l=>l.cnc), sel=taskSel(T,job), lab=taskLabel(T);
@@ -3635,15 +3698,19 @@ function contractHTML(job){
   const so=(job.ovr||{}).__site, siteD=so&&ovSet(so.d)?so.d:SITE_LABEL;
   const excl=exclText().split(/\n+/).map(x=>x.trim()).filter(Boolean);
   const fsHas=Object.values(job.fs||{}).some(e=>e&&(e.color||e.product||e.sheen));
-  const NC=noteCtx(job,false); job.__nc=NC; let scope; try{ scope=contractScope(t,job); } finally { delete job.__nc; }
-  return `<div class="rp contract">${docHead(job,"PROPOSED CONTRACT","Exhibit A - Scope of Work &amp; Contract Price")}${dealBanner(t)}
-    <h2 class="kh">Scope of work</h2>
+  const TMI=tmInfo(t,job), pb=TMI?TMI.fixed:t.rcv;
+  const NC=noteCtx(job,false); job.__nc=NC; let scope, tmScope=""; try{ scope=contractScope(TMI?TMI.fixedT:t,job); if(TMI) tmScope=contractScope(TMI.tmT,job,true); } finally { delete job.__nc; }
+  return `<div class="rp contract">${docHead(job,"PROPOSED CONTRACT","Exhibit A - Scope of Work &amp; Contract Price")}${dealBanner(t)}${tmKey(TMI)}
+    <h2 class="kh">Scope of work${TMI?" - fixed price":""}</h2>
     ${scope||`<p>No work listed yet.</p>`}
-    <div class="kprice"><span>Contract price</span><b>${money(t.rcv)}</b>
-      ${t.disc&&t.disc.total?`<div class="ksave">${esc(t.disc.note||"Special pricing")}: ${money(t.disc.total)} savings already included</div>`:""}
-      <small>Includes all labor, materials, subcontractors, setup and cleanup listed above.${allowLines.length?` <strong>Does not include</strong> the material allowances below.`:""}</small></div>
+    ${TMI?`<h2 class="kh">${tmB} Time &amp; Material work</h2><div class="tmscope">${tmScope}</div>`:""}
+    <div class="kprice"><span>${TMI?"Fixed contract price":"Contract price"}</span><b>${money(pb)}</b>
+      ${t.disc&&t.disc.total?`<div class="ksave">${esc(t.disc.note||"Special pricing")}: ${money(t.disc.total)} savings already included${TMI?" (in the fixed price and the T&amp;M amount)":""}</div>`:""}
+      <small>Includes all labor, materials, subcontractors, setup and cleanup listed above${TMI?" as fixed price":""}.${allowLines.length?` <strong>Does not include</strong> the material allowances below.`:""}</small></div>
+    ${TMI?`<div class="kprice tmprice"><span>${tmB} Time &amp; Material work - ${TMI.nte?"not to exceed":"estimated"}</span><b>${money(TMI.nte?TMI.cap:TMI.est)}</b><small>${esc(TMI.terms)}</small>
+      <div class="ksave">${TMI.nte?"Total if T&amp;M reaches the cap":"Estimated total"}: <b>${money(TMI.top)}</b></div></div>`:""}
     ${allowLines.length?`<h2 class="kh">Material allowances - not yet selected</h2>${allowTable(t,"").replace(/<h2><\/h2>/,"")}`:""}
-    ${P&&P.rows.length?`<h2 class="kh">Payment schedule</h2><table class="ktab"><tbody>${P.rows.map(r=>`<tr><td class="desc">${esc(r.d)}</td><td>${/%$/.test(String(r.v||"").trim())?esc(r.v):""}</td><td>${money(payAmt(r.v,t.rcv))}</td></tr>`).join("")}</tbody></table>`:""}
+    ${P&&P.rows.length?`<h2 class="kh">Payment schedule${TMI?" - fixed contract price":""}</h2><table class="ktab"><tbody>${P.rows.map(r=>`<tr><td class="desc">${esc(r.d)}</td><td>${/%$/.test(String(r.v||"").trim())?esc(r.v):""}</td><td>${money(payAmt(r.v,pb))}</td></tr>`).join("")}</tbody></table>${TMI?`<p class="tmterms">${tmB} Time &amp; Material work is ${TMI_BT(TMI)}, in addition to the amounts above.</p>`:""}`:""}
     ${excl.length?`<h2 class="kh">Not included</h2><ul class="kexcl">${excl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
     ${fsHas?finishScheduleReport(job,t):""}
     ${job.job.notes?`<div class="rnote">${esc(job.job.notes)}</div>`:""}
@@ -3655,7 +3722,7 @@ function viewContract(){
   const unsel=[], firm=new Map();
   t.rooms.forEach(x=>x.lines.forEach(l=>{ if(l.allow&&l.fam&&!l.fam.gal) unsel.push({x,l}); else if(l.fsFirm&&l.fam) firm.set(l.fam.key,{l,x}); }));
   const byKey=new Map(); for(const u of unsel){ const k=u.l.fam.key; if(!byKey.has(k)) byKey.set(k,{l:u.l,rooms:[],qty:0}); const o=byKey.get(k); o.rooms.push(u.x.room.name||"Room"); o.qty+=u.l.qty; }
-  const P=payData(); const pt=P.rows.reduce((a,r)=>a+payAmt(r.v,t.rcv),0);
+  const P=payData(); const pb=payBase(t,JOB); const pt=P.rows.reduce((a,r)=>a+payAmt(r.v,pb),0);
   return `<section class="card"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
       <div style="flex:1;min-width:280px"><h2 style="margin:0">Proposed Contract <small class="hint">· Exhibit A - scope of work &amp; one contract price</small></h2>
       <p class="hint">Built from the estimate: the scope room by room, then one price with every round-up, setup line, edit and special pricing already in it. Print it and attach it to your contract. The boxes on this page (above the sheet) aren't printed.</p></div>
@@ -3668,7 +3735,7 @@ function viewContract(){
       <div class="tablewrap"><table class="pb"><thead><tr><th class="l">Item</th><th>Your price per unit</th><th>No markup</th></tr></thead><tbody>
       ${[...firm].map(([k,{l}])=>`<tr><td>${esc(l.fam.label)}${l.fam.sel?` <span class="tag sep">${esc(l.fam.sel)}</span>`:""}</td><td class="r">$ <input type="number" step="0.01" min="0" data-fs="${esc(k)}" data-fk="price" value="${esc((fs[k]||{}).price||(l.allowFix?l.fsPrice:""))}"> /${esc(l.u)}</td><td style="text-align:center"><input type="checkbox" data-fs="${esc(k)}" data-fk="nomk" ${(fs[k]||{}).nomk?"checked":""} aria-label="No markup"></td></tr>`).join("")}</tbody></table></div></section>`:""}
     <section class="card"><h2>Payment schedule</h2><label class="row" style="gap:6px"><input type="checkbox" data-pay="0:on" ${P.on?"checked":""}> Show a payment schedule on the contract</label>
-      ${P.on?`<div class="tablewrap"><table class="pb"><thead><tr><th class="l">Payment</th><th>Amount (% or $)</th><th>Amount</th><th></th></tr></thead><tbody>${P.rows.map((r,i)=>`<tr><td><input type="text" data-pay="${i}:d" value="${esc(r.d)}" style="width:320px;text-align:left"></td><td class="r"><input type="text" data-pay="${i}:v" value="${esc(r.v)}" style="width:90px"></td><td class="r num">${money(payAmt(r.v,t.rcv))}</td><td><button class="btn small" type="button" data-act="paydel" data-i="${i}">Remove</button></td></tr>`).join("")}
+      ${P.on?`<div class="tablewrap"><table class="pb"><thead><tr><th class="l">Payment</th><th>Amount (% or $)</th><th>Amount</th><th></th></tr></thead><tbody>${P.rows.map((r,i)=>`<tr><td><input type="text" data-pay="${i}:d" value="${esc(r.d)}" style="width:320px;text-align:left"></td><td class="r"><input type="text" data-pay="${i}:v" value="${esc(r.v)}" style="width:90px"></td><td class="r num">${money(payAmt(r.v,pb))}</td><td><button class="btn small" type="button" data-act="paydel" data-i="${i}">Remove</button></td></tr>`).join("")}
         <tr><td><button class="btn small" type="button" data-act="payadd">+ Add a payment</button></td><td></td><td class="r num"><b>${money(pt)}</b>${Math.abs(pt-t.rcv)>0.5?` <span class="oldtxt">≠ contract price ${money(t.rcv)}</span>`:""}</td><td></td></tr></tbody></table></div>`:""}</section>
     <section class="card"><h2>Not included (exclusions)</h2><p class="hint">One per line. Printed on the contract.</p>
       <textarea id="exclText" rows="7" style="width:100%">${esc(exclText())}</textarea>
@@ -4150,7 +4217,7 @@ const LS_KEY = "delmar-estimator-v1";
 function lsGet(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"null");}catch(e){return null;}}
 function lsSet(v){try{localStorage.setItem(LS_KEY,JSON.stringify(v)); return true;}catch(e){ return false; }}
 function stampTxt(t){ const d=new Date(t||Date.now()); return d.toLocaleDateString("en-US",{month:"short",day:"numeric"})+", "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).toLowerCase(); }
-function jobName(j){return j.job.estName || j.job.client || j.job.address || "Untitled – "+stampTxt(j.created||j.updated);}
+function jobName(j){return (j.backup&&j.backup.name) || j.job.estName || j.job.client || j.job.address || "Untitled – "+stampTxt(j.created||j.updated);}
 
 function setSaveState(t){$("#saveState").textContent=t;}
 let FRESH=false;   // a blank estimate opened at startup - not saved until something is entered
@@ -4236,6 +4303,43 @@ async function loadJob(id){
   if(!j){const l=lsGet(); j=l&&l.jobs&&l.jobs[id]?l.jobs[id]:null;}
   if(j){migrate(j); syncCustoms(j); JOB=j; FRESH=false; ROOM_IX=0; render(); setSaveState("Opened"); const l=lsGet()||{jobs:{}}; l.current=id; lsSet(l);}
 }
+/* ---------------- named backup copies: a frozen copy saved as its own estimate; you keep working in the original ---------------- */
+function backupDefName(j){ const d=new Date(); const p=n=>String(n).padStart(2,"0");
+  const base=String(jobName(j)).replace(/\s+BACKUP\b.*$/i,"").trim();
+  return `${base.toUpperCase()} BACKUP ${p(d.getMonth()+1)}-${p(d.getDate())}-${d.getFullYear()} ${d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}`; }
+async function getJobById(id){ if(JOB&&JOB.id===id) return clone(JOB);
+  let j=null; if(DB&&UID){ try{ const s=await DB.collection("data/users/"+UID).doc(id).get(); if(s.exists) j=clone(s.data()); }catch(e){} }
+  if(!j){ const l=lsGet(); j=l&&l.jobs&&l.jobs[id]?clone(l.jobs[id]):null; } return j; }
+async function backupAsk(id){ const src=await getJobById(id||JOB.id); if(!src){ toast("Couldn't find that estimate"); return; }
+  askModal("Save a backup copy",`<p class="hint">Saves a frozen copy of <b>${esc(jobName(src))}</b> as its own estimate in Jobs. ${src.id===JOB.id?"You keep working here - this estimate saves as usual.":""}</p>
+    <label class="f">Backup name<input type="text" id="bk_name" value="${esc(backupDefName(src))}"></label>
+    <label class="row" style="gap:6px;margin-top:6px"><input type="checkbox" id="bk_dl"> Also download a copy to this computer</label>`,
+    `<button class="btn" type="button" data-act="resetcancel">Cancel</button><button class="btn primary" type="button" data-act="bkgo" data-id="${esc(src.id)}">Save backup</button>`);
+  setTimeout(()=>{ const i=document.getElementById("bk_name"); if(i){ i.focus(); i.select(); } },30); }
+function storeJob(snap){ const meta={id:snap.id,name:jobName(snap),updated:snap.updated}; const i=JOBS.findIndex(x=>x.id===snap.id); if(i>=0) JOBS[i]=meta; else JOBS.unshift(meta);
+  const local=lsGet()||{jobs:{}}; local.jobs=local.jobs||{}; local.jobs[snap.id]=snap;
+  let ok=lsSet(local); if(!ok){ local.bak={}; ok=lsSet(local); }
+  if(DB&&UID){ writing=writing.then(()=>DB.collection("data/users/"+UID).doc(snap.id).set(snap)).catch(()=>{}); }
+  return ok||!!(DB&&UID); }
+async function backupGo(id){ const name=(document.getElementById("bk_name").value||"").trim(), dl=document.getElementById("bk_dl").checked;
+  if(!name){ toast("Type a name for the backup"); return; }
+  if(JOB&&JOB.id===id&&!FRESH){ clearTimeout(saveTimer); persist(); }
+  const src=await getJobById(id); if(!src) return;
+  const why=jobProblem(src); if(why){ toast("⚠ Not backed up - "+why); return; }
+  const snap=clone(src); snap.id=newId("job"); snap.backup={name, of:src.id, at:Date.now()}; snap.updated=Date.now();
+  document.getElementById("pbModal")?.remove();
+  const fn=`${name.replace(/[^\w\- ]+/g,"-").replace(/-+/g,"-")}.json`;
+  if(!storeJob(snap)){ if(dl) saveFile(fn, JSON.stringify(snap,null,1)); toast("⚠ This device's storage is full - the backup wasn't saved here. Delete old jobs"+(dl?" (the downloaded copy is safe).":" or tick the download.")); }
+  else { if(dl) saveFile(fn, JSON.stringify(snap,null,1)); toast(`Backup saved: ${name}${dl&&!DL?" · copy downloaded to your Downloads folder":""}`); }
+  render(); }
+// open a downloaded backup file: it comes in as its own estimate (never over an existing one)
+function importAsk(){ const inp=document.createElement("input"); inp.type="file"; inp.accept=".json,application/json";
+  inp.onchange=async()=>{ const f=inp.files&&inp.files[0]; if(!f) return; let j; try{ j=JSON.parse(await f.text()); }catch(e){ toast("That file isn't an estimate backup"); return; }
+    if(!j||!Array.isArray(j.rooms)||!j.job){ toast("That file isn't an estimate backup"); return; }
+    migrate(j); syncCustoms(j); const why=jobProblem(j); if(why){ toast("⚠ Can't open it - "+why); return; }
+    j.id=newId("job"); j.updated=Date.now(); j.backup={...(j.backup||{}), name:((j.backup&&j.backup.name)||jobName(j))+" (from file)", at:(j.backup&&j.backup.at)||Date.now()};
+    storeJob(j); toast("Added to your estimates: "+jobName(j)); render(); };
+  inp.click(); }
 async function deleteJob(id){ histPut(id,null);
   JOBS=JOBS.filter(x=>x.id!==id);
   const l=lsGet()||{jobs:{}}; if(l.jobs) delete l.jobs[id]; if(l.bak) delete l.bak[id]; if(l.current===id) delete l.current; lsSet(l);
@@ -4433,6 +4537,7 @@ function render(){
   else app.innerHTML=viewJobs();
   if(["rooms","report","scope","contract"].includes(VIEW)){ const L=scopeAutoLines(); if(L.length) app.insertAdjacentHTML("afterbegin",`<div class="saubar">⚠ <b>${L.length} paint line${L.length===1?"":"s"} (${money(L.reduce((a,x)=>a+x.v,0))})</b> ${L.length===1?"was":"were"} checked automatically by a General scope pick - including lines you may have unchecked earlier. <button class="btn small primary" type="button" data-act="sauAsk">Review</button></div>`); }
   tidyNumbers(app);
+  app.querySelectorAll("[data-tmind]").forEach(e=>{ e.indeterminate=true; });
   enhanceCollapse(app);
   setStickOffsets(); scopeSync();
 }
@@ -4936,9 +5041,9 @@ function viewRooms(){
 
 /* ----- report ----- */
 function fmtDate(s){if(!s) return ""; const [y,m,d]=s.split("-"); return `${+m}/${+d}/${y}`;}
-const SHOW={detail:false, all:false, client:false};
+const SHOW={detail:false, all:false, client:false, tmPick:false};
 function reportHTML(job, opts={}){
-  const t=totals(job), s=job.settings, c=job.company, j=job.job;
+  const t=totals(job), s=job.settings, c=job.company, j=job.job, TMI=tmInfo(t,job);
   const ins = j.type==="insurance";
   const est = esc(j.estName || (j.client||"ESTIMATE").toUpperCase().replace(/\s+/g,"_"));
   const hasTax = s.tax>0;
@@ -4960,18 +5065,19 @@ function reportHTML(job, opts={}){
     const edt = opts.edit ? ` <button class="lnedit" type="button" data-act="lnedit" data-lk="${esc(l.lk||"")}" title="Edit this line on the client estimate & contract">✎</button>` : "";
     const ov = l.ovr ? `<div class="edited">✎ Client copy: ${l.cnc?"<b>No charge</b>":`${esc(l.cdesc!==l.desc?"“"+l.cdesc+"” · ":"")}${qfmt(l.cq)} ${esc(l.u)} × ${money(l.cunit)} = <b>${money(l.crcv)}</b>`} <span>(was ${money(l.rcv)})</span>${l.stale?` <b class="oldtxt">· room changed since you edited this - check it</b>`:""}</div>` : "";
     const nm = l.nomk ? `<span class="tag">at cost - no markup</span>` : "";
-    return `<tr class="line"><td class="desc"><span${nmk?' class="hasnote"':""}>${esc(l.desc)}${nmk}</span>${edt}${opts.edit?lnDelBtn(l):""}${opts.edit&&l.lk?noteBtn(l.lk):""}${tag}${nm}${vtag}${det}${autoTxt}${alw}${ov}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${l.hrs?hfmt(l.hrs):"-"}</td><td>${qfmt(l.unit)}</td>${lm}${hasTax?`<td>${qfmt(l.tax)}</td>`:""}<td>${qfmt(l.op)}</td><td>${qfmt(l.rcv)}</td></tr>`;
+    const tm=isTM(job,l);
+    return `<tr class="line${tm?" tm":""}"><td class="desc">${opts.tmPick&&l.lk?`<input type="checkbox" class="tmcb" data-tmlk="${esc(l.lk)}" ${tm?"checked":""} aria-label="Bill as Time & Material">`:""}<span${nmk?' class="hasnote"':""}>${esc(l.desc)}${nmk}</span>${tm?tmB:""}${edt}${opts.edit?lnDelBtn(l):""}${opts.edit&&l.lk?noteBtn(l.lk):""}${tag}${nm}${vtag}${det}${autoTxt}${alw}${ov}</td><td>${qfmt(l.qty)} ${esc(l.u)}</td><td>${l.hrs?hfmt(l.hrs):"-"}</td><td>${qfmt(l.unit)}</td>${lm}${hasTax?`<td>${qfmt(l.tax)}</td>`:""}<td>${qfmt(l.op)}</td><td>${qfmt(l.rcv)}</td></tr>`;
   };
   const rooms=t.rooms.filter(x=>x.lines.length).map(x=>{
     const r=x.room, d=roomDims(r); for(const l of x.lines) l.__room=r.name||"Room";
-    const groups=groupLines(x.lines).map(G=>{
-      const subRows=G.subs.map(S=>{ const st=sumLines(S.lines);
-        return `${S.s?`<tr class="subrow"><td class="desc">${esc(S.s)}</td><td></td><td>${st.hrs+st.plmHrs?hfmt(st.hrs+st.plmHrs):""}</td><td colspan="${cols-4}"></td><td>${qfmt(st.rcv)}</td></tr>`:""}${S.lines.map(lineRow).join("")}`; }).join("");
-      return `<tr class="catrow"><td class="desc">${esc(G.label)}</td><td></td><td>${G.hrs+G.plmHrs?hfmt(G.hrs+G.plmHrs)+" h":""}</td><td colspan="${cols-4}"></td><td>${money(G.rcv)}</td></tr>${subRows}`;
+    const groups=groupLines(x.lines).map((G,gi)=>{
+      const subRows=G.subs.map((S,si)=>{ const st=sumLines(S.lines);
+        return `${S.s?`<tr class="subrow"><td class="desc">${opts.tmPick?tmGroupBox(S.lines,`${r.id}|${gi}|${si}`,S.s):""}${esc(S.s)}</td><td></td><td>${st.hrs+st.plmHrs?hfmt(st.hrs+st.plmHrs):""}</td><td colspan="${cols-4}"></td><td>${qfmt(st.rcv)}</td></tr>`:""}${S.lines.map(lineRow).join("")}`; }).join("");
+      return `<tr class="catrow"><td class="desc">${opts.tmPick?tmGroupBox(G.subs.flatMap(S=>S.lines),`${r.id}|${gi}|`,G.label):""}${esc(G.label)}</td><td></td><td>${G.hrs+G.plmHrs?hfmt(G.hrs+G.plmHrs)+" h":""}</td><td colspan="${cols-4}"></td><td>${money(G.rcv)}</td></tr>${subRows}`;
     }).join("");
     const ot=openText(r);
     const dims = (d.has ? `<div class="rdims"><span>${qfmt(d.floor)} SF floor</span><span>${qfmt(d.sy)} SY</span><span>${qfmt(d.perim)} LF perimeter</span><span>${qfmt(d.wall)} SF walls${d.op.list&&d.gross>d.wall?" (net of openings)":""}</span></div>` : "")+(ot?`<div class="rdims"><span>${esc(ot)}</span></div>`:"");
-    return `<div class="room"><div class="rhead"><b>${esc(r.name||"Room")}${opts.edit?` <button class="lnadd" type="button" data-act="addln" data-room="${esc(r.id)}">+ Add line</button>`:""}</b><span>${d.rect && !d.over?`${+r.l}' × ${+r.w}'${r.h?` × ${+r.h}' ceiling`:""}`:(r.h?`${+r.h}' ceiling`:"")}</span></div>${dims}
+    return `<div class="room"><div class="rhead"><b>${opts.tmPick?tmGroupBox(x.lines,`${r.id}||`,r.name||"Room"):""}${esc(r.name||"Room")}${opts.edit?` <button class="lnadd" type="button" data-act="addln" data-room="${esc(r.id)}">+ Add line</button>`:""}</b><span>${d.rect && !d.over?`${+r.l}' × ${+r.w}'${r.h?` × ${+r.h}' ceiling`:""}`:(r.h?`${+r.h}' ceiling`:"")}</span></div>${dims}
       <table>${colg}${head}<tbody>${groups}
       <tr class="rtot"><td class="desc">Column totals</td><td></td><td>${hfmt(x.hrs+x.plmHrs)}</td><td></td><td>${qfmt(x.lab)}</td><td>${qfmt(x.mat)}</td><td>${qfmt(x.sub+x.cus)}</td>${hasTax?`<td>${qfmt(x.tax)}</td>`:""}<td>${qfmt(x.op)}</td><td>${qfmt(x.rcv)}</td></tr></tbody></table>
       <div class="rsum"><table class="rbreak"><tbody>
@@ -4999,7 +5105,7 @@ function reportHTML(job, opts={}){
     <div class="info">
       ${info(ins?"Insured:":"Client:",j.client)}${info("Property:",[j.address,j.city].filter(Boolean).join(", "))}
       ${ins?`${info("Insurance company:",j.carrier)}${info("Claim number:",j.claim)}${info("Adjuster:",j.adjuster)}${info("Type of loss:",j.loss)}${info("Date of loss:",fmtDate(j.dateLoss))}`:info("Project:",j.loss)}
-    </div>
+    </div>${tmKey(TMI)}
     <div class="basis">Price basis (${ins?"insurance repair":"remodel"}): our labor ${money(s.rate)}/hr${t.rooms.some(x=>x.lines.some(l=>l.item.tr))?`; plumbing, electrical &amp; HVAC are by licensed subcontractors (see the Subcontractors recap)`:""}. Hours are estimated from production rates for remodel work, adjusted by difficulty (Standard ×${dfac(s,"std")}, Complicated ×${dfac(s,"cmp")}, Custom ×${dfac(s,"cus")}).
       Materials include ${s.waste}% waste; ${s.markup}% overhead &amp; profit is added on materials${t.opSub?` and on subcontractor &amp; testing work (rate set per sub)`:""} (O&amp;P column). No O&amp;P is added on our labor.
       Finish materials not yet selected (e.g. flooring) are shown as allowances and are not included in the total. ${s.tax>0?`Material sales tax ${s.tax}%.`:`No sales tax (Oregon).`}<br>${ROUND_NOTE}<br><b>Key:</b> SF = square feet · LF = linear feet · EA = each · HR = hours · LD = truck loads · SY = square yards · SQ = roofing squares (100 SF) · O&amp;P = overhead &amp; profit · Hours = estimated labor hours.</div>
@@ -5044,6 +5150,7 @@ function reportHTML(job, opts={}){
         ${t.allowHi?`<tr><td class="desc">Plus finish material allowances</td><td>${money0(t.allowLo)} - ${money0(t.allowHi)}</td></tr>
         <tr class="tot"><td class="desc">Budget range with allowances</td><td>${money0(t.rcv+t.allowLo)} - ${money0(t.rcv+t.allowHi)}</td></tr>`:""}
       </tbody></table></div>
+      ${tmSummaryInternal(TMI)}
       ${subRecapReport(job,t)}
       ${finishScheduleReport(job,t)}
       ${NC.section()}
@@ -5061,6 +5168,7 @@ function viewReport(){
         <label class="row" for="haulMinOn" style="gap:6px;font-size:13px"><input id="haulMinOn" type="checkbox" ${JOB.settings.haulMinOn!==false?"checked":""}> Apply haul-off minimum (${+JOB.settings.haulMinHrs} hrs + ${money(JOB.settings.haulMinFee)} dump fee)</label>
         <button class="btn ${SHOW.client?"":"primary"}" type="button" data-act="viewclient">${SHOW.client?"← Back to full estimate":"View client estimate"}</button>
         <button class="btn" type="button" data-act="addln">+ Add a line</button>
+        <button class="btn ${SHOW.tmPick?"primary":""}" type="button" data-act="tmpick">${SHOW.tmPick?"Done choosing T&amp;M":"Choose Time &amp; Material items"}</button>
         ${pszSelect()}<button class="btn primary" type="button" data-act="printest" data-kind="client">Print client estimate</button>
         <button class="btn" type="button" data-act="download" data-kind="client">Download client estimate</button>
         <button class="btn" type="button" data-act="printest" data-kind="detail">Print detailed copy</button>
@@ -5072,8 +5180,10 @@ function viewReport(){
   </section>
   ${checksCard()}
   ${dealCard(totals(JOB))}
+  ${tmCard(totals(JOB))}
+  ${SHOW.tmPick?`<div class="viewbar tmbar">${tmB} <b>Tick the work to bill as Time &amp; Material (T&amp;M).</b> Everything else stays in the fixed price. A room, section or sub-heading box ticks everything under it. <button class="btn small primary" type="button" data-act="tmpick">Done</button></div>`:""}
   ${SHOW.client?`<div class="viewbar"><b>Client estimate</b> - exactly what prints or downloads with "client estimate". ✎ still edits a line. <button class="btn small" type="button" data-act="viewclient">← Back to full estimate</button></div>`:""}
-  <div class="sheetwrap"><div class="sheet">${SHOW.client?clientReportHTML(JOB,{edit:true}):reportHTML(JOB,{detail:SHOW.detail,edit:true})}</div></div>`;
+  <div class="sheetwrap"><div class="sheet">${SHOW.client?clientReportHTML(JOB,{edit:true}):reportHTML(JOB,{detail:SHOW.detail,edit:true,tmPick:SHOW.tmPick})}</div></div>`;
 }
 function pbRow(it,s){
   const p=unitParts(it,s,"std"), pc=unitParts(it,s,"cmp"), pu=unitParts(it,s,"cus");
@@ -5199,11 +5309,11 @@ function viewPrices(){
 function viewMatPricing(){ return `${pricebookBar("mat")}${matCatalogCard()}`; }
 function viewJobs(){
   const list=JOBS.slice().sort((a,b)=>b.updated-a.updated).map(m=>`<div class="jobrow" aria-current="${m.id===JOB.id}">
-    <div><b>${esc(m.name)}</b><div class="hint">Last edited ${new Date(m.updated).toLocaleString()}</div></div>
-    <div class="row"><button class="btn small" type="button" data-act="histask" data-id="${m.id}" title="Snapshots every 15 minutes and the start of each day">Version history</button>${((lsGet()||{}).bak||{})[m.id]?.length?`<button class="btn small" type="button" data-act="restoreask" data-id="${m.id}">Last saves</button>`:""}<button class="btn small" type="button" data-act="open" data-id="${m.id}">Open</button>
+    <div><b>${esc(m.name)}</b>${/ BACKUP\b|\(from file\)$/.test(m.name)||m.bk?` <span class="bktag">BACKUP</span>`:""}<div class="hint">${/ BACKUP\b|\(from file\)$/.test(m.name)||m.bk?"Saved":"Last edited"} ${new Date(m.updated).toLocaleString()}</div></div>
+    <div class="row"><button class="btn small" type="button" data-act="histask" data-id="${m.id}" title="Snapshots every 15 minutes and the start of each day">Version history</button>${((lsGet()||{}).bak||{})[m.id]?.length?`<button class="btn small" type="button" data-act="restoreask" data-id="${m.id}">Last saves</button>`:""}<button class="btn small" type="button" data-act="bkask" data-id="${m.id}">Save backup copy</button><button class="btn small" type="button" data-act="open" data-id="${m.id}">Open</button>
     <button class="btn small danger" type="button" data-act="deljob" data-id="${m.id}">Delete</button></div></div>`).join("");
   return `<section class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Your estimates</h2>
-      <button class="btn primary" type="button" data-act="newjob">Start a new estimate</button></div>
+      <span class="row" style="gap:6px"><button class="btn" type="button" data-act="bkimport" title="Open a backup file you downloaded - it's added as its own estimate">Open a backup file</button><button class="btn primary" type="button" data-act="newjob">Start a new estimate</button></span></div>
     <div class="joblist">${list||`<p class="hint">No saved estimates yet.</p>`}</div>
     <p class="hint" style="margin-top:10px">${window.APP_MODE?`Estimates save on this device instantly and sync to your account whenever you're online.${window.APP_USER?` Signed in as <b>${esc(window.APP_USER)}</b>. <button class="btn small" type="button" data-act="signout">Sign out</button>`:""}`:DB&&UID?"Estimates save to your Claude account automatically.":"Estimates save in this browser on this PC."}</p></section>
   <section class="card"><h2>Backup</h2><div class="row">
@@ -5269,6 +5379,8 @@ document.addEventListener("click", async e=>{
   else if(a==="viewclient"){ SHOW.client=!SHOW.client; render(); window.scrollTo(0,0); }
   else if(a==="lnsave"){ lnEditSave(b.dataset.lk); }
   else if(a==="lndel"){ lnDel(b.dataset.lk,b); }
+  else if(a==="tmpick"){ SHOW.tmPick=!SHOW.tmPick; if(SHOW.tmPick) SHOW.client=false; render(); }
+  else if(a==="tmclear"){ if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="Click again to untick all"; return; } if(JOB.tm) JOB.tm.lines={}; touch(); render(); toast("All lines back in the fixed price"); }
   else if(a==="lngo"){ lnGo(b.dataset.lk); }
   else if(a==="lnundo"){ const u=LN_UNDO; LN_UNDO=null; $("#toast").hidden=true; if(u) u(); }
   else if(a==="addln"){ addLnOpen(b.dataset.room||""); }
@@ -5327,6 +5439,9 @@ document.addEventListener("click", async e=>{
   else if(a==="newjob"){ if(!FRESH){ clearTimeout(saveTimer); await persist(); } const lc=lsGet(); if(lc){ delete lc.current; lsSet(lc); } JOB=newJob(DEFS); migrate(JOB); syncCustoms(JOB); FRESH=true; ROOM_IX=0; VIEW="cover"; setSaveState("New estimate - saves as soon as you enter something"); render();}
   else if(a==="open"){ if(!FRESH) await persist(); await loadJob(b.dataset.id); VIEW="cover"; render();}
   else if(a==="deljob"){ if(b.dataset.sure!=="1"){b.dataset.sure="1"; b.textContent="Click again to delete"; return;} await deleteJob(b.dataset.id);}
+  else if(a==="bkask"){ backupAsk(b.dataset.id||""); }
+  else if(a==="bkgo"){ await backupGo(b.dataset.id); }
+  else if(a==="bkimport"){ importAsk(); }
   else if(a==="exportjson"){saveFile(`${jobName(JOB).replace(/[^\w\- ]+/g,"")} backup.json`, JSON.stringify(JOB,null,1));}
 });
 /* tap or click anything with a note (title) to read it - hover-only notes never showed on iPad */
@@ -5432,6 +5547,12 @@ document.addEventListener("change", e=>{
     r.sel[id]={...cur, ts: el.value===TILE_DEF_STY[id] ? undefined : el.value}; if(r.sel[id].ts===undefined) delete r.sel[id].ts; touch(); render(); return; }
   if(el.dataset.diff){ const r=JOB.rooms[ROOM_IX]; const id=el.dataset.diff; const cur=r.sel[id]||{on:false,q:""};
     r.sel[id]={...cur, d: el.value===(r.diff||"std") ? undefined : el.value}; touch(); render(); return; }
+  if(el.dataset.tmlk!==undefined||el.dataset.tmg!==undefined){ JOB.tm=JOB.tm||{}; const L=JOB.tm.lines=JOB.tm.lines||{}; let lks=[];
+    if(el.dataset.tmlk!==undefined) lks=[el.dataset.tmlk];
+    else { const [rid,gi,si]=el.dataset.tmg.split("|"); const x=totals(JOB).rooms.find(y=>y.room.id===rid); if(x){ let ls=x.lines;
+      if(gi!==""){ const G=groupLines(x.lines)[+gi]; ls=G?(si!==""?((G.subs[+si]||{}).lines||[]):G.subs.flatMap(S=>S.lines)):[]; } lks=ls.map(l=>l.lk).filter(Boolean); } }
+    for(const k of lks){ if(el.checked) L[k]=1; else delete L[k]; } touch(); render(); return; }
+  if(el.dataset.tm){ JOB.tm=JOB.tm||{lines:{}}; const k=el.dataset.tm; if(k==="nte") JOB.tm.nte=el.checked; else if(el.value==="") delete JOB.tm[k]; else JOB.tm[k]=el.value; touch(); render(); return; }
   if(el.type==="checkbox" && el.dataset.item){const r=JOB.rooms[ROOM_IX]; const id=el.dataset.item;
     const cur=r.sel[id]||{q:""};
     if(AUTO[id]){ r.sel[id]={...cur, on:el.checked, q:cur.q, auto: cur.auto!==false || !(+cur.q>0)}; touch(); render(); return; }
