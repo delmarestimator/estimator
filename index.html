@@ -353,6 +353,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 .rp tr.tmrow td{background:#fff3cf;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rp .nte{font-weight:normal;font-size:8px;text-transform:uppercase;letter-spacing:.03em;color:#7a5a00}.rp b.nte{font-size:inherit;text-transform:none;letter-spacing:0;font-weight:600}
 .rp .tmterms{font-size:10px;margin:6px 0;padding:5px 8px;border-left:3px solid #e0a800;background:#fffaf0}
+.rp tr.kpsub td{border-top:1px solid #173a57}.rp tr.kptot td{border-top:2px solid #173a57;font-size:1.05em}
 .rp .kprice.tmprice{border-color:#e0a800;background:#fffaf0}
 .tmcb{margin:0 6px 0 0;vertical-align:middle;width:15px;height:15px;cursor:pointer}
 .rp.client .ctab,.rp .ktab{width:100%;border-collapse:collapse;margin-top:4px}
@@ -489,7 +490,7 @@ a.hd{display:block;font-size:11px;color:var(--accent);margin-top:2px}
 <main id="app"></main>
 <div id="tipPop" class="tippop" role="tooltip" hidden></div>
 <div id="toast" class="toast" hidden></div>
-<script>window.APP_MODE=true;window.APP_BUILD="20261230-211348";</script>
+<script>window.APP_MODE=true;window.APP_BUILD="20261230-215724";</script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -3338,14 +3339,20 @@ function applyEdits(job,rooms,gl,minTot){
 }
 /* ---------------- Time & Material work: picked line by line (room by room); priced in the bid as usual, then shown on the client copy & contract as T&M ---------------- */
 const TMI_BT=I=>TM_BILL[I.T.bill]||TM_BILL.prog;
-const TM_BILL={prog:"billed with each progress payment", wk2:"billed every two weeks", done:"billed at completion"};
+const TM_BILL={prog:"billed with each progress payment for work completed to date", wk:"invoiced weekly for work completed", wk2:"invoiced every two weeks for work completed", mo:"invoiced monthly for work completed", done:"invoiced when the Time & Material work is complete", final:"billed with the final payment"};
+const TM_BILL_LBL={prog:"With each progress payment", wk:"Weekly", wk2:"Every two weeks", mo:"Monthly", done:"At completion of the T&M work", final:"With the final payment"};
+const TM_DUE={rcpt:"due upon receipt", "7":"due within 7 days of invoice", "10":"due within 10 days of invoice", "15":"due within 15 days of invoice", "30":"due within 30 days of invoice"};
+const TM_DUE_LBL={rcpt:"Upon receipt", "7":"Within 7 days", "10":"Within 10 days", "15":"Within 15 days", "30":"Within 30 days"};
+const tmDue=T=>TM_DUE[T.due]||TM_DUE["7"];
+function tmPayDesc(I){ const T=I.T; if(String(T.payd||"").trim()) return String(T.payd).trim(); const b=TMI_BT(I); return `Time & Material work: ${b}, ${tmDue(T)}`; }
 function lineDisc(t,l){ const D=t.disc; if(!D||!(D.total>0)) return 0; const it=l.item||{}, f=l.cnc?0:(l.rcv>0?(l.crcv??l.rcv)/l.rcv:1), crew=!it.r&&!l.sub&&!l.custom; if(!crew) return 0;
   const lab=(+l.labT||0)*f, mat=((+l.matT||0)+(+l.tax||0)+(+l.op||0))*f;
   return (D.labBase>0?D.lab*lab/D.labBase:0)+(D.matBase>0?D.mat*mat/D.matBase:0); }
 function tmTerms(I){ const T=I.T, bt=TM_BILL[T.bill]||TM_BILL.prog;
   if(String(T.txt||"").trim()) return String(T.txt).trim();
-  return I.nte ? `Billed at ${money(I.rate)}/hr labor plus materials at cost + ${+I.mk}%, ${bt}. ${I.each?`Contractor agrees to perform each Time & Material item without exceeding the amount shown for it. These amounts change only by signed change order if the scope of work changes.`:`Contractor agrees to perform all Time & Material work combined without exceeding ${money(I.cap)}. Individual items may run over or under their estimated amounts. This amount changes only by signed change order if the scope of work changes.`}`
-    : `Billed at actual time and materials: ${money(I.rate)}/hr labor plus materials at cost + ${+I.mk}%, ${bt}. ${money(I.est)} is an estimate, not a fixed price.`; }
+  const dep=I.dep>0?` A deposit of ${money(I.dep)} is due at signing and credited against Time & Material invoices.`:"", inv=`, ${tmDue(T)}. Each invoice itemizes labor hours and materials.`;
+  return I.nte ? `Billed at ${money(I.rate)}/hr labor plus materials at cost + ${+I.mk}%, ${bt}${inv} ${I.each?`Contractor agrees to perform each Time & Material item without exceeding the amount shown for it. These amounts change only by signed change order if the scope of work changes.`:`Contractor agrees to perform all Time & Material work combined without exceeding ${money(I.cap)}. Individual items may run over or under their estimated amounts. This amount changes only by signed change order if the scope of work changes.`}${dep}`
+    : `Billed at actual time and materials: ${money(I.rate)}/hr labor plus materials at cost + ${+I.mk}%, ${bt}${inv} ${money(I.est)} is an estimate, not a fixed price.${dep}`; }
 function tmInfo(t,job){ const T=job.tm||{}, L=T.lines||{}; if(!Object.keys(L).length) return null;
   const lines=[]; for(const x of t.rooms) for(const l of x.lines) if(l.lk&&L[l.lk]) lines.push(l); if(!lines.length) return null;
   const s=job.settings, rate=ovSet(T.rate)?+T.rate:+s.rate, mk=ovSet(T.mk)?+T.mk:+s.markup;
@@ -3355,7 +3362,7 @@ function tmInfo(t,job){ const T=job.tm||{}, L=T.lines||{}; if(!Object.keys(L).le
     if(crew&&!l.cnc){ hrs+=+l.hrs||0; bill+=(+l.hrs||0)*rate+((+l.matT||0)+(+l.tax||0))*(1+mk/100); } else bill+=l.cnc?0:(l.crcv??l.rcv); }
   const only=keep=>({...t, rooms:t.rooms.map(x=>({...x, lines:x.lines.filter(l=>!!(l.lk&&L[l.lk])===keep)}))});
   const fixed=r2(t.rcv-est), I={T,lines,rate,mk,bid,disc,est,nte,cap,capSet,fixed,top:r2(fixed+(nte?cap:est)),hrs:r2(hrs),bill:r2(bill),fixedT:only(false),tmT:only(true)};
-  I.each=nte&&T.per==="each";
+  I.each=nte&&T.per==="each"; I.dep=+T.dep>0?r2((nte?cap:est)*Math.min(+T.dep,100)/100):0;
   if(I.each){ const tasks=taskGroups(I.tmT).flatMap(C=>C.tasks), k=est>0?cap/est:1; let left=cap; I.items=new Map(); I.itemList=[];
     tasks.forEach((Tk,i)=>{ const e=r2(Tk.lines.reduce((a,l)=>a+(l.cnc?0:(l.crcv??l.rcv))-lineDisc(t,l),0)), c=i===tasks.length-1?r2(left):r2(e*k); left=r2(left-c);
       let b=0, h=0; for(const l of Tk.lines){ const crew=!(l.item&&l.item.r)&&!l.sub&&!l.custom; if(l.cnc) continue; if(crew){ h+=+l.hrs||0; b+=(+l.hrs||0)*rate+((+l.matT||0)+(+l.tax||0))*(1+mk/100); } else b+=(l.crcv??l.rcv); }
@@ -3374,7 +3381,9 @@ function tmCard(t){ const I=tmInfo(t,JOB), T=JOB.tm||{}, s=JOB.settings; if(!I&&
     <div class="grid g3" style="align-items:end;margin-top:8px">
       <label class="f">T&amp;M labor rate ($/hr)<input type="number" step="0.01" min="0" data-tm="rate" value="${esc(T.rate??"")}" placeholder="${+s.rate}"></label>
       <label class="f">Material markup (%)<input type="number" step="any" min="0" data-tm="mk" value="${esc(T.mk??"")}" placeholder="${+s.markup}"></label>
-      <label class="f">Billing<select data-tm="bill">${Object.entries({prog:"With each progress payment",wk2:"Every two weeks",done:"At completion"}).map(([k,v])=>`<option value="${k}"${(T.bill||"prog")===k?" selected":""}>${v}</option>`).join("")}</select></label>
+      <label class="f">Billing<select data-tm="bill">${Object.entries(TM_BILL_LBL).map(([k,v])=>`<option value="${k}"${(TM_BILL[T.bill]?T.bill:"prog")===k?" selected":""}>${esc(v)}</option>`).join("")}</select></label>
+      <label class="f">Payment due<select data-tm="due">${Object.entries(TM_DUE_LBL).map(([k,v])=>`<option value="${k}"${(TM_DUE[T.due]?T.due:"7")===k?" selected":""}>${v}</option>`).join("")}</select></label>
+      <label class="f">T&amp;M deposit at signing (% of T&amp;M)<input type="number" step="any" min="0" max="100" data-tm="dep" value="${esc(T.dep??"")}" placeholder="none">${I.dep?`<small class="hint">= ${money(I.dep)}, credited against T&amp;M invoices</small>`:""}</label>
       <label class="f"><span class="row" style="gap:6px"><input type="checkbox" data-tm="nte" ${I.nte?"checked":""}> Not to exceed</span><input type="number" step="0.01" min="0" data-tm="cap" value="${esc(T.cap??"")}" placeholder="${I.est.toFixed(2)}" ${I.nte?"":"disabled"} aria-label="Not-to-exceed amount"></label>
       <label class="f">Not to exceed applies to<select data-tm="per" ${I.nte?"":"disabled"}><option value="all"${T.per!=="each"?" selected":""}>All T&amp;M work combined</option><option value="each"${T.per==="each"?" selected":""}>Each item separately</option></select></label>
       <label class="f" style="grid-column:span 2">Wording on the estimate &amp; contract <small class="hint">(blank = standard, keeps the numbers up to date)</small><textarea data-tm="txt" rows="2" placeholder="${esc(tmTerms({...I,T:{...T,txt:""}}))}">${esc(T.txt||"")}</textarea></label>
@@ -3382,6 +3391,11 @@ function tmCard(t){ const I=tmInfo(t,JOB), T=JOB.tm||{}, s=JOB.settings; if(!I&&
     <p class="hint" style="margin-top:6px">In the bid: ${money(I.bid)}${I.disc?` − ${money(I.disc)} special pricing = <b>${money(I.est)}</b>`:""}${I.nte?` → not to exceed <b>${money(I.cap)}</b>${I.capSet?" (your amount)":""}`:" (estimate only)"}.
       At ${money(I.rate)}/hr + ${+I.mk}% on materials, the estimated ${hfmt(I.hrs)} hrs would bill about <b>${money(I.bill)}</b>${I.nte?` - ${I.cap-I.bill>=0?`${money(I.cap-I.bill)} of room under the cap`:`<b style="color:#b3261e">${money(I.bill-I.cap)} over the cap</b>`}`:""}. Fixed contract price: <b>${money(I.fixed)}</b>.</p>
   </section>`; }
+function tmPayRows(I,edit){ const amt=I.nte?`up to ${money(I.cap)}`:`estimated ${money(I.est)}`;
+  return `<tr class="kpsub"><td class="desc"><b>Fixed contract price</b></td><td></td><td><b>${money(I.fixed)}</b></td>${edit?"<td></td>":""}</tr>
+    ${I.dep?`<tr class="tmrow"><td class="desc">${tmB} T&amp;M deposit at signing (credited against T&amp;M invoices)</td><td>${+I.T.dep}%</td><td>${money(I.dep)}</td>${edit?"<td></td>":""}</tr>`:""}
+    <tr class="tmrow"><td class="desc">${tmB} ${edit?`<input type="text" data-tm="payd" value="${esc(I.T.payd||"")}" placeholder="${esc(tmPayDesc({...I,T:{...I.T,payd:""}}))}" style="width:min(520px,90%);text-align:left">`:esc(tmPayDesc(I))}</td><td></td><td>${amt}</td>${edit?"<td></td>":""}</tr>
+    <tr class="kptot"><td class="desc"><b>${I.nte?"Total contract, not to exceed":"Estimated total"}</b></td><td></td><td><b>${money(I.top)}</b></td>${edit?"<td></td>":""}</tr>`; }
 function tmSummaryInternal(I){ if(!I) return "";
   return `<div class="recap"><h2>${tmB} Time &amp; Material work</h2><table><tbody>
     <tr><td class="desc">${plural(I.lines.length,"line")} marked T&amp;M - in the bid (client prices)</td><td>${hfmt(I.hrs)} h</td><td>${qfmt(I.bid)}</td></tr>
@@ -3719,7 +3733,7 @@ function contractHTML(job){
     ${TMI?`<div class="kprice tmprice"><span>${tmB} Time &amp; Material work - ${TMI.each?"not to exceed (items combined)":TMI.nte?"not to exceed":"estimated"}</span><b>${money(TMI.nte?TMI.cap:TMI.est)}</b><small>${esc(TMI.terms)}</small>
       <div class="ksave">${TMI.nte?"Total if T&amp;M reaches the cap":"Estimated total"}: <b>${money(TMI.top)}</b></div></div>`:""}
     ${allowLines.length?`<h2 class="kh">Material allowances - not yet selected</h2>${allowTable(t,"").replace(/<h2><\/h2>/,"")}`:""}
-    ${P&&P.rows.length?`<h2 class="kh">Payment schedule${TMI?" - fixed contract price":""}</h2><table class="ktab"><tbody>${P.rows.map(r=>`<tr><td class="desc">${esc(r.d)}</td><td>${/%$/.test(String(r.v||"").trim())?esc(r.v):""}</td><td>${money(payAmt(r.v,pb))}</td></tr>`).join("")}</tbody></table>${TMI?`<p class="tmterms">${tmB} Time &amp; Material work is ${TMI_BT(TMI)}, in addition to the amounts above.</p>`:""}`:""}
+    ${P&&P.rows.length?`<h2 class="kh">Payment schedule${TMI?" - fixed contract price":""}</h2><table class="ktab"><tbody>${P.rows.map(r=>`<tr><td class="desc">${esc(r.d)}</td><td>${/%$/.test(String(r.v||"").trim())?esc(r.v):""}</td><td>${money(payAmt(r.v,pb))}</td></tr>`).join("")}${TMI?tmPayRows(TMI,false):""}</tbody></table>`:""}
     ${excl.length?`<h2 class="kh">Not included</h2><ul class="kexcl">${excl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
     ${fsHas?finishScheduleReport(job,t):""}
     ${job.job.notes?`<div class="rnote">${esc(job.job.notes)}</div>`:""}
@@ -3745,7 +3759,7 @@ function viewContract(){
       ${[...firm].map(([k,{l}])=>`<tr><td>${esc(l.fam.label)}${l.fam.sel?` <span class="tag sep">${esc(l.fam.sel)}</span>`:""}</td><td class="r">$ <input type="number" step="0.01" min="0" data-fs="${esc(k)}" data-fk="price" value="${esc((fs[k]||{}).price||(l.allowFix?l.fsPrice:""))}"> /${esc(l.u)}</td><td style="text-align:center"><input type="checkbox" data-fs="${esc(k)}" data-fk="nomk" ${(fs[k]||{}).nomk?"checked":""} aria-label="No markup"></td></tr>`).join("")}</tbody></table></div></section>`:""}
     <section class="card"><h2>Payment schedule</h2><label class="row" style="gap:6px"><input type="checkbox" data-pay="0:on" ${P.on?"checked":""}> Show a payment schedule on the contract</label>
       ${P.on?`<div class="tablewrap"><table class="pb"><thead><tr><th class="l">Payment</th><th>Amount (% or $)</th><th>Amount</th><th></th></tr></thead><tbody>${P.rows.map((r,i)=>`<tr><td><input type="text" data-pay="${i}:d" value="${esc(r.d)}" style="width:320px;text-align:left"></td><td class="r"><input type="text" data-pay="${i}:v" value="${esc(r.v)}" style="width:90px"></td><td class="r num">${money(payAmt(r.v,pb))}</td><td><button class="btn small" type="button" data-act="paydel" data-i="${i}">Remove</button></td></tr>`).join("")}
-        <tr><td><button class="btn small" type="button" data-act="payadd">+ Add a payment</button></td><td></td><td class="r num"><b>${money(pt)}</b>${Math.abs(pt-t.rcv)>0.5?` <span class="oldtxt">≠ contract price ${money(t.rcv)}</span>`:""}</td><td></td></tr></tbody></table></div>`:""}</section>
+        <tr><td><button class="btn small" type="button" data-act="payadd">+ Add a payment</button></td><td></td><td class="r num"><b>${money(pt)}</b>${Math.abs(pt-pb)>0.5?` <span class="oldtxt">≠ ${tmInfo(t,JOB)?"fixed contract price":"contract price"} ${money(pb)}</span>`:""}</td><td></td></tr>${(()=>{ const I=tmInfo(t,JOB); return I?tmPayRows(I,true):""; })()}</tbody></table></div>${tmInfo(t,JOB)?`<p class="hint">The percentages above are of the fixed contract price. The T&amp;M lines follow the Billing, Payment due and deposit choices in the Time &amp; Material box on the Estimate tab - type over the T&amp;M line to word it your own way.</p>`:""}`:""}</section>
     <section class="card"><h2>Not included (exclusions)</h2><p class="hint">One per line. Printed on the contract.</p>
       <textarea id="exclText" rows="7" style="width:100%">${esc(exclText())}</textarea>
       <div class="row" style="margin-top:6px"><button class="btn small" type="button" data-act="exclsave">Make this my default for new estimates</button></div></section>
